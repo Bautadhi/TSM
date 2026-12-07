@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=overlays-content" />
   <title>SCANER TSM — Sistem Scan, Teknisi &amp; Stok Opname</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,12 +42,14 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      width: 100%;
+      height: var(--stable-vh, 100svh);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
+      overscroll-behavior: none;
     }
 
     .mono {
@@ -61,7 +63,7 @@
        LAYOUT WITH LEFT SLIDER & 2mm LEFT/RIGHT PADDING
        ========================================================= */
     .app-shell {
-      height: 100dvh;
+      height: var(--stable-vh, 100svh);
       display: flex;
       width: 100%;
       position: relative;
@@ -71,7 +73,10 @@
     /* Left Slider Drawer */
     .slider-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--stable-vh, 100svh);
       background: rgba(15, 23, 42, 0.48);
       backdrop-filter: blur(2px);
       z-index: 48;
@@ -88,7 +93,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      bottom: 0;
+      height: var(--stable-vh, 100svh);
       width: fit-content;
       min-width: 186px;
       max-width: min(82vw, 240px);
@@ -111,7 +116,7 @@
         position: static;
         transform: none;
         flex-shrink: 0;
-        height: 100dvh;
+        height: var(--stable-vh, 100svh);
       }
       .app-shell.sidebar-pinned .app-content {
         margin-left: 0;
@@ -288,7 +293,7 @@
       flex: 1;
       min-width: 0;
       width: 100%;
-      height: 100dvh;
+      height: var(--stable-vh, 100svh);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -466,7 +471,7 @@
 
     /* Login View */
     .login-wrapper {
-      height: 100dvh;
+      height: var(--stable-vh, 100svh);
       overflow-y: auto;
       display: flex;
       align-items: center;
@@ -623,7 +628,7 @@
       object-fit: cover;
       display: block;
     }
-    #html5qr-region {
+    .html5qr-region-box {
       position: absolute;
       inset: 0;
       width: 100% !important;
@@ -631,14 +636,14 @@
       max-width: 100% !important;
       overflow: hidden !important;
     }
-    #html5qr-region > div {
+    .html5qr-region-box > div {
       width: 100% !important;
       height: 100% !important;
       max-width: 100% !important;
       box-sizing: border-box !important;
     }
-    #html5qr-region video,
-    #html5qr-region canvas {
+    .html5qr-region-box video,
+    .html5qr-region-box canvas {
       width: 100% !important;
       height: 100% !important;
       max-width: 100% !important;
@@ -867,17 +872,35 @@
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--stable-vh, 100svh);
       background: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(2px);
       z-index: 60;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
       padding: 2mm;
+      overflow: hidden;
     }
     .modal {
-      width: 100%; max-width: min(100%, 580px); max-height: calc(100dvh - 4mm); overflow-y: auto;
-      background: var(--surface); border-radius: 4px; padding: 14px;
-      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+      width: 100%;
+      max-width: min(100%, 580px);
+      max-height: calc(var(--stable-vh, 100svh) - 4mm);
+      margin: auto 0;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 4px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    #modal-edit-ket .modal,
+    #modal-settings .modal {
+      margin: 2mm auto auto;
     }
     .modal .kv-list { gap: 6px; }
     .modal .kv-row { padding: 5px 8px; font-size: 12.5px; }
@@ -1056,8 +1079,56 @@
     }
     @media (max-width: 520px) {
       .compact-table { font-size: 11px; }
-      .compact-table th { font-size: 9.5px; padding: 7px 4px; }
+      .compact-table th { font-size: 9.5px; padding: 6px 4px; }
       .compact-table td { padding: 8px 4px; }
+    }
+    .compact-table th.th-sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .compact-table th.th-sortable:hover {
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+    .th-sort-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      max-width: 100%;
+    }
+    .th-sort-ind {
+      font-size: 9px;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+    .th-sortable.sorted .th-sort-ind {
+      opacity: 1;
+      color: var(--primary);
+    }
+    .compact-table tr.th-filter-row th {
+      background: #f8fafc;
+      padding: 4px 4px 6px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .th-filter-input {
+      width: 100%;
+      min-width: 0;
+      padding: 4px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      outline: none;
+    }
+    .th-filter-input:focus {
+      border-color: var(--primary);
+    }
+    @media (max-width: 520px) {
+      .th-filter-input { font-size: 9.5px; padding: 3px 4px; }
     }
 
     /* Native Responsive Bar Chart (Grafik Teknisi) */
@@ -1164,7 +1235,7 @@
       <form id="login-form">
         <div class="field">
           <label for="login-nik">NIK *</label>
-          <input id="login-nik" class="input mono" type="text" inputmode="numeric" placeholder="Contoh: 02002102" autocomplete="off" required />
+          <input id="login-nik" class="input mono" type="text" inputmode="numeric" placeholder="Contoh: 020xxx" autocomplete="off" required />
         </div>
         <div class="field">
           <label for="login-nama">NAMA</label>
@@ -1315,7 +1386,7 @@
               <div>
                 <div class="camera-box" id="home-camera-box">
                   <video id="home-video" playsinline muted class="hidden"></video>
-                  <div id="html5qr-region" class="hidden"></div>
+                  <div id="html5qr-region" class="html5qr-region-box hidden"></div>
                   <div class="scan-reticle hidden" id="home-reticle">
                     <div class="scan-frame"><div class="scan-laser"></div></div>
                   </div>
@@ -1400,13 +1471,32 @@
               <input id="tsn-seri-lama" class="input mono" type="text" readonly />
             </div>
             <div class="field">
-              <label for="tsn-seri-baru">SERI PENGGANTI *</label>
+              <label for="tsn-seri-baru">SERI PENGGANTI * (12 DIGIT)</label>
               <div class="btn-row">
-                <input id="tsn-seri-baru" class="input mono" style="flex:1;text-transform:uppercase;" type="text" placeholder="Scan atau ketik seri baru" />
-                <label class="btn btn-soft" style="margin:0;cursor:pointer;">
-                  📷 Scan Foto
+                <input id="tsn-seri-baru" class="input mono" style="flex:1;min-width:0;text-transform:uppercase;" type="text" placeholder="Scan atau ketik seri baru (12 digit)" />
+                <button id="tsn-btn-cam" class="btn btn-primary" type="button" style="padding:8px 11px;">📷 Scan</button>
+                <label class="btn btn-soft" style="margin:0;cursor:pointer;padding:8px 11px;">
+                  🖼 Foto
                   <input id="tsn-scan-file" type="file" accept="image/*" capture="environment" class="hidden" />
                 </label>
+              </div>
+              <div id="tsn-scanner-wrap" class="hidden" style="margin-top:8px;">
+                <div class="camera-box" id="tsn-camera-box">
+                  <video id="tsn-video" playsinline muted class="hidden"></video>
+                  <div id="tsn-html5qr-region" class="html5qr-region-box hidden"></div>
+                  <div class="scan-reticle hidden" id="tsn-reticle">
+                    <div class="scan-frame"><div class="scan-laser"></div></div>
+                  </div>
+                  <div class="camera-placeholder" id="tsn-cam-placeholder">
+                    <div style="font-size:26px;margin-bottom:4px;">📷</div>
+                    <div><strong>Membuka Kamera...</strong></div>
+                  </div>
+                </div>
+                <div class="camera-controls">
+                  <button id="tsn-btn-torch" class="btn btn-outline" type="button">🔦 Flash</button>
+                  <button id="tsn-btn-switch" class="btn btn-outline hidden" type="button">🔄 Ganti Kamera</button>
+                  <button id="tsn-btn-cam-stop" class="btn btn-danger" type="button">⏹ Tutup Kamera</button>
+                </div>
               </div>
             </div>
             <div class="field">
@@ -1668,6 +1758,7 @@
         berandaModule: 'grafik',
         scanner: {
           active: false,
+          mode: 'home',
           engine: null,
           stream: null,
           rafId: null,
@@ -1677,6 +1768,7 @@
           torchOn: false,
           lastCode: '',
           lastAt: 0,
+          lastRejectAt: 0,
           busy: false
         }
       };
@@ -1690,6 +1782,8 @@
         return window.innerWidth >= 1024;
       }
 
+      let lastBackExitAt = 0;
+
       function setSliderOpen(open) {
         const shell = $('app-shell');
         const slider = $('left-slider');
@@ -1702,6 +1796,8 @@
           shell.classList.remove('sidebar-pinned');
           slider.classList.toggle('open', open);
           backdrop.classList.toggle('open', open);
+          if (!open) lastBackExitAt = 0;
+          else armSliderTrap();
         }
       }
 
@@ -1714,8 +1810,23 @@
       }
 
       let lastDesktopMode = isDesktop();
+      let stableViewportWidth = window.innerWidth;
+      let stableViewportHeight = window.innerHeight;
+
+      function applyStableVh(force = false) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        // Update stable height only on init, width/orientation change, or viewport expansion (never shrink on soft keyboard)
+        if (force || Math.abs(w - stableViewportWidth) > 20 || h > stableViewportHeight) {
+          stableViewportWidth = w;
+          stableViewportHeight = h;
+          document.documentElement.style.setProperty('--stable-vh', `${h}px`);
+        }
+      }
+      applyStableVh(true);
 
       function syncSliderOnResize() {
+        applyStableVh(false);
         const nowDesktop = isDesktop();
         if (nowDesktop) {
           $('slider-backdrop').classList.remove('open');
@@ -2013,7 +2124,16 @@
           dataRows = flat;
         }
 
-        tableViewStates[key] = { title, headers, dataRows, tableWrapId };
+        tableViewStates[key] = {
+          title,
+          headers,
+          dataRows,
+          tableWrapId,
+          sortCol: null,
+          sortDir: null,
+          colFilters: {},
+          lastVisibleSig: ''
+        };
 
         frame.classList.add('hidden');
         tableWrap.classList.remove('hidden');
@@ -2035,61 +2155,191 @@
         return parts.length ? parts.join(', ') : '-';
       }
 
-      function paintCompactTable(key, query = '') {
-        const st = tableViewStates[key];
-        if (!st) return;
-        const visibleCols = pickCompactColumnIndices(st.headers);
-        const q = query.trim().toLowerCase();
-        const filtered = st.dataRows.filter((row) =>
-          !q || row.some((cell) => String(cell || '').toLowerCase().includes(q))
-        );
+      function getCompactCellValue(headers, row, colKey) {
+        if (colKey === '__HASIL_UNIT__') return formatInsentifHasilUnit(headers, row);
+        return String(row[colKey] ?? '').trim();
+      }
 
-        const wrap = $(st.tableWrapId);
-        if (filtered.length === 0) {
-          wrap.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Tidak ada data untuk ditampilkan.</div>';
+      function parseComparableValue(str) {
+        const s = String(str || '').trim();
+        if (!s || s === '-') return { kind: 'empty', val: '' };
+        // DD/MM/YYYY date pattern
+        const dm = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (dm) return { kind: 'num', val: Number(`${dm[3]}${dm[2]}${dm[1]}`) };
+        // Numeric pattern (supports Indonesian decimal comma like 25,5)
+        if (/^-?\d+([.,]\d+)?$/.test(s)) return { kind: 'num', val: Number(s.replace(',', '.')) };
+        return { kind: 'str', val: s.toLowerCase() };
+      }
+
+      function compareTableCells(a, b) {
+        const pa = parseComparableValue(a);
+        const pb = parseComparableValue(b);
+        if (pa.kind === 'empty' && pb.kind === 'empty') return 0;
+        if (pa.kind === 'empty') return 1;
+        if (pb.kind === 'empty') return -1;
+        if (pa.kind === 'num' && pb.kind === 'num') return pa.val - pb.val;
+        return String(a || '').localeCompare(String(b || ''), 'id', { numeric: true, sensitivity: 'base' });
+      }
+
+      function updateSortIndicators(key) {
+        const st = tableViewStates[key];
+        if (!st || !st.theadEl) return;
+        st.theadEl.querySelectorAll('th.th-sortable').forEach((th) => {
+          const colKey = th.dataset.colKey;
+          const matches = String(st.sortCol) === String(colKey) && st.sortDir;
+          th.classList.toggle('sorted', Boolean(matches));
+          const ind = th.querySelector('.th-sort-ind');
+          if (ind) ind.textContent = matches ? (st.sortDir === 'asc' ? '▲' : '▼') : '⇅';
+        });
+      }
+
+      function paintCompactTableBody(key, query = '') {
+        const st = tableViewStates[key];
+        if (!st || !st.tbodyEl) return;
+        const visibleCols = st.activeVisibleCols || pickCompactColumnIndices(st.headers);
+        const q = String(query || '').trim().toLowerCase();
+
+        let rows = st.dataRows.filter((row) => {
+          if (q && !row.some((cell) => String(cell || '').toLowerCase().includes(q))) return false;
+          for (const colIdx of visibleCols) {
+            const fVal = String(st.colFilters[colIdx] || '').trim().toLowerCase();
+            if (fVal) {
+              const cellText = getCompactCellValue(st.headers, row, colIdx).toLowerCase();
+              if (!cellText.includes(fVal)) return false;
+            }
+          }
+          return true;
+        });
+
+        if (st.sortCol !== null && st.sortDir) {
+          const dir = st.sortDir === 'asc' ? 1 : -1;
+          const sortColKey = st.sortCol;
+          rows = rows.slice().sort((r1, r2) => {
+            const v1 = getCompactCellValue(st.headers, r1, sortColKey);
+            const v2 = getCompactCellValue(st.headers, r2, sortColKey);
+            return compareTableCells(v1, v2) * dir;
+          });
+        }
+
+        const tbody = st.tbodyEl;
+        tbody.innerHTML = '';
+        if (rows.length === 0) {
+          const emptyTr = document.createElement('tr');
+          const emptyTd = document.createElement('td');
+          emptyTd.colSpan = visibleCols.length;
+          emptyTd.style.textAlign = 'center';
+          emptyTd.style.padding = '22px 8px';
+          emptyTd.style.color = 'var(--text-muted)';
+          emptyTd.textContent = 'Tidak ada data yang cocok.';
+          emptyTr.appendChild(emptyTd);
+          tbody.appendChild(emptyTr);
           return;
         }
 
-        const table = document.createElement('table');
-        table.className = 'compact-table';
-
-        const thead = document.createElement('thead');
-        const headTr = document.createElement('tr');
-        visibleCols.forEach((colIdx) => {
-          const th = document.createElement('th');
-          if (colIdx === '__HASIL_UNIT__') {
-            th.textContent = 'HASIL UNIT';
-          } else {
-            const rawH = st.headers[colIdx] || '-';
-            const upperH = rawH.toUpperCase().trim();
-            th.textContent = upperH === 'TGL CASE' ? 'TGL' : (upperH === 'LAYANAN' ? 'JENIS LAYANAN' : rawH);
-          }
-          headTr.appendChild(th);
-        });
-        thead.appendChild(headTr);
-        table.appendChild(thead);
-
-        const tbody = document.createElement('tbody');
-        filtered.forEach((row) => {
+        rows.forEach((row) => {
           const tr = document.createElement('tr');
           visibleCols.forEach((colIdx) => {
             const td = document.createElement('td');
-            if (colIdx === '__HASIL_UNIT__') {
-              td.textContent = formatInsentifHasilUnit(st.headers, row);
-            } else {
+            const val = getCompactCellValue(st.headers, row, colIdx);
+            if (colIdx !== '__HASIL_UNIT__') {
               const hName = (st.headers[colIdx] || '').toUpperCase().trim();
               if (hName === 'NIK' || hName.includes('SERI') || hName.includes('SCL')) td.className = 'mono';
-              td.textContent = row[colIdx] || '-';
             }
+            td.textContent = val || '-';
             tr.appendChild(td);
           });
           tr.addEventListener('click', () => openRowDetailModal(st.title, st.headers, row));
           tbody.appendChild(tr);
         });
-        table.appendChild(tbody);
+      }
 
-        wrap.innerHTML = '';
-        wrap.appendChild(table);
+      function paintCompactTable(key, query = '') {
+        const st = tableViewStates[key];
+        if (!st) return;
+        st.lastQuery = query;
+        const visibleCols = pickCompactColumnIndices(st.headers);
+        const sig = visibleCols.join('|');
+        const wrap = $(st.tableWrapId);
+
+        if (st.lastVisibleSig !== sig || !st.tbodyEl) {
+          st.lastVisibleSig = sig;
+          st.activeVisibleCols = visibleCols;
+
+          if (st.dataRows.length === 0) {
+            st.theadEl = null;
+            st.tbodyEl = null;
+            wrap.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Tidak ada data untuk ditampilkan.</div>';
+            return;
+          }
+
+          const table = document.createElement('table');
+          table.className = 'compact-table';
+
+          const thead = document.createElement('thead');
+          const headTr = document.createElement('tr');
+          headTr.className = 'th-sort-row';
+          const filterTr = document.createElement('tr');
+          filterTr.className = 'th-filter-row';
+
+          visibleCols.forEach((colIdx) => {
+            const label = colIdx === '__HASIL_UNIT__'
+              ? 'HASIL UNIT'
+              : (() => {
+                  const rawH = st.headers[colIdx] || '-';
+                  const upperH = rawH.toUpperCase().trim();
+                  return upperH === 'TGL CASE' ? 'TGL' : (upperH === 'LAYANAN' ? 'JENIS LAYANAN' : rawH);
+                })();
+
+            const th = document.createElement('th');
+            th.className = 'th-sortable';
+            th.dataset.colKey = String(colIdx);
+            th.title = `Urutkan menurut ${label}`;
+            th.innerHTML = `<span class="th-sort-inner"><span>${escapeHtml(label)}</span><span class="th-sort-ind">⇅</span></span>`;
+            th.addEventListener('click', () => {
+              if (String(st.sortCol) !== String(colIdx)) {
+                st.sortCol = colIdx;
+                st.sortDir = 'asc';
+              } else if (st.sortDir === 'asc') {
+                st.sortDir = 'desc';
+              } else {
+                st.sortCol = null;
+                st.sortDir = null;
+              }
+              updateSortIndicators(key);
+              paintCompactTableBody(key, st.lastQuery || '');
+            });
+            headTr.appendChild(th);
+
+            const fTh = document.createElement('th');
+            const fInp = document.createElement('input');
+            fInp.type = 'search';
+            fInp.className = 'th-filter-input';
+            fInp.placeholder = 'Filter...';
+            fInp.value = st.colFilters[colIdx] || '';
+            fInp.setAttribute('aria-label', `Filter ${label}`);
+            fInp.addEventListener('input', (e) => {
+              st.colFilters[colIdx] = e.target.value;
+              paintCompactTableBody(key, st.lastQuery || '');
+            });
+            fTh.appendChild(fInp);
+            filterTr.appendChild(fTh);
+          });
+
+          thead.appendChild(headTr);
+          thead.appendChild(filterTr);
+          table.appendChild(thead);
+
+          const tbody = document.createElement('tbody');
+          table.appendChild(tbody);
+
+          st.theadEl = thead;
+          st.tbodyEl = tbody;
+          wrap.innerHTML = '';
+          wrap.appendChild(table);
+          updateSortIndicators(key);
+        }
+
+        paintCompactTableBody(key, query);
       }
 
       function toast(msg, type = 'info', ms = 3200) {
@@ -2197,6 +2447,11 @@
       function populateTeknisiSelect() {
         const sel = $('bm-teknisi-select');
         sel.innerHTML = '';
+        const allOpt = document.createElement('option');
+        allOpt.value = '__ALL__';
+        allOpt.textContent = 'ALL (Semua Teknisi)';
+        sel.appendChild(allOpt);
+
         const users = Object.values(REGISTERED_USERS);
         users.forEach((u) => {
           const opt = document.createElement('option');
@@ -2205,9 +2460,13 @@
           sel.appendChild(opt);
         });
         const curNik = localStorage.getItem(STORAGE_KEYS.nik) || '';
-        const curUser = REGISTERED_USERS[curNik];
-        const curVal = curUser ? (curUser.apiUser || curUser.fullName) : localStorage.getItem(STORAGE_KEYS.nama);
-        if (curVal && users.some((u) => (u.apiUser || u.fullName) === curVal)) sel.value = curVal;
+        if (curNik === '02002102') {
+          sel.value = '__ALL__';
+        } else {
+          const curUser = REGISTERED_USERS[curNik];
+          const curVal = curUser ? (curUser.apiUser || curUser.fullName) : localStorage.getItem(STORAGE_KEYS.nama);
+          if (curVal && users.some((u) => (u.apiUser || u.fullName) === curVal)) sel.value = curVal;
+        }
       }
 
       function enterApp() {
@@ -2278,7 +2537,7 @@
       }
 
       function navigateTo(target, { keepSlider = false } = {}) {
-        if (target !== 'home') stopCamera();
+        stopCamera();
         if (!isDesktop() && !keepSlider) setSliderOpen(false);
         setActiveNav(target);
 
@@ -2344,9 +2603,14 @@
       }
 
       async function loadNotifCount() {
-        const fullName = getActiveBerandaUser();
+        const nik = localStorage.getItem(STORAGE_KEYS.nik) || '';
+        const isAdmin02002102 = (nik === '02002102');
+        const selVal = $('bm-teknisi-select')?.value;
+        const params = (isAdmin02002102 && (!selVal || selVal === '__ALL__'))
+          ? { mode: 'NOTIF' }
+          : { mode: 'NOTIF', user: isAdmin02002102 ? selVal : getActiveBerandaUser() };
         try {
-          const txt = await apiGet(API_BERANDA, { mode: 'NOTIF', user: fullName });
+          const txt = await apiGet(API_BERANDA, params);
           const notif = safeJsonParse(txt, {});
           const qty = notif?.qty ?? 0;
           updateNotifBadges(qty);
@@ -2355,14 +2619,51 @@
       }
 
       // =========================================================
-      // MULTI-ENGINE BARCODE & QR SCANNER
+      // MULTI-ENGINE BARCODE & QR SCANNER (HOME + TUKAR SERI)
       // =========================================================
-      async function startCamera() {
-        if (state.scanner.active) return;
-        const placeholder = $('home-cam-placeholder');
-        const reticle = $('home-reticle');
-        const video = $('home-video');
-        const qrRegion = $('html5qr-region');
+      function getScannerEls(mode = state.scanner.mode) {
+        if (mode === 'tsn') {
+          return {
+            wrap: $('tsn-scanner-wrap'),
+            video: $('tsn-video'),
+            qrRegionId: 'tsn-html5qr-region',
+            qrRegion: $('tsn-html5qr-region'),
+            placeholder: $('tsn-cam-placeholder'),
+            reticle: $('tsn-reticle'),
+            toggleBtn: null,
+            torchBtn: $('tsn-btn-torch'),
+            switchBtn: $('tsn-btn-switch')
+          };
+        }
+        return {
+          wrap: null,
+          video: $('home-video'),
+          qrRegionId: 'html5qr-region',
+          qrRegion: $('html5qr-region'),
+          placeholder: $('home-cam-placeholder'),
+          reticle: $('home-reticle'),
+          toggleBtn: $('btn-cam-toggle'),
+          torchBtn: $('btn-cam-torch'),
+          switchBtn: $('btn-cam-switch')
+        };
+      }
+
+      function dispatchDecodedText(rawText) {
+        if (state.scanner.mode === 'tsn') {
+          handleTsnScannedRaw(rawText, false);
+        } else {
+          handleScannedRaw(rawText, true);
+        }
+      }
+
+      async function startCamera(mode = 'home') {
+        if (state.scanner.active) {
+          if (state.scanner.mode === mode) return;
+          await stopCamera();
+        }
+        state.scanner.mode = mode;
+        const els = getScannerEls(mode);
+        if (els.wrap) els.wrap.classList.remove('hidden');
 
         let useNative = false;
         if ('BarcodeDetector' in window) {
@@ -2382,16 +2683,16 @@
         try {
           if (useNative) {
             try {
-              await startNativeScanner(video, placeholder, reticle);
+              await startNativeScanner(els);
               return;
             } catch (_) {
-              await stopCamera();
+              await stopCamera(true);
             }
           }
           if (window.Html5Qrcode) {
-            await startHtml5QrScanner(qrRegion, placeholder, reticle);
+            await startHtml5QrScanner(els);
           } else if (useNative) {
-            await startNativeScanner(video, placeholder, reticle);
+            await startNativeScanner(els);
           } else {
             toast('Library scanner belum termuat. Gunakan Scan Foto atau Input Manual.', 'warning', 4000);
           }
@@ -2401,9 +2702,13 @@
         }
       }
 
-      async function startNativeScanner(video, placeholder, reticle) {
+      async function startNativeScanner(els) {
         const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
         state.scanner.cameras = devices;
+        if (devices.length > 1 && state.scanner.cameraIdx === 0) {
+          const backIdx = devices.findIndex((d) => /back|rear|environment|belakang/i.test(d.label || ''));
+          if (backIdx !== -1) state.scanner.cameraIdx = backIdx;
+        }
         const selectedDevice = devices[state.scanner.cameraIdx]?.deviceId;
         const constraints = {
           audio: false,
@@ -2416,11 +2721,11 @@
         state.scanner.engine = 'native';
         state.scanner.active = true;
 
-        video.srcObject = stream;
-        await video.play();
-        video.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-        reticle.classList.remove('hidden');
+        els.video.srcObject = stream;
+        await els.video.play();
+        els.video.classList.remove('hidden');
+        els.placeholder.classList.add('hidden');
+        els.reticle.classList.remove('hidden');
         updateScannerButtons();
 
         const desiredFormats = ['qr_code', 'code_128', 'code_39', 'code_93', 'ean_13', 'ean_8', 'itf', 'codabar', 'upc_a', 'upc_e', 'data_matrix'];
@@ -2430,10 +2735,10 @@
 
         const tick = async () => {
           if (!state.scanner.active) return;
-          if (video.readyState >= 2 && !state.scanner.busy) {
+          if (els.video.readyState >= 2 && !state.scanner.busy) {
             try {
-              const codes = await detector.detect(video);
-              if (codes && codes.length > 0 && codes[0].rawValue) handleScannedRaw(codes[0].rawValue);
+              const codes = await detector.detect(els.video);
+              if (codes && codes.length > 0 && codes[0].rawValue) dispatchDecodedText(codes[0].rawValue);
             } catch (_) {}
           }
           state.scanner.rafId = requestAnimationFrame(tick);
@@ -2441,10 +2746,10 @@
         state.scanner.rafId = requestAnimationFrame(tick);
       }
 
-      async function startHtml5QrScanner(qrRegion, placeholder, reticle) {
-        qrRegion.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-        reticle.classList.add('hidden');
+      async function startHtml5QrScanner(els) {
+        els.qrRegion.classList.remove('hidden');
+        els.placeholder.classList.add('hidden');
+        els.reticle.classList.add('hidden');
 
         const F = window.Html5QrcodeSupportedFormats;
         const formatsToSupport = F ? [
@@ -2455,7 +2760,7 @@
         const ctorOpts = { verbose: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } };
         if (formatsToSupport && formatsToSupport.length) ctorOpts.formatsToSupport = formatsToSupport;
 
-        const html5Qr = new window.Html5Qrcode('html5qr-region', ctorOpts);
+        const html5Qr = new window.Html5Qrcode(els.qrRegionId, ctorOpts);
         state.scanner.html5Qr = html5Qr;
         state.scanner.engine = 'html5qr';
         state.scanner.active = true;
@@ -2496,7 +2801,7 @@
         let lastErr = null;
         for (const target of targets) {
           try {
-            await html5Qr.start(target, scanCfg, (decodedText) => handleScannedRaw(decodedText), () => {});
+            await html5Qr.start(target, scanCfg, (decodedText) => dispatchDecodedText(decodedText), () => {});
             started = true;
             break;
           } catch (err) {
@@ -2512,12 +2817,14 @@
           const tracks = state.scanner.stream.getVideoTracks();
           if (tracks && tracks.length) return tracks[0];
         }
-        const vid = $('html5qr-region')?.querySelector('video') || $('home-video');
+        const els = getScannerEls();
+        const vid = els.qrRegion?.querySelector('video') || els.video;
         const tracks = vid?.srcObject?.getVideoTracks?.();
         return (tracks && tracks.length) ? tracks[0] : null;
       }
 
-      async function stopCamera() {
+      async function stopCamera(keepTsnWrap = false) {
+        const els = getScannerEls();
         state.scanner.active = false;
         if (state.scanner.rafId) { cancelAnimationFrame(state.scanner.rafId); state.scanner.rafId = null; }
         if (state.scanner.stream) { state.scanner.stream.getTracks().forEach((t) => t.stop()); state.scanner.stream = null; }
@@ -2527,28 +2834,42 @@
           state.scanner.html5Qr = null;
         }
         state.scanner.torchOn = false;
-        $('home-video').classList.add('hidden');
-        $('html5qr-region').classList.add('hidden');
-        $('home-reticle').classList.add('hidden');
-        $('home-cam-placeholder').classList.remove('hidden');
+        ['home', 'tsn'].forEach((m) => {
+          const e = getScannerEls(m);
+          e.video.classList.add('hidden');
+          e.qrRegion.classList.add('hidden');
+          e.reticle.classList.add('hidden');
+          e.placeholder.classList.remove('hidden');
+        });
+        if (!keepTsnWrap && els.wrap) els.wrap.classList.add('hidden');
+        if (!keepTsnWrap) $('tsn-scanner-wrap')?.classList.add('hidden');
         updateScannerButtons();
       }
 
       function updateScannerButtons() {
         const active = state.scanner.active;
-        $('btn-cam-toggle').textContent = active ? '⏹ Hentikan Kamera' : '▶ Mulai Kamera';
-        $('btn-cam-toggle').className = active ? 'btn btn-danger' : 'btn btn-primary';
-        $('btn-cam-switch').classList.toggle('hidden', !(active && state.scanner.cameras.length > 1));
+        const isHome = (state.scanner.mode === 'home');
 
-        const torchBtn = $('btn-cam-torch');
-        torchBtn.classList.remove('hidden');
-        torchBtn.textContent = state.scanner.torchOn ? '🔦 Matikan Flash' : '🔦 Flash';
-        torchBtn.className = state.scanner.torchOn ? 'btn btn-warning' : 'btn btn-outline';
+        $('btn-cam-toggle').textContent = (active && isHome) ? '⏹ Hentikan Kamera' : '▶ Mulai Kamera';
+        $('btn-cam-toggle').className = (active && isHome) ? 'btn btn-danger' : 'btn btn-primary';
+        $('btn-cam-switch').classList.toggle('hidden', !(active && isHome && state.scanner.cameras.length > 1));
+
+        const homeTorch = $('btn-cam-torch');
+        homeTorch.classList.remove('hidden');
+        const homeTorchOn = active && isHome && state.scanner.torchOn;
+        homeTorch.textContent = homeTorchOn ? '🔦 Matikan Flash' : '🔦 Flash';
+        homeTorch.className = homeTorchOn ? 'btn btn-warning' : 'btn btn-outline';
+
+        const tsnTorch = $('tsn-btn-torch');
+        const tsnTorchOn = active && !isHome && state.scanner.torchOn;
+        tsnTorch.textContent = tsnTorchOn ? '🔦 Matikan Flash' : '🔦 Flash';
+        tsnTorch.className = tsnTorchOn ? 'btn btn-warning' : 'btn btn-outline';
+        $('tsn-btn-switch').classList.toggle('hidden', !(active && !isHome && state.scanner.cameras.length > 1));
       }
 
-      async function toggleTorch() {
-        if (!state.scanner.active) {
-          await startCamera();
+      async function toggleTorch(targetMode = state.scanner.mode) {
+        if (!state.scanner.active || state.scanner.mode !== targetMode) {
+          await startCamera(targetMode);
           if (!state.scanner.active) return;
         }
         const next = !state.scanner.torchOn;
@@ -2579,11 +2900,11 @@
         }
       }
 
-      async function switchCamera() {
+      async function switchCamera(targetMode = state.scanner.mode) {
         if (state.scanner.cameras.length < 2) return;
         state.scanner.cameraIdx = (state.scanner.cameraIdx + 1) % state.scanner.cameras.length;
-        await stopCamera();
-        await startCamera();
+        await stopCamera(true);
+        await startCamera(targetMode);
       }
 
       async function decodeImageFile(file) {
@@ -2615,20 +2936,44 @@
         return '';
       }
 
-      async function handleScannedRaw(rawText) {
+      function verifyScan12Digits(code, immediateNotice = false) {
+        if (code.length === 12) return true;
+        const now = Date.now();
+        if (immediateNotice || (now - state.scanner.lastRejectAt) > 2500) {
+          state.scanner.lastRejectAt = now;
+          playBeep(false);
+          toast(`Hasil scan harus 12 digit (terbaca ${code.length} digit), diabaikan.`, 'warning', 2400);
+        }
+        return false;
+      }
+
+      async function handleScannedRaw(rawText, fromScan = true) {
         const code = cleanScannedCode(rawText);
         if (!code) return;
+        if (fromScan && !verifyScan12Digits(code, false)) return;
         const now = Date.now();
         if (code === state.scanner.lastCode && (now - state.scanner.lastAt) < 2500) return;
         state.scanner.lastCode = code;
         state.scanner.lastAt = now;
 
-        if ($('set-strict-12').checked && code.length !== 12) {
+        if (!fromScan && $('set-strict-12').checked && code.length !== 12) {
           playBeep(false);
-          toast(`Panjang "${code}" = ${code.length} karakter (mode ketat 12 karakter aktif)`, 'warning');
+          toast(`Panjang "${code}" = ${code.length} karakter (harus 12 digit)`, 'warning');
           return;
         }
         await checkBarcode(code);
+      }
+
+      async function handleTsnScannedRaw(rawText, isPhoto = false) {
+        const code = cleanScannedCode(rawText);
+        if (!code) return;
+        if (!verifyScan12Digits(code, isPhoto)) return;
+        $('tsn-seri-baru').value = code;
+        playBeep(true);
+        toast(`Seri pengganti terbaca: ${code}`, 'success');
+        if (state.scanner.active && state.scanner.mode === 'tsn') {
+          await stopCamera();
+        }
       }
 
       async function checkBarcode(code) {
@@ -2879,8 +3224,8 @@
 
         if (!noTsp) { toast('NO TSP KOSONG', 'warning'); return; }
         localStorage.setItem(LAST_TSP_KEY, noTsp);
-        if ($('set-strict-12').checked && seriBaru.length < 12) { toast('NO SERI TIDAK SESUAI', 'warning'); return; }
         if (!seriBaru) { toast('SERI PENGGANTI KOSONG', 'warning'); return; }
+        if (seriBaru.length !== 12) { toast('SERI PENGGANTI HARUS 12 DIGIT', 'warning'); return; }
 
         const btn = $('tsn-btn-simpan');
         btn.disabled = true;
@@ -2890,6 +3235,7 @@
             apiGet(API_SCANER, { mode: 'kirim_penggantian', tipe, serilama: seriLama, seribaru: seriBaru })
           ]);
           toast('DATA BERHASIL DI UPDATE', 'success');
+          await stopCamera();
           $('tsn-form-card').classList.add('hidden');
           await loadTukarSeri();
         } catch (err) {
@@ -3090,7 +3436,8 @@
         const meta = BERANDA_MODULE_META[modKey] || BERANDA_MODULE_META.grafik;
         const isAdmin02002102 = localStorage.getItem(STORAGE_KEYS.nik) === '02002102';
         const ownName = getActiveBerandaUser();
-        const selUser = isAdmin02002102 ? ($('bm-teknisi-select').value || ownName) : ownName;
+        const selUser = isAdmin02002102 ? ($('bm-teknisi-select').value || '__ALL__') : ownName;
+        const isAllTech = isAdmin02002102 && (selUser === '__ALL__');
         const pendingScope = isAdmin02002102 ? $('bm-pending-scope').value : 'user';
         const frame = $('bm-frame');
         frame.classList.add('hidden');
@@ -3100,16 +3447,18 @@
         try {
           let html = '';
           if (modKey === 'grafik') {
-            html = await apiGet(API_BERANDA, { mode: 'GRAFIK', userLogin: selUser, t: Date.now() });
+            const params = isAllTech ? { mode: 'GRAFIK', t: Date.now() } : { mode: 'GRAFIK', userLogin: selUser, t: Date.now() };
+            html = await apiGet(API_BERANDA, params);
           } else if (modKey === 'pending') {
-            const params = pendingScope === 'all' ? { mode: 'PENDING' } : { mode: 'PENDING', user: selUser };
+            const params = (isAllTech || pendingScope === 'all') ? { mode: 'PENDING' } : { mode: 'PENDING', user: selUser };
             html = await apiGet(API_BERANDA, params);
           } else if (modKey === 'insentif') {
             html = await apiGet(API_BERANDA, { mode: 'INSETIF' });
           } else if (modKey === 'output') {
             html = await apiGet(API_BERANDA, { mode: 'OUTPUT' });
           } else if (modKey === 'notifikasi') {
-            const txt = await apiGet(API_BERANDA, { mode: 'NOTIF', user: selUser });
+            const params = isAllTech ? { mode: 'NOTIF' } : { mode: 'NOTIF', user: selUser };
+            const txt = await apiGet(API_BERANDA, params);
             const notif = safeJsonParse(txt, {});
             updateNotifBadges(notif?.qty ?? 0);
             html = notif?.tabel || '<i>Tidak ada data</i>';
@@ -3160,12 +3509,30 @@
           const openModal = getOpenModal();
           if (openModal) {
             openModal.classList.add('hidden');
+            lastBackExitAt = 0;
             return;
           }
           if (!isDesktop()) {
-            setSliderOpen(true);
-            setTimeout(armSliderTrap, 0);
+            const sliderOpen = $('left-slider').classList.contains('open');
+            if (sliderOpen) {
+              const now = Date.now();
+              if ((now - lastBackExitAt) <= 2500) {
+                if (history.state && history.state.tsmBase) {
+                  try { history.back(); } catch (_) {}
+                }
+                return;
+              }
+              lastBackExitAt = now;
+              toast('Klik 1x lagi untuk keluar', 'info', 2500);
+              setTimeout(armSliderTrap, 0);
+            } else {
+              lastBackExitAt = 0;
+              setSliderOpen(true);
+            }
           }
+        });
+        window.addEventListener('scroll', () => {
+          if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
         });
         window.addEventListener('resize', syncSliderOnResize);
         window.matchMedia('(min-width: 1024px)').addEventListener('change', syncSliderOnResize);
@@ -3218,14 +3585,14 @@
           btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
         });
 
-        // Scanner
-        $('btn-cam-toggle').addEventListener('click', () => state.scanner.active ? stopCamera() : startCamera());
-        $('btn-cam-torch').addEventListener('click', toggleTorch);
-        $('btn-cam-switch').addEventListener('click', switchCamera);
+        // Scanner Home
+        $('btn-cam-toggle').addEventListener('click', () => (state.scanner.active && state.scanner.mode === 'home') ? stopCamera() : startCamera('home'));
+        $('btn-cam-torch').addEventListener('click', () => toggleTorch('home'));
+        $('btn-cam-switch').addEventListener('click', () => switchCamera('home'));
         $('btn-open-fullscreen-scan').addEventListener('click', async () => {
           const box = $('home-camera-box');
           if (box.requestFullscreen) { try { await box.requestFullscreen(); } catch (_) {} }
-          if (!state.scanner.active) startCamera();
+          if (!(state.scanner.active && state.scanner.mode === 'home')) startCamera('home');
         });
         $('input-scan-file').addEventListener('change', async (e) => {
           const file = e.target.files?.[0];
@@ -3233,15 +3600,20 @@
           if (!file) return;
           toast('Memindai gambar...', 'info', 1800);
           const text = await decodeImageFile(file);
-          if (text) handleScannedRaw(text);
-          else { playBeep(false); toast('Barcode/QR tidak terdeteksi pada gambar.', 'error', 4000); }
+          if (text) {
+            const code = cleanScannedCode(text);
+            if (verifyScan12Digits(code, true)) handleScannedRaw(code, true);
+          } else {
+            playBeep(false);
+            toast('Barcode/QR tidak terdeteksi pada gambar.', 'error', 4000);
+          }
         });
         $('manual-scan-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const val = cleanScannedCode($('manual-scan-input').value);
           if (!val) { toast('Masukkan No Seri terlebih dahulu', 'warning'); return; }
           $('manual-scan-input').value = val;
-          handleScannedRaw(val);
+          handleScannedRaw(val, false);
         });
 
         // Scan list
@@ -3273,7 +3645,17 @@
           $('tsn-btn-clear-tsp').classList.add('hidden');
           $('tsn-no-tsp').focus();
         });
-        $('tsn-btn-cancel2').addEventListener('click', () => $('tsn-form-card').classList.add('hidden'));
+        $('tsn-btn-cancel2').addEventListener('click', async () => {
+          await stopCamera();
+          $('tsn-form-card').classList.add('hidden');
+        });
+        $('tsn-btn-cam').addEventListener('click', () => {
+          if (state.scanner.active && state.scanner.mode === 'tsn') stopCamera();
+          else startCamera('tsn');
+        });
+        $('tsn-btn-cam-stop').addEventListener('click', () => stopCamera());
+        $('tsn-btn-torch').addEventListener('click', () => toggleTorch('tsn'));
+        $('tsn-btn-switch').addEventListener('click', () => switchCamera('tsn'));
         $('tsn-btn-simpan').addEventListener('click', saveTukarSeri);
         $('tsn-scan-file').addEventListener('change', async (e) => {
           const file = e.target.files?.[0];
@@ -3281,9 +3663,7 @@
           if (!file) return;
           const text = await decodeImageFile(file);
           if (text) {
-            $('tsn-seri-baru').value = cleanScannedCode(text);
-            playBeep(true);
-            toast('Seri pengganti terbaca!', 'success');
+            await handleTsnScannedRaw(text, true);
           } else {
             playBeep(false);
             toast('Barcode tidak terbaca dari foto', 'error');
