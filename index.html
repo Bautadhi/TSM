@@ -394,14 +394,13 @@
     .user-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       height: 32px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0 8px;
-      border-radius: 3px;
-      font-size: 11.5px;
-      font-weight: 600;
+      background: transparent;
+      border: 0;
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 700;
       white-space: nowrap;
     }
     .user-dot {
@@ -537,6 +536,7 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
     }
     .input[readonly] { background: var(--surface-2); color: #334155; cursor: default; }
+    .input::placeholder { text-transform: none; }
 
     /* Buttons */
     .btn {
@@ -579,6 +579,13 @@
       padding: 14px;
       box-shadow: var(--shadow);
       margin-bottom: 12px;
+    }
+    .card.form-frame {
+      border: 2px solid #475569;
+    }
+    .card.form-frame .card-header {
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
     }
     .card-header {
       display: flex;
@@ -683,6 +690,46 @@
       padding: 14px;
       font-size: 12.5px;
     }
+    .camera-overlay-actions {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cam-ov-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 16px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .cam-ov-btn:hover { background: rgba(15, 23, 42, 0.88); }
+    .cam-ov-btn:active { transform: scale(0.95); }
+    .cam-ov-btn.flash-on {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #0f172a;
+    }
+    .cam-ov-btn.close-cam {
+      background: rgba(220, 38, 38, 0.88);
+      border-color: rgba(254, 202, 202, 0.45);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .cam-ov-btn.close-cam:hover { background: #dc2626; }
     .camera-controls {
       display: flex;
       flex-wrap: wrap;
@@ -1102,33 +1149,149 @@
       opacity: 0.55;
       flex-shrink: 0;
     }
-    .th-sortable.sorted .th-sort-ind {
+    .th-sortable.sorted .th-sort-ind,
+    .th-sortable.filtered .th-sort-ind {
       opacity: 1;
       color: var(--primary);
     }
-    .compact-table tr.th-filter-row th {
-      background: #f8fafc;
-      padding: 4px 4px 6px;
-      border-bottom: 1.5px solid var(--border-strong);
+    #modal-col-filter .modal {
+      max-width: 390px;
+      margin: 2mm auto auto;
     }
-    .th-filter-input {
-      width: 100%;
-      min-width: 0;
-      padding: 4px 6px;
-      font-size: 10.5px;
-      font-weight: 600;
+    .cf-sort-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cf-sort-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
       font-family: inherit;
       color: var(--text);
       background: #fff;
       border: 1px solid var(--border-strong);
-      border-radius: 3px;
-      outline: none;
+      border-radius: 4px;
+      cursor: pointer;
     }
-    .th-filter-input:focus {
+    .cf-sort-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
       border-color: var(--primary);
     }
-    @media (max-width: 520px) {
-      .th-filter-input { font-size: 9.5px; padding: 3px 4px; }
+    .cf-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      border: 1.5px solid var(--primary);
+      border-radius: 4px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .cf-search-icon {
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .cf-search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 8px 0;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: transparent;
+    }
+    .cf-select-all-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .cf-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .cf-check-label input[type="checkbox"],
+    .cf-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cf-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .cf-list {
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+    .cf-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 4px;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .cf-item:hover {
+      background: var(--primary-soft);
+    }
+    .cf-item-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cf-empty {
+      text-align: center;
+      padding: 28px 10px;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .cf-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .cf-reset-btn {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .cf-foot-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Native Responsive Bar Chart (Grafik Teknisi) */
@@ -1343,7 +1506,7 @@
             <button id="btn-toggle-slider" class="menu-toggle-btn" type="button" title="Buka / Tutup Menu Kiri">☰</button>
             <div class="brand-text-wrap">
               <div class="brand-title"><span class="brand-title-full">SITE TSM — SCANER</span><span class="brand-title-mobile">TSM</span></div>
-              <div class="brand-sub" id="topbar-subtitle">Dashboard Stok Opname &amp; Teknisi</div>
+              <div class="brand-sub" id="topbar-subtitle">Menu Scan</div>
             </div>
           </div>
           <div class="topbar-actions">
@@ -1390,25 +1553,22 @@
                   <div class="scan-reticle hidden" id="home-reticle">
                     <div class="scan-frame"><div class="scan-laser"></div></div>
                   </div>
-                  <div class="camera-placeholder" id="home-cam-placeholder">
+                  <div class="camera-placeholder" id="home-cam-placeholder" style="cursor:pointer;">
                     <div style="font-size:30px;margin-bottom:6px;">🎯</div>
-                    <div><strong>Kamera Siap</strong></div>
-                    <div style="margin-top:4px;opacity:0.8;">Klik <strong>Mulai Kamera</strong> untuk scan QR &amp; Barcode 1D/2D</div>
+                    <div><strong>Membuka Kamera...</strong></div>
+                    <div style="margin-top:4px;opacity:0.8;">Ketuk area ini jika kamera belum aktif, atau gunakan <strong>🖼</strong></div>
+                  </div>
+                  <div class="camera-overlay-actions">
+                    <button id="btn-cam-torch" class="cam-ov-btn" type="button" title="Nyalakan Flash" aria-label="Nyalakan Flash">🔦</button>
+                    <label class="cam-ov-btn" title="Scan Foto" aria-label="Scan Foto">
+                      🖼
+                      <input id="input-scan-file" type="file" accept="image/*" capture="environment" class="hidden" />
+                    </label>
                   </div>
                 </div>
 
-                <div class="camera-controls">
-                  <button id="btn-cam-toggle" class="btn btn-primary" type="button">▶ Mulai Kamera</button>
-                  <button id="btn-cam-torch" class="btn btn-outline" type="button">🔦 Flash</button>
-                  <button id="btn-cam-switch" class="btn btn-outline hidden" type="button">🔄 Ganti Kamera</button>
-                  <label class="btn btn-outline" style="margin:0;cursor:pointer;">
-                    🖼 Scan Foto
-                    <input id="input-scan-file" type="file" accept="image/*" capture="environment" class="hidden" />
-                  </label>
-                </div>
-
                 <form id="manual-scan-form" class="manual-scan-row">
-                  <input id="manual-scan-input" class="input mono" type="text" placeholder="Ketik / tempel No Seri atau scan scanner USB..." autocomplete="off" />
+                  <input id="manual-scan-input" class="input mono" type="text" placeholder="Scan/Ketik Manual" autocomplete="off" />
                   <button class="btn btn-primary" type="submit">Cek</button>
                 </form>
               </div>
@@ -1458,7 +1618,7 @@
 
         <!-- SUBPAGE: TUKAR SERI (Screen6) -->
         <section id="page-tukar-seri" class="hidden">
-          <div id="tsn-form-card" class="card hidden">
+          <div id="tsn-form-card" class="card form-frame hidden">
             <div class="card-header">
               <h3 class="card-title">Form Penggantian No Seri</h3>
             </div>
@@ -1473,10 +1633,10 @@
             <div class="field">
               <label for="tsn-seri-baru">SERI PENGGANTI * (12 DIGIT)</label>
               <div class="btn-row">
-                <input id="tsn-seri-baru" class="input mono" style="flex:1;min-width:0;text-transform:uppercase;" type="text" placeholder="Scan atau ketik seri baru (12 digit)" />
-                <button id="tsn-btn-cam" class="btn btn-primary" type="button" style="padding:8px 11px;">📷 Scan</button>
-                <label class="btn btn-soft" style="margin:0;cursor:pointer;padding:8px 11px;">
-                  🖼 Foto
+                <input id="tsn-seri-baru" class="input mono" style="flex:1;min-width:0;text-transform:uppercase;" type="text" placeholder="Scan/Ketik Manual" />
+                <button id="tsn-btn-cam" class="btn btn-primary" type="button" style="padding:8px 12px;font-size:16px;" title="Scan Kamera" aria-label="Scan Kamera">📷</button>
+                <label class="btn btn-soft" style="margin:0;cursor:pointer;padding:8px 12px;font-size:16px;" title="Scan Foto" aria-label="Scan Foto">
+                  🖼
                   <input id="tsn-scan-file" type="file" accept="image/*" capture="environment" class="hidden" />
                 </label>
               </div>
@@ -1491,11 +1651,10 @@
                     <div style="font-size:26px;margin-bottom:4px;">📷</div>
                     <div><strong>Membuka Kamera...</strong></div>
                   </div>
-                </div>
-                <div class="camera-controls">
-                  <button id="tsn-btn-torch" class="btn btn-outline" type="button">🔦 Flash</button>
-                  <button id="tsn-btn-switch" class="btn btn-outline hidden" type="button">🔄 Ganti Kamera</button>
-                  <button id="tsn-btn-cam-stop" class="btn btn-danger" type="button">⏹ Tutup Kamera</button>
+                  <div class="camera-overlay-actions">
+                    <button id="tsn-btn-torch" class="cam-ov-btn" type="button" title="Nyalakan Flash" aria-label="Nyalakan Flash">🔦</button>
+                    <button id="tsn-btn-cam-stop" class="cam-ov-btn close-cam" type="button" title="Tutup Kamera" aria-label="Tutup Kamera">✕</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1524,7 +1683,7 @@
 
         <!-- SUBPAGE: TIDAK TERDAFTAR (Screen2) -->
         <section id="page-tidak-terdaftar" class="hidden">
-          <div id="td-form-card" class="card hidden">
+          <div id="td-form-card" class="card form-frame hidden">
             <div class="card-header">
               <h3 class="card-title">Input / Update Barang Tidak Terdaftar</h3>
             </div>
@@ -1662,6 +1821,40 @@
     </div>
   </div>
 
+  <!-- MODAL: FILTER & URUTKAN KOLOM -->
+  <div id="modal-col-filter" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="cf-col-title">Filter Kolom</span>
+      </div>
+      <div class="modal-body">
+        <div class="cf-sort-row">
+          <button type="button" id="cf-sort-asc" class="cf-sort-btn">↑ Urut A-Z</button>
+          <button type="button" id="cf-sort-desc" class="cf-sort-btn">↓ Urut Z-A</button>
+        </div>
+        <div class="cf-search-wrap">
+          <span class="cf-search-icon" aria-hidden="true">🔍</span>
+          <input id="cf-search" class="cf-search-input" type="text" placeholder="Cari nilai..." autocomplete="off" />
+        </div>
+        <div class="cf-select-all-row">
+          <label class="cf-check-label">
+            <input id="cf-select-all" type="checkbox" />
+            <span>(Pilih Semua)</span>
+          </label>
+          <span id="cf-count" class="cf-count">0 nilai</span>
+        </div>
+        <div id="cf-list" class="cf-list"></div>
+      </div>
+      <div class="cf-foot">
+        <button type="button" id="cf-reset" class="cf-reset-btn">Reset Kolom</button>
+        <div class="cf-foot-right">
+          <button type="button" id="cf-cancel" class="btn btn-outline btn-sm">Batal</button>
+          <button type="button" id="cf-apply" class="btn btn-primary btn-sm">Terapkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: EDIT KETERANGAN -->
   <div id="modal-edit-ket" class="modal-backdrop hidden">
     <div class="modal">
@@ -1769,6 +1962,7 @@
           lastCode: '',
           lastAt: 0,
           lastRejectAt: 0,
+          declinedInSession: false,
           busy: false
         }
       };
@@ -1893,7 +2087,7 @@
       let suppressNextPop = false;
 
       function getOpenModal() {
-        const modalIds = ['modal-row-detail', 'modal-edit-ket', 'modal-settings'];
+        const modalIds = ['modal-col-filter', 'modal-row-detail', 'modal-edit-ket', 'modal-settings'];
         for (const id of modalIds) {
           const el = $(id);
           if (el && !el.classList.contains('hidden')) return el;
@@ -2186,11 +2380,115 @@
         if (!st || !st.theadEl) return;
         st.theadEl.querySelectorAll('th.th-sortable').forEach((th) => {
           const colKey = th.dataset.colKey;
-          const matches = String(st.sortCol) === String(colKey) && st.sortDir;
-          th.classList.toggle('sorted', Boolean(matches));
+          const isSorted = String(st.sortCol) === String(colKey) && st.sortDir;
+          const isFiltered = st.colFilters && (st.colFilters[colKey] instanceof Set);
+          th.classList.toggle('sorted', Boolean(isSorted));
+          th.classList.toggle('filtered', Boolean(isFiltered));
           const ind = th.querySelector('.th-sort-ind');
-          if (ind) ind.textContent = matches ? (st.sortDir === 'asc' ? '▲' : '▼') : '⇅';
+          if (ind) {
+            const sortGlyph = isSorted ? (st.sortDir === 'asc' ? '▲' : '▼') : '';
+            const filterGlyph = isFiltered ? '⧩' : '';
+            ind.textContent = (sortGlyph || filterGlyph) ? `${sortGlyph}${filterGlyph}` : '⇅';
+          }
         });
+      }
+
+      const colFilterState = {
+        tableKey: null,
+        colIdx: null,
+        label: '',
+        allValues: [],
+        selected: new Set(),
+        sortDir: null
+      };
+
+      function syncColFilterUi() {
+        $('cf-sort-asc').classList.toggle('active', colFilterState.sortDir === 'asc');
+        $('cf-sort-desc').classList.toggle('active', colFilterState.sortDir === 'desc');
+      }
+
+      function renderColFilterList() {
+        const listEl = $('cf-list');
+        const q = String($('cf-search').value || '').trim().toLowerCase();
+        const visibleVals = q
+          ? colFilterState.allValues.filter((v) => v.toLowerCase().includes(q))
+          : colFilterState.allValues;
+
+        $('cf-count').textContent = `${visibleVals.length} nilai`;
+
+        const selectAllEl = $('cf-select-all');
+        if (visibleVals.length === 0) {
+          selectAllEl.checked = false;
+          selectAllEl.indeterminate = false;
+          selectAllEl.disabled = true;
+          listEl.innerHTML = `<div class="cf-empty">${colFilterState.allValues.length === 0 ? 'Tidak ada data untuk difilter' : 'Tidak ada nilai yang cocok'}</div>`;
+          return;
+        }
+
+        selectAllEl.disabled = false;
+        let checkedCount = 0;
+        visibleVals.forEach((v) => {
+          if (colFilterState.selected.has(v)) checkedCount += 1;
+        });
+        selectAllEl.checked = checkedCount === visibleVals.length;
+        selectAllEl.indeterminate = checkedCount > 0 && checkedCount < visibleVals.length;
+
+        listEl.innerHTML = '';
+        visibleVals.forEach((val) => {
+          const item = document.createElement('label');
+          item.className = 'cf-item';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = colFilterState.selected.has(val);
+          cb.addEventListener('change', () => {
+            if (cb.checked) colFilterState.selected.add(val);
+            else colFilterState.selected.delete(val);
+            let nowChecked = 0;
+            visibleVals.forEach((v) => {
+              if (colFilterState.selected.has(v)) nowChecked += 1;
+            });
+            selectAllEl.checked = nowChecked === visibleVals.length;
+            selectAllEl.indeterminate = nowChecked > 0 && nowChecked < visibleVals.length;
+          });
+          const span = document.createElement('span');
+          span.className = 'cf-item-text';
+          span.textContent = val;
+          item.appendChild(cb);
+          item.appendChild(span);
+          listEl.appendChild(item);
+        });
+      }
+
+      function openColFilterModal(key, colIdx, label) {
+        const st = tableViewStates[key];
+        if (!st) return;
+
+        const uniqSet = new Set();
+        st.dataRows.forEach((row) => {
+          const v = getCompactCellValue(st.headers, row, colIdx) || '-';
+          uniqSet.add(v);
+        });
+        const allValues = Array.from(uniqSet).sort(compareTableCells);
+
+        colFilterState.tableKey = key;
+        colFilterState.colIdx = colIdx;
+        colFilterState.label = label || 'Kolom';
+        colFilterState.allValues = allValues;
+        colFilterState.sortDir = (String(st.sortCol) === String(colIdx) && st.sortDir) ? st.sortDir : null;
+
+        const existing = st.colFilters && st.colFilters[colIdx];
+        if (existing instanceof Set) {
+          colFilterState.selected = new Set(allValues.filter((v) => existing.has(v)));
+        } else {
+          colFilterState.selected = new Set(allValues);
+        }
+
+        $('cf-col-title').textContent = `Filter: ${colFilterState.label}`;
+        $('cf-search').value = '';
+        syncColFilterUi();
+        renderColFilterList();
+        $('modal-col-filter').classList.remove('hidden');
+        armModalTrap();
       }
 
       function paintCompactTableBody(key, query = '') {
@@ -2202,10 +2500,10 @@
         let rows = st.dataRows.filter((row) => {
           if (q && !row.some((cell) => String(cell || '').toLowerCase().includes(q))) return false;
           for (const colIdx of visibleCols) {
-            const fVal = String(st.colFilters[colIdx] || '').trim().toLowerCase();
-            if (fVal) {
-              const cellText = getCompactCellValue(st.headers, row, colIdx).toLowerCase();
-              if (!cellText.includes(fVal)) return false;
+            const allowed = st.colFilters && st.colFilters[colIdx];
+            if (allowed instanceof Set) {
+              const cellText = getCompactCellValue(st.headers, row, colIdx) || '-';
+              if (!allowed.has(cellText)) return false;
             }
           }
           return true;
@@ -2278,8 +2576,6 @@
           const thead = document.createElement('thead');
           const headTr = document.createElement('tr');
           headTr.className = 'th-sort-row';
-          const filterTr = document.createElement('tr');
-          filterTr.className = 'th-filter-row';
 
           visibleCols.forEach((colIdx) => {
             const label = colIdx === '__HASIL_UNIT__'
@@ -2293,40 +2589,13 @@
             const th = document.createElement('th');
             th.className = 'th-sortable';
             th.dataset.colKey = String(colIdx);
-            th.title = `Urutkan menurut ${label}`;
+            th.title = `Urutkan & filter ${label}`;
             th.innerHTML = `<span class="th-sort-inner"><span>${escapeHtml(label)}</span><span class="th-sort-ind">⇅</span></span>`;
-            th.addEventListener('click', () => {
-              if (String(st.sortCol) !== String(colIdx)) {
-                st.sortCol = colIdx;
-                st.sortDir = 'asc';
-              } else if (st.sortDir === 'asc') {
-                st.sortDir = 'desc';
-              } else {
-                st.sortCol = null;
-                st.sortDir = null;
-              }
-              updateSortIndicators(key);
-              paintCompactTableBody(key, st.lastQuery || '');
-            });
+            th.addEventListener('click', () => openColFilterModal(key, colIdx, label));
             headTr.appendChild(th);
-
-            const fTh = document.createElement('th');
-            const fInp = document.createElement('input');
-            fInp.type = 'search';
-            fInp.className = 'th-filter-input';
-            fInp.placeholder = 'Filter...';
-            fInp.value = st.colFilters[colIdx] || '';
-            fInp.setAttribute('aria-label', `Filter ${label}`);
-            fInp.addEventListener('input', (e) => {
-              st.colFilters[colIdx] = e.target.value;
-              paintCompactTableBody(key, st.lastQuery || '');
-            });
-            fTh.appendChild(fInp);
-            filterTr.appendChild(fTh);
           });
 
           thead.appendChild(headTr);
-          thead.appendChild(filterTr);
           table.appendChild(thead);
 
           const tbody = document.createElement('tbody');
@@ -2488,12 +2757,11 @@
         $('set-strict-12').checked = localStorage.getItem(STORAGE_KEYS.strict12) === '1';
 
         const isSoAdmin = (nik === '02002102');
-        const hasSoAccess = (found.role === 'HOME' || isSoAdmin);
         $('btn-open-settings').classList.toggle('hidden', !isSoAdmin);
         $('btn-slider-settings').classList.toggle('hidden', !isSoAdmin);
         $('modal-settings').classList.add('hidden');
         $('slider-group-so').classList.remove('hidden');
-        $('nav-scan-label').textContent = hasSoAccess ? 'Dashboard & Scan' : 'Scan Barcode';
+        $('nav-scan-label').textContent = 'Menu Scan';
         $('bm-pending-scope').value = 'user';
 
         populateTeknisiSelect();
@@ -2537,21 +2805,18 @@
       }
 
       function navigateTo(target, { keepSlider = false } = {}) {
-        stopCamera();
+        if (target !== 'home') stopCamera();
         if (!isDesktop() && !keepSlider) setSliderOpen(false);
         setActiveNav(target);
 
         if (target === 'home') {
           state.currentPage = 'home';
           showSection('page-home');
-          const role = localStorage.getItem(STORAGE_KEYS.role);
-          const isAdmin02002102 = localStorage.getItem(STORAGE_KEYS.nik) === '02002102';
-          $('topbar-subtitle').textContent = (role === 'BERANDA' && !isAdmin02002102)
-            ? 'Scan Barcode & Operasional Teknisi'
-            : 'Dashboard Stok Opname & Teknisi';
+          $('topbar-subtitle').textContent = 'Menu Scan';
           loadDashboardStats();
           loadUpdateStatus();
           loadNotifCount();
+          startCamera('home');
         } else if (target === 'sudah_scan' || target === 'belum_scan') {
           openScanList(target);
         } else if (target === 'tukar_seri') {
@@ -2630,9 +2895,7 @@
             qrRegion: $('tsn-html5qr-region'),
             placeholder: $('tsn-cam-placeholder'),
             reticle: $('tsn-reticle'),
-            toggleBtn: null,
-            torchBtn: $('tsn-btn-torch'),
-            switchBtn: $('tsn-btn-switch')
+            torchBtn: $('tsn-btn-torch')
           };
         }
         return {
@@ -2642,9 +2905,7 @@
           qrRegion: $('html5qr-region'),
           placeholder: $('home-cam-placeholder'),
           reticle: $('home-reticle'),
-          toggleBtn: $('btn-cam-toggle'),
-          torchBtn: $('btn-cam-torch'),
-          switchBtn: $('btn-cam-switch')
+          torchBtn: $('btn-cam-torch')
         };
       }
 
@@ -2656,7 +2917,41 @@
         }
       }
 
-      async function startCamera(mode = 'home') {
+      let html5QrLoadPromise = null;
+      function ensureHtml5QrcodeLoaded() {
+        if (window.Html5Qrcode) return Promise.resolve(true);
+        if (html5QrLoadPromise) return html5QrLoadPromise;
+        html5QrLoadPromise = new Promise((resolve) => {
+          const checkWait = (timeoutMs) => new Promise((res) => {
+            const started = Date.now();
+            const timer = setInterval(() => {
+              if (window.Html5Qrcode) { clearInterval(timer); res(true); }
+              else if (Date.now() - started >= timeoutMs) { clearInterval(timer); res(false); }
+            }, 60);
+          });
+          const loadScript = (url) => new Promise((res) => {
+            const s = document.createElement('script');
+            s.src = url;
+            s.async = true;
+            s.onload = () => res(Boolean(window.Html5Qrcode));
+            s.onerror = () => res(false);
+            document.head.appendChild(s);
+          });
+          (async () => {
+            if (await checkWait(1200)) return resolve(true);
+            for (const cdn of [
+              'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js',
+              'https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js'
+            ]) {
+              if (await loadScript(cdn)) return resolve(true);
+            }
+            resolve(Boolean(window.Html5Qrcode));
+          })();
+        });
+        return html5QrLoadPromise;
+      }
+
+      async function startCamera(mode = 'home', { userTriggered = false } = {}) {
         if (state.scanner.active) {
           if (state.scanner.mode === mode) return;
           await stopCamera();
@@ -2664,6 +2959,25 @@
         state.scanner.mode = mode;
         const els = getScannerEls(mode);
         if (els.wrap) els.wrap.classList.remove('hidden');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (userTriggered) toast('Browser tidak mendukung kamera live. Gunakan Scan Foto atau Input Manual.', 'warning', 4500);
+          return;
+        }
+
+        if (!userTriggered && state.scanner.declinedInSession) {
+          return;
+        }
+
+        if (navigator.permissions && navigator.permissions.query) {
+          try {
+            const p = await navigator.permissions.query({ name: 'camera' });
+            if (p.state === 'denied') {
+              if (userTriggered) toast('Izin kamera diblokir. Aktifkan izin kamera di pengaturan situs browser.', 'warning', 4500);
+              return;
+            }
+          } catch (_) {}
+        }
 
         let useNative = false;
         if ('BarcodeDetector' in window) {
@@ -2675,46 +2989,43 @@
           } catch (_) {}
         }
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          toast('Browser tidak mendukung kamera live. Gunakan Scan Foto atau Input Manual.', 'warning', 4500);
-          return;
-        }
-
         try {
           if (useNative) {
             try {
               await startNativeScanner(els);
+              state.scanner.declinedInSession = false;
               return;
             } catch (_) {
               await stopCamera(true);
             }
           }
+          await ensureHtml5QrcodeLoaded();
+          if ((mode === 'home' && state.currentPage !== 'home') || (mode === 'tsn' && state.currentPage !== 'tukar_seri')) {
+            return;
+          }
           if (window.Html5Qrcode) {
             await startHtml5QrScanner(els);
-          } else if (useNative) {
+            state.scanner.declinedInSession = false;
+          } else if ('BarcodeDetector' in window) {
             await startNativeScanner(els);
+            state.scanner.declinedInSession = false;
           } else {
             toast('Library scanner belum termuat. Gunakan Scan Foto atau Input Manual.', 'warning', 4000);
           }
         } catch (err) {
-          toast('Gagal membuka kamera: ' + (err.message || err), 'error', 4500);
+          const msg = String(err?.message || err || '');
+          if (/notallowed|permission|denied/i.test(msg)) {
+            state.scanner.declinedInSession = true;
+          }
+          toast('Gagal membuka kamera: ' + msg, 'error', 4500);
           stopCamera();
         }
       }
 
       async function startNativeScanner(els) {
-        const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
-        state.scanner.cameras = devices;
-        if (devices.length > 1 && state.scanner.cameraIdx === 0) {
-          const backIdx = devices.findIndex((d) => /back|rear|environment|belakang/i.test(d.label || ''));
-          if (backIdx !== -1) state.scanner.cameraIdx = backIdx;
-        }
-        const selectedDevice = devices[state.scanner.cameraIdx]?.deviceId;
         const constraints = {
           audio: false,
-          video: selectedDevice
-            ? { deviceId: { exact: selectedDevice }, width: { ideal: 1280 }, height: { ideal: 720 } }
-            : { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
         };
         const stream = await navigator.mediaDevices.getUserMedia(constraints);
         state.scanner.stream = stream;
@@ -2765,20 +3076,6 @@
         state.scanner.engine = 'html5qr';
         state.scanner.active = true;
 
-        let validCams = [];
-        try {
-          const rawCams = (await window.Html5Qrcode.getCameras()) || [];
-          validCams = rawCams.filter((c) => c && typeof c.id === 'string' && c.id.trim() !== '');
-        } catch (_) {}
-        state.scanner.cameras = validCams;
-
-        if (validCams.length > 1 && state.scanner.cameraIdx === 0) {
-          const backIdx = validCams.findIndex((c) => /back|rear|environment|belakang/i.test(c.label || ''));
-          if (backIdx !== -1) state.scanner.cameraIdx = backIdx;
-        }
-        const selectedCam = validCams[state.scanner.cameraIdx];
-        const primaryTarget = (selectedCam && selectedCam.id) ? selectedCam.id : { facingMode: 'environment' };
-
         const scanCfg = {
           fps: 15,
           qrbox: (vw, vh) => ({
@@ -2788,14 +3085,7 @@
           disableFlip: false
         };
 
-        const targets = [];
-        const addTarget = (t) => {
-          const k = typeof t === 'string' ? t : JSON.stringify(t);
-          if (!targets.some((x) => (typeof x === 'string' ? x : JSON.stringify(x)) === k)) targets.push(t);
-        };
-        addTarget(primaryTarget);
-        addTarget({ facingMode: 'environment' });
-        addTarget({ facingMode: 'user' });
+        const targets = [{ facingMode: 'environment' }, { facingMode: 'user' }];
 
         let started = false;
         let lastErr = null;
@@ -2850,26 +3140,25 @@
         const active = state.scanner.active;
         const isHome = (state.scanner.mode === 'home');
 
-        $('btn-cam-toggle').textContent = (active && isHome) ? '⏹ Hentikan Kamera' : '▶ Mulai Kamera';
-        $('btn-cam-toggle').className = (active && isHome) ? 'btn btn-danger' : 'btn btn-primary';
-        $('btn-cam-switch').classList.toggle('hidden', !(active && isHome && state.scanner.cameras.length > 1));
-
         const homeTorch = $('btn-cam-torch');
         homeTorch.classList.remove('hidden');
         const homeTorchOn = active && isHome && state.scanner.torchOn;
-        homeTorch.textContent = homeTorchOn ? '🔦 Matikan Flash' : '🔦 Flash';
-        homeTorch.className = homeTorchOn ? 'btn btn-warning' : 'btn btn-outline';
+        homeTorch.textContent = '🔦';
+        homeTorch.title = homeTorchOn ? 'Matikan Flash' : 'Nyalakan Flash';
+        homeTorch.setAttribute('aria-label', homeTorch.title);
+        homeTorch.className = 'cam-ov-btn' + (homeTorchOn ? ' flash-on' : '');
 
         const tsnTorch = $('tsn-btn-torch');
         const tsnTorchOn = active && !isHome && state.scanner.torchOn;
-        tsnTorch.textContent = tsnTorchOn ? '🔦 Matikan Flash' : '🔦 Flash';
-        tsnTorch.className = tsnTorchOn ? 'btn btn-warning' : 'btn btn-outline';
-        $('tsn-btn-switch').classList.toggle('hidden', !(active && !isHome && state.scanner.cameras.length > 1));
+        tsnTorch.textContent = '🔦';
+        tsnTorch.title = tsnTorchOn ? 'Matikan Flash' : 'Nyalakan Flash';
+        tsnTorch.setAttribute('aria-label', tsnTorch.title);
+        tsnTorch.className = 'cam-ov-btn' + (tsnTorchOn ? ' flash-on' : '');
       }
 
       async function toggleTorch(targetMode = state.scanner.mode) {
         if (!state.scanner.active || state.scanner.mode !== targetMode) {
-          await startCamera(targetMode);
+          await startCamera(targetMode, { userTriggered: true });
           if (!state.scanner.active) return;
         }
         const next = !state.scanner.torchOn;
@@ -2898,13 +3187,6 @@
         } else {
           toast('Lampu flash tidak didukung pada kamera ini', 'warning');
         }
-      }
-
-      async function switchCamera(targetMode = state.scanner.mode) {
-        if (state.scanner.cameras.length < 2) return;
-        state.scanner.cameraIdx = (state.scanner.cameraIdx + 1) % state.scanner.cameras.length;
-        await stopCamera(true);
-        await startCamera(targetMode);
       }
 
       async function decodeImageFile(file) {
@@ -3546,6 +3828,67 @@
         $('modal-row-detail').addEventListener('click', (e) => {
           if (e.target.id === 'modal-row-detail') closeModalEl($('modal-row-detail'));
         });
+
+        // Column filter & sort modal
+        $('cf-sort-asc').addEventListener('click', () => {
+          colFilterState.sortDir = colFilterState.sortDir === 'asc' ? null : 'asc';
+          syncColFilterUi();
+        });
+        $('cf-sort-desc').addEventListener('click', () => {
+          colFilterState.sortDir = colFilterState.sortDir === 'desc' ? null : 'desc';
+          syncColFilterUi();
+        });
+        $('cf-search').addEventListener('input', renderColFilterList);
+        $('cf-select-all').addEventListener('change', () => {
+          const q = String($('cf-search').value || '').trim().toLowerCase();
+          const visibleVals = q
+            ? colFilterState.allValues.filter((v) => v.toLowerCase().includes(q))
+            : colFilterState.allValues;
+          const check = $('cf-select-all').checked;
+          visibleVals.forEach((v) => {
+            if (check) colFilterState.selected.add(v);
+            else colFilterState.selected.delete(v);
+          });
+          renderColFilterList();
+        });
+        $('cf-reset').addEventListener('click', () => {
+          const st = tableViewStates[colFilterState.tableKey];
+          if (st) {
+            if (st.colFilters) delete st.colFilters[colFilterState.colIdx];
+            if (String(st.sortCol) === String(colFilterState.colIdx)) {
+              st.sortCol = null;
+              st.sortDir = null;
+            }
+            updateSortIndicators(colFilterState.tableKey);
+            paintCompactTableBody(colFilterState.tableKey, st.lastQuery || '');
+          }
+          closeModalEl($('modal-col-filter'));
+        });
+        $('cf-cancel').addEventListener('click', () => closeModalEl($('modal-col-filter')));
+        $('cf-apply').addEventListener('click', () => {
+          const st = tableViewStates[colFilterState.tableKey];
+          if (st) {
+            if (!st.colFilters) st.colFilters = {};
+            if (colFilterState.selected.size >= colFilterState.allValues.length) {
+              delete st.colFilters[colFilterState.colIdx];
+            } else {
+              st.colFilters[colFilterState.colIdx] = new Set(colFilterState.selected);
+            }
+            if (colFilterState.sortDir) {
+              st.sortCol = colFilterState.colIdx;
+              st.sortDir = colFilterState.sortDir;
+            } else if (String(st.sortCol) === String(colFilterState.colIdx)) {
+              st.sortCol = null;
+              st.sortDir = null;
+            }
+            updateSortIndicators(colFilterState.tableKey);
+            paintCompactTableBody(colFilterState.tableKey, st.lastQuery || '');
+          }
+          closeModalEl($('modal-col-filter'));
+        });
+        $('modal-col-filter').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-col-filter') closeModalEl($('modal-col-filter'));
+        });
         $('bm-table-search').addEventListener('input', (e) => paintCompactTable('bm', e.target.value));
         $('laporan-table-search').addEventListener('input', (e) => paintCompactTable('laporan', e.target.value));
         $('btn-open-settings').addEventListener('click', openSettingsModal);
@@ -3586,9 +3929,8 @@
         });
 
         // Scanner Home
-        $('btn-cam-toggle').addEventListener('click', () => (state.scanner.active && state.scanner.mode === 'home') ? stopCamera() : startCamera('home'));
+        $('home-cam-placeholder').addEventListener('click', () => startCamera('home', { userTriggered: true }));
         $('btn-cam-torch').addEventListener('click', () => toggleTorch('home'));
-        $('btn-cam-switch').addEventListener('click', () => switchCamera('home'));
         $('btn-open-fullscreen-scan').addEventListener('click', async () => {
           const box = $('home-camera-box');
           if (box.requestFullscreen) { try { await box.requestFullscreen(); } catch (_) {} }
@@ -3651,11 +3993,10 @@
         });
         $('tsn-btn-cam').addEventListener('click', () => {
           if (state.scanner.active && state.scanner.mode === 'tsn') stopCamera();
-          else startCamera('tsn');
+          else startCamera('tsn', { userTriggered: true });
         });
         $('tsn-btn-cam-stop').addEventListener('click', () => stopCamera());
         $('tsn-btn-torch').addEventListener('click', () => toggleTorch('tsn'));
-        $('tsn-btn-switch').addEventListener('click', () => switchCamera('tsn'));
         $('tsn-btn-simpan').addEventListener('click', saveTukarSeri);
         $('tsn-scan-file').addEventListener('change', async (e) => {
           const file = e.target.files?.[0];
@@ -3685,8 +4026,15 @@
         $('bm-pending-scope').addEventListener('change', loadBerandaModuleData);
       }
 
-      initEvents();
-      initLogin();
+      function startApp() {
+        initEvents();
+        initLogin();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startApp);
+      } else {
+        startApp();
+      }
     })();
   </script>
 </body>
