@@ -1368,20 +1368,95 @@
     }
 
     .toast-container {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 90; display: flex; flex-direction: column; gap: 8px;
-      width: min(94vw, 440px); pointer-events: none;
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: min(92vw, 420px);
+      pointer-events: none;
     }
     .toast {
-      background: #0f172a; color: #fff; padding: 11px 15px; border-radius: 4px;
-      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      pointer-events: auto; animation: fadeUp 0.18s ease;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+      color: #fff;
+      padding: 9px 14px 10px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      line-height: 1.35;
+      box-shadow: 0 10px 24px -6px rgba(185, 28, 28, 0.48), 0 4px 10px rgba(15, 23, 42, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: fit-content;
+      max-width: 100%;
+      cursor: pointer;
+      pointer-events: auto;
+      animation: toastSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.success { background: #065f46; }
-    .toast.error { background: #991b1b; }
-    .toast.warning { background: #92400e; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .toast.success,
+    .toast.error,
+    .toast.warning,
+    .toast.info {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+      color: #fff;
+    }
+    .toast.is-leaving {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+    .toast-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .toast-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .toast-text {
+      text-align: left;
+      word-break: break-word;
+    }
+    .toast-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.55);
+      transform-origin: left center;
+      animation: toastBarShrink linear forwards;
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastBarShrink {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
 
     .history-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .history-chip {
@@ -2995,12 +3070,32 @@
         paintCompactTableBody(key, query);
       }
 
+      const TOAST_ICONS = {
+        success: '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+        warning: '<svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>',
+        error: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+
       function toast(msg, type = 'info', ms = 3200) {
         const el = document.createElement('div');
         el.className = `toast ${type}`;
-        el.textContent = msg;
+        const iconSvg = TOAST_ICONS[type] || TOAST_ICONS.info;
+        el.innerHTML = `
+          <span class="toast-icon" aria-hidden="true">${iconSvg}</span>
+          <span class="toast-text">${escapeHtml(msg)}</span>
+          <span class="toast-bar" style="animation-duration:${Math.max(400, Number(ms) || 3200)}ms;"></span>
+        `;
+        let gone = false;
+        const dismiss = () => {
+          if (gone) return;
+          gone = true;
+          el.classList.add('is-leaving');
+          setTimeout(() => el.remove(), 200);
+        };
+        el.addEventListener('click', dismiss);
         $('toast-container').appendChild(el);
-        setTimeout(() => el.remove(), ms);
+        setTimeout(dismiss, Math.max(400, Number(ms) || 3200));
       }
 
       function playBeep(ok = true) {
