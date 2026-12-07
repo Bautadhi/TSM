@@ -391,25 +391,6 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 32px;
-      background: transparent;
-      border: 0;
-      padding: 0 4px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .user-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
-    }
     .icon-btn {
       height: 32px;
       background: rgba(255, 255, 255, 0.12);
@@ -1492,7 +1473,7 @@
           </div>
         </div>
         <div class="slider-foot-actions">
-          <button id="btn-slider-settings" class="btn btn-outline" style="padding:7px 8px;font-size:11px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.18);" type="button">⚙ Pengaturan</button>
+          <button id="btn-slider-settings" class="btn btn-outline" style="padding:7px 8px;font-size:11px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.18);" type="button">Pengaturan</button>
           <button id="btn-slider-logout" class="btn btn-danger" style="padding:7px 8px;font-size:11px;" type="button">Keluar</button>
         </div>
       </div>
@@ -1514,10 +1495,6 @@
               <span>🔔</span>
               <span id="topbar-notif-badge" class="notif-top-badge">0</span>
             </button>
-            <div class="user-pill" title="NIK Pengguna Aktif">
-              <span class="user-dot"></span>
-              <span id="header-user-name" class="mono">02002102</span>
-            </div>
           </div>
         </div>
       </header>
@@ -1791,7 +1768,7 @@
   <div id="modal-settings" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-head">
-        <h3>⚙ Pengaturan Aplikasi</h3>
+        <h3>Pengaturan Aplikasi</h3>
         <button class="btn btn-outline" type="button" id="btn-close-settings">Tutup</button>
       </div>
       <div class="field">
@@ -2746,7 +2723,6 @@
         $('view-login').classList.add('hidden');
         $('app-shell').classList.remove('hidden');
 
-        $('header-user-name').textContent = nik || activeUser;
         $('slider-user-fullname').textContent = found.fullName;
         $('slider-user-nik').textContent = `NIK: ${nik}`;
         $('slider-avatar').textContent = (found.fullName || 'U').charAt(0);
@@ -3904,7 +3880,6 @@
           localStorage.setItem(STORAGE_KEYS.format, fmt);
           localStorage.setItem(STORAGE_KEYS.user, pet);
           localStorage.setItem(STORAGE_KEYS.strict12, strict);
-          $('header-user-name').textContent = localStorage.getItem(STORAGE_KEYS.nik) || pet;
           closeModalEl($('modal-settings'));
           toast('Pengaturan disimpan', 'success');
         });
