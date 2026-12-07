@@ -205,7 +205,7 @@
       justify-content: space-between;
       gap: 8px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
@@ -235,6 +235,37 @@
     }
     .slider-item-text {
       white-space: nowrap;
+    }
+    .slider-chevron {
+      font-size: 11px;
+      opacity: 0.75;
+      transition: transform 0.18s ease;
+    }
+    .slider-item.expanded .slider-chevron {
+      transform: rotate(180deg);
+    }
+    .slider-item:not(.slider-subitem) {
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.05);
+      margin-top: 4px;
+    }
+    .slider-item:not(.slider-subitem):hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .slider-sublist {
+      margin: 2px 0 6px 14px;
+      padding-left: 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .slider-subitem {
+      padding: 6px 9px;
+      font-weight: 400;
+      color: #cbd5e1;
+    }
+    .slider-subitem.active {
+      font-weight: 500;
     }
     .slider-badge {
       font-size: 10px;
@@ -1365,6 +1396,242 @@
       background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
       margin-bottom: 10px; line-height: 1.45;
     }
+
+    /* Cetak Surat Jalan */
+    .sj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+    @media (max-width: 640px) {
+      .sj-grid { grid-template-columns: 1fr; }
+    }
+    .sj-picker-card {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+    .sj-picker-list {
+      max-height: 210px;
+      overflow-y: auto;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .sj-pick-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sj-pick-row:last-child { border-bottom: 0; }
+    .sj-pick-row:hover { background: var(--primary-soft); }
+    .sj-item-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 8px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+    }
+    .sj-item-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 62px 1fr 62px 96px 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .sj-item-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sj-item-grid .sj-col-type { grid-column: 1 / -1; }
+      .sj-item-grid .sj-col-del { justify-self: end; }
+    }
+    .sj-sheet-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 4px;
+    }
+    .sj-sheet {
+      background: #fff;
+      color: #000;
+      border: 1px solid var(--border-strong);
+      padding: 18px 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      line-height: 1.32;
+      min-width: 680px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sj-form-banner {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px;
+      align-items: center;
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+      padding: 5px 4px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .sj-form-pt { font-size: 13px; text-align: left; }
+    .sj-form-title { font-size: 14px; text-align: center; letter-spacing: 0.3px; }
+    .sj-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    .sj-meta-top-table { border-collapse: collapse; }
+    .sj-meta-top-table td { padding: 1px 4px 1px 0; vertical-align: top; }
+    .sj-tx-list {
+      margin: 4px 0 8px 34px;
+      font-size: 10.5px;
+    }
+    .sj-tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+    .sj-tx-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sj-chk-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 11px;
+      height: 13px;
+      border: 1.4px solid #000;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .sj-tx-area {
+      font-weight: 800;
+      padding-right: 110px;
+      font-size: 11px;
+    }
+    .sj-req-note {
+      font-size: 9.5px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+    .sj-print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .sj-print-table th,
+    .sj-print-table td {
+      border: 1px solid #000;
+      padding: 2.5px 5px;
+      height: 18px;
+      vertical-align: middle;
+    }
+    .sj-print-table th {
+      background: #00b0f0;
+      color: #000;
+      font-weight: 800;
+      font-size: 10px;
+      text-align: center;
+      text-transform: uppercase;
+      padding: 4px 4px;
+    }
+    .sj-sub-note {
+      font-size: 9.5px;
+      margin: 2px 0 10px;
+    }
+    .sj-mid-sign-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 6px 0 12px 34px;
+    }
+    .sj-sign-box {
+      border-collapse: collapse;
+      width: 220px;
+      font-size: 10.5px;
+      text-align: center;
+    }
+    .sj-sign-box th,
+    .sj-sign-box td {
+      border: 1.5px solid #000;
+      width: 50%;
+    }
+    .sj-sign-box th {
+      padding: 3px 6px;
+      font-weight: 800;
+    }
+    .sj-sign-blank {
+      height: 48px;
+    }
+    .sj-sign-role {
+      padding: 3px 6px;
+      font-weight: 800;
+    }
+    .sj-doc-code {
+      font-size: 9.5px;
+      margin-top: 14px;
+      padding-right: 4px;
+    }
+    .sj-footer-notes {
+      font-size: 9.5px;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .sj-printed-at {
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      font-style: italic;
+      border-bottom: 2px solid #000;
+      padding-bottom: 5px;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body {
+        background: #fff !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      #view-login, .left-slider, .slider-backdrop, .topbar, .status-strip,
+      .toast-container, .modal-backdrop, #global-loader, .no-print,
+      #page-home, #page-scan-list, #page-tukar-seri, #page-tidak-terdaftar,
+      #page-laporan, #page-beranda-module {
+        display: none !important;
+      }
+      #app-shell, .app-content, .main, #page-surat-jalan, .sj-sheet-wrap {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+      #sj-print-sheet {
+        border: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1411,57 +1678,89 @@
       </div>
 
       <nav class="slider-nav">
-        <div class="slider-group-label">Menu Utama</div>
-        <button id="nav-btn-scan" class="slider-item active" type="button" data-nav="home">
-          <span class="slider-item-left"><span class="slider-item-icon">📷</span><span class="slider-item-text" id="nav-scan-label">Scan Barcode</span></span>
-        </button>
-
         <div id="slider-group-so">
-          <div class="slider-group-label">Stok Opname</div>
-          <button class="slider-item" type="button" data-nav="sudah_scan">
-            <span class="slider-item-left"><span class="slider-item-icon">✓</span><span class="slider-item-text">Sudah Scan</span></span>
-            <span class="slider-badge ok" id="nav-badge-sudah">0</span>
+          <button id="btn-so-menu" class="slider-item expanded" type="button" aria-expanded="true">
+            <span class="slider-item-left"><span class="slider-item-icon">📦</span><span class="slider-item-text">STOK OPNAME</span></span>
+            <span class="slider-chevron">▾</span>
           </button>
-          <button class="slider-item" type="button" data-nav="belum_scan">
-            <span class="slider-item-left"><span class="slider-item-icon">⏳</span><span class="slider-item-text">Belum Scan</span></span>
-            <span class="slider-badge warn" id="nav-badge-belum">0</span>
+          <div id="so-submenu" class="slider-sublist">
+            <button id="nav-btn-scan" class="slider-item slider-subitem active" type="button" data-nav="home">
+              <span class="slider-item-left"><span class="slider-item-icon">📷</span><span class="slider-item-text" id="nav-scan-label">Menu Scan</span></span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="sudah_scan">
+              <span class="slider-item-left"><span class="slider-item-icon">✓</span><span class="slider-item-text">Sudah Scan</span></span>
+              <span class="slider-badge ok" id="nav-badge-sudah">0</span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="belum_scan">
+              <span class="slider-item-left"><span class="slider-item-icon">⏳</span><span class="slider-item-text">Belum Scan</span></span>
+              <span class="slider-badge warn" id="nav-badge-belum">0</span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="tukar_seri">
+              <span class="slider-item-left"><span class="slider-item-icon">⇄</span><span class="slider-item-text">Tukar No Seri</span></span>
+              <span class="slider-badge" id="nav-badge-tsn">0</span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="tidak_terdaftar">
+              <span class="slider-item-left"><span class="slider-item-icon">!</span><span class="slider-item-text">Tidak Terdaftar</span></span>
+              <span class="slider-badge danger" id="nav-badge-tidak">0</span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="laporan">
+              <span class="slider-item-left"><span class="slider-item-icon">📄</span><span class="slider-item-text">Laporan SO</span></span>
+            </button>
+          </div>
+          <button id="btn-sj-menu" class="slider-item expanded" type="button" aria-expanded="true">
+            <span class="slider-item-left"><span class="slider-item-icon">🚚</span><span class="slider-item-text">CETAK SURAT JALAN</span></span>
+            <span class="slider-chevron">▾</span>
           </button>
-          <button class="slider-item" type="button" data-nav="tukar_seri">
-            <span class="slider-item-left"><span class="slider-item-icon">⇄</span><span class="slider-item-text">Tukar No Seri</span></span>
-            <span class="slider-badge" id="nav-badge-tsn">0</span>
-          </button>
-          <button class="slider-item" type="button" data-nav="tidak_terdaftar">
-            <span class="slider-item-left"><span class="slider-item-icon">!</span><span class="slider-item-text">Tidak Terdaftar</span></span>
-            <span class="slider-badge danger" id="nav-badge-tidak">0</span>
-          </button>
-          <button class="slider-item" type="button" data-nav="laporan">
-            <span class="slider-item-left"><span class="slider-item-icon">📄</span><span class="slider-item-text">Laporan SO</span></span>
-          </button>
+          <div id="sj-submenu" class="slider-sublist">
+            <button class="slider-item slider-subitem" type="button" data-nav="sj_tsn">
+              <span class="slider-item-left"><span class="slider-item-text">TSN</span></span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="sj_mob">
+              <span class="slider-item-left"><span class="slider-item-text">MOB</span></span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="sj_tsp">
+              <span class="slider-item-left"><span class="slider-item-text">TSP</span></span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="sj_trade_in">
+              <span class="slider-item-left"><span class="slider-item-text">Trade In</span></span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="sj_acc_panel">
+              <span class="slider-item-left"><span class="slider-item-text">Acc Panel</span></span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="sj_grade_bs">
+              <span class="slider-item-left"><span class="slider-item-text">Grade BS</span></span>
+            </button>
+          </div>
         </div>
 
-        <div class="slider-group-label">Teknisi &amp; Operasional</div>
-        <button class="slider-item" type="button" data-nav="grafik">
-          <span class="slider-item-left"><span class="slider-item-icon">📈</span><span class="slider-item-text">Grafik Teknisi</span></span>
+        <button id="btn-teknisi-menu" class="slider-item expanded" type="button" aria-expanded="true">
+          <span class="slider-item-left"><span class="slider-item-icon">🛠</span><span class="slider-item-text">TEKNISI</span></span>
+          <span class="slider-chevron">▾</span>
         </button>
-        <button class="slider-item" type="button" data-nav="pending">
-          <span class="slider-item-left"><span class="slider-item-icon">📌</span><span class="slider-item-text">Pending</span></span>
-        </button>
-        <button class="slider-item" type="button" data-nav="insentif">
-          <span class="slider-item-left"><span class="slider-item-icon">💰</span><span class="slider-item-text">Insentif Teknisi</span></span>
-        </button>
-        <button class="slider-item" type="button" data-nav="output">
-          <span class="slider-item-left"><span class="slider-item-icon">📊</span><span class="slider-item-text">Output Teknisi</span></span>
-        </button>
-        <button class="slider-item" type="button" data-nav="notifikasi">
-          <span class="slider-item-left"><span class="slider-item-icon">🔔</span><span class="slider-item-text">Notifikasi</span></span>
-          <span class="slider-badge warn" id="nav-badge-notif">0</span>
-        </button>
-        <button class="slider-item" type="button" data-nav="absen">
-          <span class="slider-item-left"><span class="slider-item-icon">🗓</span><span class="slider-item-text">Absen Teknisi</span></span>
-        </button>
-        <button class="slider-item" type="button" data-nav="link">
-          <span class="slider-item-left"><span class="slider-item-icon">🔗</span><span class="slider-item-text">Link Form (Teknisi/CS)</span></span>
-        </button>
+        <div id="teknisi-submenu" class="slider-sublist">
+          <button class="slider-item slider-subitem" type="button" data-nav="grafik">
+            <span class="slider-item-left"><span class="slider-item-icon">📈</span><span class="slider-item-text">Grafik Teknisi</span></span>
+          </button>
+          <button class="slider-item slider-subitem" type="button" data-nav="pending">
+            <span class="slider-item-left"><span class="slider-item-icon">📌</span><span class="slider-item-text">Pending</span></span>
+          </button>
+          <button class="slider-item slider-subitem" type="button" data-nav="insentif">
+            <span class="slider-item-left"><span class="slider-item-icon">💰</span><span class="slider-item-text">Insentif Teknisi</span></span>
+          </button>
+          <button class="slider-item slider-subitem" type="button" data-nav="output">
+            <span class="slider-item-left"><span class="slider-item-icon">📊</span><span class="slider-item-text">Output Teknisi</span></span>
+          </button>
+          <button class="slider-item slider-subitem" type="button" data-nav="notifikasi">
+            <span class="slider-item-left"><span class="slider-item-icon">🔔</span><span class="slider-item-text">Notifikasi</span></span>
+            <span class="slider-badge warn" id="nav-badge-notif">0</span>
+          </button>
+          <button class="slider-item slider-subitem" type="button" data-nav="absen">
+            <span class="slider-item-left"><span class="slider-item-icon">🗓</span><span class="slider-item-text">Absen Teknisi</span></span>
+          </button>
+          <button class="slider-item slider-subitem" type="button" data-nav="link">
+            <span class="slider-item-left"><span class="slider-item-icon">🔗</span><span class="slider-item-text">Link Form (Teknisi/CS)</span></span>
+          </button>
+        </div>
       </nav>
 
       <div class="slider-foot">
@@ -1719,6 +2018,91 @@
           </div>
         </section>
 
+        <!-- SUBPAGE: CETAK SURAT JALAN (TSN & COMING SOON SUBMENUS) -->
+        <section id="page-surat-jalan" class="hidden">
+          <div id="sj-coming-soon" class="card no-print hidden" style="text-align:center;padding:34px 16px;">
+            <div style="font-size:34px;margin-bottom:8px;">🚚</div>
+            <h3 id="sj-cs-title" style="margin:0 0 8px;font-size:16px;font-weight:800;">Surat Jalan</h3>
+            <span class="pill pill-amber" style="display:inline-block;margin-bottom:10px;">COMING SOON</span>
+            <p id="sj-cs-desc" style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;">Fitur Cetak Surat Jalan untuk kategori ini akan segera hadir (Coming Soon).</p>
+          </div>
+
+          <div id="sj-tsn-panel">
+            <div class="card form-frame sj-editor-card no-print">
+            <div class="card-header">
+              <h3 class="card-title">🚚 Cetak Surat Jalan (TSN)</h3>
+              <div class="btn-row">
+                <button id="sj-btn-load-tsn" class="btn btn-soft btn-sm" type="button">Muat Tukar Seri</button>
+                <button id="sj-btn-add-row" class="btn btn-outline btn-sm" type="button">+ Baris Manual</button>
+              </div>
+            </div>
+
+            <div class="sj-grid">
+              <div class="field">
+                <label for="sj-no">NOMOR</label>
+                <input id="sj-no" class="input mono" type="text" placeholder="099/ADM/SRV_TSM/XII/2026" />
+              </div>
+              <div class="field">
+                <label for="sj-tgl">TANGGAL</label>
+                <input id="sj-tgl" class="input" type="text" placeholder="DD/MM/YYYY" />
+              </div>
+              <div class="field">
+                <label for="sj-tujuan">KEPADA</label>
+                <input id="sj-tujuan" class="input" type="text" placeholder="(Kepala Gudang)" />
+              </div>
+              <div class="field">
+                <label for="sj-cabang">CABANG / AREA</label>
+                <input id="sj-cabang" class="input" type="text" placeholder="TSM" />
+              </div>
+              <div class="field">
+                <label for="sj-dibuat">DIBUAT OLEH</label>
+                <input id="sj-dibuat" class="input" type="text" placeholder="Adm Sales" />
+              </div>
+              <div class="field">
+                <label for="sj-disetujui">DISETUJUI</label>
+                <input id="sj-disetujui" class="input" type="text" placeholder="Kepala" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sj-tx-type">JENIS TRANSAKSI (CENTANG `v`)</label>
+              <select id="sj-tx-type" class="select"></select>
+            </div>
+
+            <div id="sj-picker-card" class="sj-picker-card hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong style="font-size:12px;">Pilih Barang dari Tukar No Seri</strong>
+                <button id="sj-pick-close" class="btn btn-outline btn-sm" type="button">Tutup</button>
+              </div>
+              <div class="btn-row" style="margin-bottom:6px;">
+                <input id="sj-pick-search" class="input" style="flex:1;min-width:150px;" type="search" placeholder="Cari Type / No Seri..." />
+                <button id="sj-pick-all" class="btn btn-soft btn-sm" type="button">Pilih Semua</button>
+              </div>
+              <div id="sj-pick-list" class="sj-picker-list"></div>
+              <div class="btn-row" style="justify-content:flex-end;">
+                <button id="sj-pick-apply" class="btn btn-primary btn-sm" type="button">Tambahkan Terpilih</button>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                <span style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Daftar Barang (<span id="sj-item-count">0</span>)</span>
+              </div>
+              <div id="sj-items-list"></div>
+            </div>
+
+            <div class="btn-row" style="margin-top:10px;">
+              <button id="sj-btn-print" class="btn btn-primary" type="button">🖨 Cetak / Simpan PDF</button>
+              <button id="sj-btn-reset" class="btn btn-outline" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="sj-sheet-wrap">
+            <div id="sj-print-sheet" class="sj-sheet"></div>
+          </div>
+          </div>
+        </section>
+
         <!-- SUBPAGE: UNIVERSAL OPERATIONAL / TEKNISI VIEW (GRAFIK, PENDING, INSENTIF, OUTPUT, NOTIF, ABSEN, LINK) -->
         <section id="page-beranda-module" class="hidden">
           <div id="bm-controls" class="btn-row hidden" style="margin-bottom:8px;">
@@ -1911,6 +2295,7 @@
         strict12: 'scaner_strict_12'
       };
       const LAST_TSP_KEY = 'scaner_last_tsn_tsp';
+      const SJ_DRAFT_KEY = 'scaner_sj_draft_v1';
 
       // =========================================================
       // STATE
@@ -1924,6 +2309,9 @@
         tdSelectedOriginalSeri: '',
         editTargetSeri: '',
         scanHistory: [],
+        sjItems: [],
+        sjSudahList: [],
+        sjPickSelected: new Set(),
         berandaModule: 'grafik',
         scanner: {
           active: false,
@@ -2791,17 +3179,32 @@
       // =========================================================
       const PAGE_IDS = [
         'page-home', 'page-scan-list', 'page-tukar-seri',
-        'page-tidak-terdaftar', 'page-laporan', 'page-beranda-module'
+        'page-tidak-terdaftar', 'page-laporan', 'page-surat-jalan', 'page-beranda-module'
       ];
 
       function showSection(id) {
         PAGE_IDS.forEach((p) => $(p).classList.toggle('hidden', p !== id));
       }
 
+      const SO_SUBMENU_KEYS = new Set(['home', 'sudah_scan', 'belum_scan', 'tukar_seri', 'tidak_terdaftar', 'laporan']);
+      const TEKNISI_SUBMENU_KEYS = new Set(['grafik', 'pending', 'insentif', 'output', 'notifikasi', 'absen', 'link']);
+
+      function setSubmenuOpen(btnId, subId, forceOpen) {
+        const btn = $(btnId);
+        const sub = $(subId);
+        if (!btn || !sub) return;
+        const open = (typeof forceOpen === 'boolean') ? forceOpen : sub.classList.contains('hidden');
+        sub.classList.toggle('hidden', !open);
+        btn.classList.toggle('expanded', open);
+        btn.setAttribute('aria-expanded', String(open));
+      }
+
       function navigateTo(target, { keepSlider = false } = {}) {
         if (target !== 'home') stopCamera();
         if (!isDesktop() && !keepSlider) setSliderOpen(false);
         setActiveNav(target);
+        if (SO_SUBMENU_KEYS.has(target)) setSubmenuOpen('btn-so-menu', 'so-submenu', true);
+        if (TEKNISI_SUBMENU_KEYS.has(target)) setSubmenuOpen('btn-teknisi-menu', 'teknisi-submenu', true);
 
         if (target === 'home') {
           state.currentPage = 'home';
@@ -2819,6 +3222,8 @@
           openTidakTerdaftar();
         } else if (target === 'laporan') {
           loadLaporanPage();
+        } else if (SJ_SUBMENU_LABELS[target]) {
+          openSuratJalan(target);
         } else {
           openBerandaModule(target);
         }
@@ -3679,6 +4084,443 @@
       }
 
       // =========================================================
+      // CETAK SURAT JALAN (FORM PERMINTAAN BARANG JADI — SUMBER TUKAR SERI)
+      // =========================================================
+      const SJ_TX_OPTIONS = [
+        'TRANSFER STOCK KE PERWAKILAN LAIN (TFR)',
+        'PENUKARAN NO SERI UNTUK BARANG SERVICE (TSN) WEB MENU 09.10',
+        'PENUKARAN TYPE BEDA UNTUK BARANG SERVICE (MSV masuk, PSV keluar)',
+        'PENUKARAN TYPE BEDA TAMBAH HARGA (MOB-TFR/MFR-PSO-LSO)',
+        'PENERIMAAN RETUR/POTONG PIUTANG (MOB - TFR/MFR)',
+        'TRANSFER KE SERVICE (TFR)',
+        'PEMAKAIAN SENDIRI PT. SKM / KONSUMTIF (PFA)',
+        'PEMAKAIAN LAIN-LAIN POT BUDGET SALES (DMF)',
+        'PEMAKAIAN LAIN-LAIN POT BUDGET HIT (DMH)',
+        'BON PINJAM (BPJ )',
+        'TRANSFER KE TOKO KONSINYASI (TKY)',
+        'TRANSFER KE LOKASI SPREADING (TFL)',
+        'PENGELUARAN STOK UNTUK KEPERLUAN DEMO LIVE (PFM)',
+        'TRANSFER KE LOKASI BS (TBS)',
+        'WRITE OFF STOK (PWF)'
+      ];
+
+      function populateSjTxSelect() {
+        const sel = $('sj-tx-type');
+        if (!sel || sel.options.length > 0) return;
+        SJ_TX_OPTIONS.forEach((lbl, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = lbl;
+          sel.appendChild(opt);
+        });
+        sel.value = '1';
+      }
+
+      function getDefaultSjNo() {
+        const d = new Date();
+        const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+        const rom = romans[d.getMonth()] || 'I';
+        return `001/ADM/SRV_TSM/${rom}/${d.getFullYear()}`;
+      }
+
+      function getTodayDisplayDate() {
+        const d = new Date();
+        const day = String(d.getDate()).padStart(2, '0');
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        return `${day}/${m}/${d.getFullYear()}`;
+      }
+
+      function getPrintedTimestamp() {
+        const d = new Date();
+        const day = String(d.getDate()).padStart(2, '0');
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const yy = String(d.getFullYear()).slice(-2);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        const ss = String(d.getSeconds()).padStart(2, '0');
+        return `DICETAK TANGGAL ${day}/${m}/${yy} PUKUL ${hh}.${mm}.${ss}`;
+      }
+
+      function saveSjDraft() {
+        try {
+          const payload = {
+            no: $('sj-no').value,
+            tgl: $('sj-tgl').value,
+            tujuan: $('sj-tujuan').value,
+            cabang: $('sj-cabang').value,
+            dibuat: $('sj-dibuat').value,
+            disetujui: $('sj-disetujui').value,
+            txType: $('sj-tx-type').value,
+            items: state.sjItems
+          };
+          localStorage.setItem(SJ_DRAFT_KEY, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      function loadSjDraft() {
+        populateSjTxSelect();
+        const draft = safeJsonParse(localStorage.getItem(SJ_DRAFT_KEY) || '', null);
+        $('sj-no').value = draft?.no || getDefaultSjNo();
+        $('sj-tgl').value = draft?.tgl || getTodayDisplayDate();
+        $('sj-tujuan').value = draft?.tujuan || '(Kepala Gudang)';
+        $('sj-cabang').value = draft?.cabang || 'TSM';
+        $('sj-dibuat').value = draft?.dibuat || 'Adm Sales';
+        $('sj-disetujui').value = draft?.disetujui || 'Kepala';
+        $('sj-tx-type').value = draft?.txType ?? '1';
+        state.sjItems = Array.isArray(draft?.items) ? draft.items : [];
+      }
+
+      const SJ_SUBMENU_LABELS = {
+        sj_tsn: 'TSN',
+        sj_mob: 'MOB',
+        sj_tsp: 'TSP',
+        sj_trade_in: 'TRADE IN',
+        sj_acc_panel: 'ACC PANEL',
+        sj_grade_bs: 'GRADE BS'
+      };
+
+      async function openSuratJalan(subKey = 'sj_tsn') {
+        const label = SJ_SUBMENU_LABELS[subKey] || 'TSN';
+        state.currentPage = subKey;
+        showSection('page-surat-jalan');
+        $('sj-submenu').classList.remove('hidden');
+        $('btn-sj-menu').classList.add('expanded');
+        $('btn-sj-menu').setAttribute('aria-expanded', 'true');
+        $('topbar-subtitle').textContent = `Cetak Surat Jalan — ${label}`;
+
+        if (subKey !== 'sj_tsn') {
+          $('sj-tsn-panel').classList.add('hidden');
+          $('sj-coming-soon').classList.remove('hidden');
+          $('sj-cs-title').textContent = `Cetak Surat Jalan — ${label}`;
+          $('sj-cs-desc').textContent = `Sub menu ${label} saat ini belum tersedia (Coming Soon).`;
+          return;
+        }
+
+        $('sj-coming-soon').classList.add('hidden');
+        $('sj-tsn-panel').classList.remove('hidden');
+        loadSjDraft();
+        renderSjItems();
+        renderSjPreview();
+        if (state.sjItems.length === 0) {
+          await loadSjTukarSeri(true);
+        }
+      }
+
+      function renderSjItems() {
+        $('sj-item-count').textContent = state.sjItems.length;
+        const wrap = $('sj-items-list');
+        wrap.innerHTML = '';
+        if (state.sjItems.length === 0) {
+          wrap.innerHTML = '<div style="text-align:center;padding:14px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-muted);font-size:12px;">Belum ada barang. Klik <strong>Muat Tukar Seri</strong> atau <strong>+ Baris Manual</strong>.</div>';
+          return;
+        }
+        state.sjItems.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'sj-item-card';
+          card.innerHTML = `
+            <div class="sj-item-grid">
+              <input class="input sj-col-type" data-f="typeKeluar" type="text" placeholder="Type Keluar" value="${escapeHtml(item.typeKeluar || '')}" />
+              <input class="input" data-f="qtyOut" type="number" min="1" placeholder="Qty Out" value="${escapeHtml(String(item.qtyOut ?? 1))}" />
+              <input class="input" data-f="typeMasuk" type="text" placeholder="Type Masuk*" value="${escapeHtml(item.typeMasuk || '')}" />
+              <input class="input" data-f="qtyIn" type="text" placeholder="Qty In" value="${escapeHtml(item.qtyIn || '')}" />
+              <input class="input" data-f="selisih" type="text" placeholder="Selisih Harga" value="${escapeHtml(item.selisih || '')}" />
+              <input class="input mono" data-f="seri" type="text" placeholder="No Seri" value="${escapeHtml(item.seri || '')}" />
+              <input class="input mono" data-f="scl" type="text" placeholder="No SCL / Ket" value="${escapeHtml(item.scl || '')}" />
+              <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
+            </div>
+          `;
+          card.querySelectorAll('input[data-f]').forEach((inp) => {
+            inp.addEventListener('input', () => {
+              const f = inp.dataset.f;
+              state.sjItems[idx][f] = f === 'qtyOut' ? Math.max(1, Number(inp.value) || 1) : inp.value;
+              saveSjDraft();
+              renderSjPreview();
+            });
+          });
+          card.querySelector('.sj-col-del').addEventListener('click', () => {
+            state.sjItems.splice(idx, 1);
+            saveSjDraft();
+            renderSjItems();
+            renderSjPreview();
+          });
+          wrap.appendChild(card);
+        });
+      }
+
+      function formatSjKeteranganHtml(it) {
+        const seri = String(it.seri || '').trim();
+        const scl = String(it.scl || '').trim();
+        if (seri && scl) {
+          return `<div style="display:flex;justify-content:space-between;gap:8px;"><span class="mono">${escapeHtml(seri)}</span><span>-</span><span class="mono">${escapeHtml(scl)}</span></div>`;
+        }
+        if (seri) return `<span class="mono">${escapeHtml(seri)}</span>`;
+        if (scl) return `<span class="mono">${escapeHtml(scl)}</span>`;
+        return '';
+      }
+
+      function renderSjPreview() {
+        const no = $('sj-no').value.trim() || '-';
+        const tgl = $('sj-tgl').value.trim() || '-';
+        const tujuan = $('sj-tujuan').value.trim() || '(Kepala Gudang)';
+        const cabang = $('sj-cabang').value.trim() || 'TSM';
+        const dibuat = $('sj-dibuat').value.trim() || 'Adm Sales';
+        const disetujui = $('sj-disetujui').value.trim() || 'Kepala';
+        const txIdx = Number($('sj-tx-type').value);
+
+        const txRowsHtml = SJ_TX_OPTIONS.map((lbl, idx) => `
+          <div class="sj-tx-row">
+            <div class="sj-tx-left">
+              <span class="sj-chk-box">${idx === txIdx ? 'v' : '&nbsp;'}</span>
+              <span>${escapeHtml(lbl)}</span>
+            </div>
+            ${idx === 2 ? `<span class="sj-tx-area">${escapeHtml(cabang)}</span>` : ''}
+          </div>
+        `).join('');
+
+        const totalRows = Math.max(20, state.sjItems.length);
+        let tableRowsHtml = '';
+        for (let i = 0; i < totalRows; i += 1) {
+          const it = state.sjItems[i];
+          if (it) {
+            tableRowsHtml += `
+              <tr>
+                <td style="text-align:center;width:30px;">${i + 1}</td>
+                <td>${escapeHtml(it.typeKeluar || '')}</td>
+                <td style="text-align:center;width:54px;">${escapeHtml(String(it.qtyOut ?? 1))}</td>
+                <td>${escapeHtml(it.typeMasuk || '')}</td>
+                <td style="text-align:center;width:50px;">${escapeHtml(it.qtyIn || '')}</td>
+                <td style="text-align:right;width:82px;">${escapeHtml(it.selisih || '')}</td>
+                <td>${formatSjKeteranganHtml(it)}</td>
+              </tr>
+            `;
+          } else {
+            tableRowsHtml += `
+              <tr>
+                <td style="width:30px;">&nbsp;</td>
+                <td></td>
+                <td style="width:54px;"></td>
+                <td></td>
+                <td style="width:50px;"></td>
+                <td style="width:82px;"></td>
+                <td></td>
+              </tr>
+            `;
+          }
+        }
+
+        $('sj-print-sheet').innerHTML = `
+          <div class="sj-form-banner">
+            <div class="sj-form-pt">PT. SKM</div>
+            <div class="sj-form-title">FORM PERMINTAAN BARANG JADI</div>
+            <div></div>
+          </div>
+
+          <div class="sj-meta-top">
+            <table class="sj-meta-top-table">
+              <tr>
+                <td style="width:68px;">NOMOR</td>
+                <td style="width:10px;">:</td>
+                <td class="mono" style="font-weight:700;">${escapeHtml(no)}</td>
+              </tr>
+              <tr>
+                <td>KEPADA</td>
+                <td>:</td>
+                <td>${escapeHtml(tujuan)}</td>
+              </tr>
+            </table>
+            <table class="sj-meta-top-table" style="margin-right:110px;">
+              <tr>
+                <td>Tanggal</td>
+                <td style="padding:1px 6px;">:</td>
+                <td style="font-weight:700;">${escapeHtml(tgl)}</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="sj-tx-list">${txRowsHtml}</div>
+
+          <div class="sj-req-note">* HARUS DIISI</div>
+          <table class="sj-print-table">
+            <thead>
+              <tr>
+                <th style="width:30px;">NO</th>
+                <th>TYPE KELUAR</th>
+                <th style="width:54px;">QTY OUT</th>
+                <th>TYPE MASUK*</th>
+                <th style="width:50px;">QTY IN</th>
+                <th style="width:82px;">SELISIH HARGA</th>
+                <th>KETERANGAN</th>
+              </tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+
+          <div class="sj-sub-note">*hanya diisi untuk transaksi penukaran barang service beda type</div>
+
+          <div class="sj-mid-sign-wrap">
+            <table class="sj-sign-box">
+              <thead>
+                <tr>
+                  <th>DIBUAT OLEH</th>
+                  <th>DISETUJUI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="sj-sign-blank"></td>
+                  <td class="sj-sign-blank"></td>
+                </tr>
+                <tr>
+                  <td class="sj-sign-role">${escapeHtml(dibuat)}</td>
+                  <td class="sj-sign-role">${escapeHtml(disetujui)}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="sj-doc-code">PP.FG.007.R9</div>
+          </div>
+
+          <div class="sj-footer-notes">
+            <div>Catatan : &nbsp; 1. Form ini harus dilampirkan di bukti transaksi yang didistribusi ke Accounting</div>
+            <div style="padding-left:54px;">2. Form ini harus dimintakan tanda tangan Kepala Perwakilan</div>
+          </div>
+
+          <div class="sj-printed-at">${escapeHtml(getPrintedTimestamp())}</div>
+        `;
+      }
+
+      async function buildSclLookupMap() {
+        const map = new Map();
+        const results = await Promise.allSettled([
+          apiGet(API_BERANDA, { mode: 'PENDING' }),
+          apiGet(API_BERANDA, { mode: 'NOTIF' })
+        ]);
+        results.forEach((res) => {
+          if (res.status !== 'fulfilled' || !res.value) return;
+          let html = res.value;
+          const parsed = safeJsonParse(html, null);
+          if (parsed && parsed.tabel) html = parsed.tabel;
+          if (typeof html !== 'string' || !html.includes('<table')) return;
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('table tr').forEach((tr) => {
+            const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.trim());
+            const scl = cells.find((c) => /^SCL\//i.test(c));
+            if (!scl) return;
+            cells.forEach((c) => {
+              const clean = c.replace(/\s+/g, '').toUpperCase();
+              if (/^[A-Z0-9]{10,16}$/.test(clean) && !map.has(clean)) {
+                map.set(clean, scl);
+              }
+            });
+          });
+        });
+        return map;
+      }
+
+      async function loadSjTukarSeri(autoOpenIfEmpty = false) {
+        showLoader('Memuat data Tukar Seri Baru...');
+        try {
+          const [txt, sclMap] = await Promise.all([
+            apiGet(API_SCANER, { mode: 'ambil_fin_tsn' }),
+            buildSclLookupMap()
+          ]);
+          const arr = safeJsonParse(txt, []);
+          const list = (Array.isArray(arr) ? arr : []).map((it) => {
+            const seri = String(it.no_seri || '').trim();
+            return {
+              type: it.type || '',
+              no_seri: seri,
+              scl: it.no_scl || it.scl || sclMap.get(seri.toUpperCase()) || ''
+            };
+          });
+          state.sjSudahList = list;
+          state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
+          $('sj-pick-search').value = '';
+          $('sj-picker-card').classList.remove('hidden');
+          renderSjPickerList();
+          if (autoOpenIfEmpty && list.length === 0) {
+            $('sj-picker-card').classList.add('hidden');
+          }
+        } catch (err) {
+          toast('Gagal memuat Tukar Seri: ' + err.message, 'error');
+        } finally {
+          hideLoader();
+        }
+      }
+
+      function renderSjPickerList() {
+        const q = ($('sj-pick-search').value || '').trim().toLowerCase();
+        const filtered = state.sjSudahList.filter((it) => {
+          if (!q) return true;
+          return [it.type, it.no_seri, it.scl].some((v) => String(v || '').toLowerCase().includes(q));
+        });
+        const listEl = $('sj-pick-list');
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">Tidak ada data Tukar Seri.</div>';
+          return;
+        }
+        filtered.forEach((it) => {
+          const seri = String(it.no_seri || '').trim();
+          const key = seri || `${it.type || ''}`;
+          const row = document.createElement('label');
+          row.className = 'sj-pick-row';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = state.sjPickSelected.has(key);
+          cb.style.marginTop = '2px';
+          cb.addEventListener('change', () => {
+            if (cb.checked) state.sjPickSelected.add(key);
+            else state.sjPickSelected.delete(key);
+          });
+          const info = document.createElement('div');
+          info.style.minWidth = '0';
+          info.innerHTML = `
+            <div style="font-weight:700;">${escapeHtml(it.type || '-')}</div>
+            <div class="mono" style="font-size:11.5px;color:var(--primary);font-weight:700;">${escapeHtml(seri || '-')}${it.scl ? ` · ${escapeHtml(it.scl)}` : ''}</div>
+          `;
+          row.appendChild(cb);
+          row.appendChild(info);
+          listEl.appendChild(row);
+        });
+      }
+
+      function applySjPickedItems() {
+        const existingSeri = new Set(state.sjItems.map((x) => String(x.seri || '').trim().toUpperCase()).filter(Boolean));
+        let added = 0;
+        state.sjSudahList.forEach((it) => {
+          const seri = String(it.no_seri || '').trim();
+          const key = seri || `${it.type || ''}`;
+          if (!state.sjPickSelected.has(key)) return;
+          if (seri && existingSeri.has(seri.toUpperCase())) return;
+          if (seri) existingSeri.add(seri.toUpperCase());
+          state.sjItems.push({
+            typeKeluar: it.type || '',
+            qtyOut: 1,
+            typeMasuk: '',
+            qtyIn: '',
+            selisih: '',
+            seri,
+            scl: it.scl || ''
+          });
+          added += 1;
+        });
+        $('sj-picker-card').classList.add('hidden');
+        saveSjDraft();
+        renderSjItems();
+        renderSjPreview();
+        toast(added > 0 ? `${added} barang Tukar Seri ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
+      }
+
+      function printSuratJalan() {
+        if (state.sjItems.length === 0) {
+          toast('Tambahkan minimal 1 barang terlebih dahulu.', 'warning');
+          return;
+        }
+        renderSjPreview();
+        window.print();
+      }
+
+      // =========================================================
       // MODUL TEKNISI & OPERASIONAL (GRAFIK, PENDING, INSENTIF, OUTPUT, NOTIF, ABSEN, LINK)
       // =========================================================
       const BERANDA_MODULE_META = {
@@ -3916,8 +4758,14 @@
           else if (state.currentPage === 'tukar_seri') loadTukarSeri();
           else if (state.currentPage === 'tidak_terdaftar') loadTidakTerdaftar();
           else if (state.currentPage === 'laporan') loadLaporanPage();
+          else if (state.currentPage === 'sj_tsn') loadSjTukarSeri(false);
+          else if (SJ_SUBMENU_LABELS[state.currentPage]) return;
           else loadBerandaModuleData();
         });
+
+        $('btn-so-menu').addEventListener('click', () => setSubmenuOpen('btn-so-menu', 'so-submenu'));
+        $('btn-sj-menu').addEventListener('click', () => setSubmenuOpen('btn-sj-menu', 'sj-submenu'));
+        $('btn-teknisi-menu').addEventListener('click', () => setSubmenuOpen('btn-teknisi-menu', 'teknisi-submenu'));
 
         // Navigation clicks (slider items)
         document.querySelectorAll('[data-nav]').forEach((btn) => {
@@ -4016,6 +4864,48 @@
 
         // Laporan
         $('laporan-kirim').addEventListener('click', sendLaporan);
+
+        // Cetak Surat Jalan
+        ['sj-no', 'sj-tgl', 'sj-tujuan', 'sj-cabang', 'sj-dibuat', 'sj-disetujui'].forEach((id) => {
+          $(id).addEventListener('input', () => {
+            saveSjDraft();
+            renderSjPreview();
+          });
+        });
+        $('sj-tx-type').addEventListener('change', () => {
+          saveSjDraft();
+          renderSjPreview();
+        });
+        $('sj-btn-load-tsn').addEventListener('click', () => loadSjTukarSeri(false));
+        $('sj-pick-close').addEventListener('click', () => $('sj-picker-card').classList.add('hidden'));
+        $('sj-pick-search').addEventListener('input', renderSjPickerList);
+        $('sj-pick-all').addEventListener('click', () => {
+          const q = ($('sj-pick-search').value || '').trim().toLowerCase();
+          const visible = state.sjSudahList.filter((it) => !q || [it.type, it.no_seri, it.scl].some((v) => String(v || '').toLowerCase().includes(q)));
+          const keys = visible.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`);
+          const allSelected = keys.length > 0 && keys.every((k) => state.sjPickSelected.has(k));
+          keys.forEach((k) => {
+            if (allSelected) state.sjPickSelected.delete(k);
+            else state.sjPickSelected.add(k);
+          });
+          renderSjPickerList();
+        });
+        $('sj-pick-apply').addEventListener('click', applySjPickedItems);
+        $('sj-btn-add-row').addEventListener('click', () => {
+          state.sjItems.push({ typeKeluar: '', qtyOut: 1, typeMasuk: '', qtyIn: '', selisih: '', seri: '', scl: '' });
+          saveSjDraft();
+          renderSjItems();
+          renderSjPreview();
+        });
+        $('sj-btn-reset').addEventListener('click', () => {
+          localStorage.removeItem(SJ_DRAFT_KEY);
+          state.sjItems = [];
+          loadSjDraft();
+          renderSjItems();
+          renderSjPreview();
+          toast('Form Surat Jalan direset', 'info');
+        });
+        $('sj-btn-print').addEventListener('click', printSuratJalan);
 
         // Modul Teknisi & Operasional
         $('bm-teknisi-select').addEventListener('change', loadBerandaModuleData);
