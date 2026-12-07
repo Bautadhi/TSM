@@ -1518,7 +1518,6 @@
               <span class="user-dot"></span>
               <span id="header-user-name" class="mono">02002102</span>
             </div>
-            <button id="btn-open-settings" class="icon-btn hide-xs" type="button">⚙ Pengaturan</button>
           </div>
         </div>
       </header>
@@ -2757,7 +2756,6 @@
         $('set-strict-12').checked = localStorage.getItem(STORAGE_KEYS.strict12) === '1';
 
         const isSoAdmin = (nik === '02002102');
-        $('btn-open-settings').classList.toggle('hidden', !isSoAdmin);
         $('btn-slider-settings').classList.toggle('hidden', !isSoAdmin);
         $('modal-settings').classList.add('hidden');
         $('slider-group-so').classList.remove('hidden');
@@ -3891,7 +3889,6 @@
         });
         $('bm-table-search').addEventListener('input', (e) => paintCompactTable('bm', e.target.value));
         $('laporan-table-search').addEventListener('input', (e) => paintCompactTable('laporan', e.target.value));
-        $('btn-open-settings').addEventListener('click', openSettingsModal);
         $('btn-slider-settings').addEventListener('click', () => {
           if (!isDesktop()) setSliderOpen(false);
           openSettingsModal();
