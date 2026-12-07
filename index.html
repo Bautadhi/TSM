@@ -1954,7 +1954,7 @@
 
       let lastBackExitAt = 0;
 
-      function setSliderOpen(open) {
+      function setSliderOpen(open, { fromPop = false } = {}) {
         const shell = $('app-shell');
         const slider = $('left-slider');
         const backdrop = $('slider-backdrop');
@@ -1967,7 +1967,7 @@
           slider.classList.toggle('open', open);
           backdrop.classList.toggle('open', open);
           if (!open) lastBackExitAt = 0;
-          else armSliderTrap();
+          else if (!fromPop) armSliderTrap(false);
         }
       }
 
@@ -2080,14 +2080,35 @@
         }
       }
 
-      function armSliderTrap() {
+      function ensureBaseHistoryState() {
+        if (!history.state || history.state.tsmDepth === undefined) {
+          history.replaceState({ tsmBase: true, tsmDepth: 0, tsmActivated: false }, '');
+        }
+      }
+
+      function armSliderTrap(fromGesture = false) {
         if ($('app-shell').classList.contains('hidden') || isDesktop()) return;
         try {
-          if (!history.state || (!history.state.tsmBase && !history.state.tsmSliderTrap && !history.state.tsmModalTrap)) {
-            history.replaceState({ tsmBase: true }, '');
-          }
-          if (!history.state || (!history.state.tsmSliderTrap && !history.state.tsmModalTrap)) {
-            history.pushState({ tsmSliderTrap: true }, '');
+          ensureBaseHistoryState();
+          const cur = history.state || {};
+          if (cur.tsmModalTrap) return;
+          const activated = fromGesture || (navigator.userActivation ? Boolean(navigator.userActivation.isActive) : true);
+          let depth = Number(cur.tsmDepth) || 0;
+
+          if (activated) {
+            // Re-arm two user-activated entries above any un-activated state so:
+            // Back #1 opens slider (landing on activated exitGuard), Back #2 while slider is open shows toast cleanly.
+            if (!cur.tsmActivated) {
+              depth += 1;
+              history.pushState({ tsmExitGuard: true, tsmDepth: depth, tsmActivated: true }, '');
+              depth += 1;
+              history.pushState({ tsmSliderTrap: true, tsmDepth: depth, tsmActivated: true }, '');
+            } else if (cur.tsmBase || !cur.tsmSliderTrap) {
+              depth += 1;
+              history.pushState({ tsmSliderTrap: true, tsmDepth: depth, tsmActivated: true }, '');
+            }
+          } else if (depth === 0) {
+            history.pushState({ tsmSliderTrap: true, tsmDepth: 1, tsmActivated: false }, '');
           }
         } catch (_) {}
       }
@@ -2095,13 +2116,12 @@
       function armModalTrap() {
         if ($('app-shell').classList.contains('hidden')) return;
         try {
-          if (!isDesktop()) {
-            armSliderTrap();
-          } else if (!history.state || (!history.state.tsmBase && !history.state.tsmSliderTrap && !history.state.tsmModalTrap)) {
-            history.replaceState({ tsmBase: true }, '');
-          }
-          if (!history.state || !history.state.tsmModalTrap) {
-            history.pushState({ tsmModalTrap: true }, '');
+          ensureBaseHistoryState();
+          if (!isDesktop()) armSliderTrap(true);
+          const cur = history.state || {};
+          if (!cur.tsmModalTrap) {
+            const depth = (Number(cur.tsmDepth) || 0) + 1;
+            history.pushState({ tsmModalTrap: true, tsmDepth: depth, tsmActivated: true }, '');
           }
         } catch (_) {}
       }
@@ -3752,9 +3772,12 @@
       }
 
       function initEvents() {
-        document.addEventListener('pointerdown', () => {
-          if (!isDesktop()) armSliderTrap();
-        }, { passive: true });
+        const onUserGestureTrap = () => {
+          if (!isDesktop()) armSliderTrap(true);
+        };
+        document.addEventListener('click', onUserGestureTrap, { capture: true, passive: true });
+        document.addEventListener('touchend', onUserGestureTrap, { capture: true, passive: true });
+        document.addEventListener('keydown', onUserGestureTrap, { capture: true, passive: true });
 
         window.addEventListener('popstate', () => {
           if (suppressNextPop) {
@@ -3773,17 +3796,18 @@
             if (sliderOpen) {
               const now = Date.now();
               if ((now - lastBackExitAt) <= 2500) {
-                if (history.state && history.state.tsmBase) {
-                  try { history.back(); } catch (_) {}
-                }
+                const depth = Number(history.state?.tsmDepth) || 0;
+                try { history.go(-(depth + 1)); } catch (_) { try { history.back(); } catch (__) {} }
                 return;
               }
               lastBackExitAt = now;
               toast('Klik 1x lagi untuk keluar', 'info', 2500);
-              setTimeout(armSliderTrap, 0);
+              if ((Number(history.state?.tsmDepth) || 0) === 0) {
+                setTimeout(() => armSliderTrap(false), 0);
+              }
             } else {
               lastBackExitAt = 0;
-              setSliderOpen(true);
+              setSliderOpen(true, { fromPop: true });
             }
           }
         });
