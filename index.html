@@ -958,7 +958,9 @@
       border: 1px solid var(--border);
     }
     #modal-edit-ket .modal,
-    #modal-settings .modal {
+    #modal-settings .modal,
+    #modal-tsn-form .modal,
+    #modal-td-form .modal {
       margin: 2mm auto auto;
     }
     .modal .kv-list { gap: 6px; }
@@ -1968,59 +1970,6 @@
 
         <!-- SUBPAGE: TUKAR SERI (Screen6) -->
         <section id="page-tukar-seri" class="hidden">
-          <div id="tsn-form-card" class="card form-frame hidden">
-            <div class="card-header">
-              <h3 class="card-title">Form Penggantian No Seri</h3>
-            </div>
-            <div class="field">
-              <label>TYPE</label>
-              <input id="tsn-type" class="input" type="text" readonly />
-            </div>
-            <div class="field">
-              <label>NO SERI LAMA</label>
-              <input id="tsn-seri-lama" class="input mono" type="text" readonly />
-            </div>
-            <div class="field">
-              <label for="tsn-seri-baru">SERI PENGGANTI * (12 DIGIT)</label>
-              <div class="btn-row">
-                <input id="tsn-seri-baru" class="input mono" style="flex:1;min-width:0;text-transform:uppercase;" type="text" placeholder="Scan/Ketik Manual" />
-                <button id="tsn-btn-cam" class="btn btn-primary" type="button" style="padding:8px 12px;font-size:16px;" title="Scan Kamera" aria-label="Scan Kamera">📷</button>
-                <label class="btn btn-soft" style="margin:0;cursor:pointer;padding:8px 12px;font-size:16px;" title="Scan Foto" aria-label="Scan Foto">
-                  🖼
-                  <input id="tsn-scan-file" type="file" accept="image/*" capture="environment" class="hidden" />
-                </label>
-              </div>
-              <div id="tsn-scanner-wrap" class="hidden" style="margin-top:8px;">
-                <div class="camera-box" id="tsn-camera-box">
-                  <video id="tsn-video" playsinline muted class="hidden"></video>
-                  <div id="tsn-html5qr-region" class="html5qr-region-box hidden"></div>
-                  <div class="scan-reticle hidden" id="tsn-reticle">
-                    <div class="scan-frame"><div class="scan-laser"></div></div>
-                  </div>
-                  <div class="camera-placeholder" id="tsn-cam-placeholder">
-                    <div style="font-size:26px;margin-bottom:4px;">📷</div>
-                    <div><strong>Membuka Kamera...</strong></div>
-                  </div>
-                  <div class="camera-overlay-actions">
-                    <button id="tsn-btn-torch" class="cam-ov-btn" type="button" title="Nyalakan Flash" aria-label="Nyalakan Flash">🔦</button>
-                    <button id="tsn-btn-cam-stop" class="cam-ov-btn close-cam" type="button" title="Tutup Kamera" aria-label="Tutup Kamera">✕</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="field">
-              <label for="tsn-no-tsp">NO BUKTI TSP *</label>
-              <div class="btn-row">
-                <input id="tsn-no-tsp" class="input mono" style="flex:1;text-transform:uppercase;" type="text" placeholder="Masukkan nomor bukti TSP" />
-                <button id="tsn-btn-clear-tsp" class="btn btn-outline hidden" style="padding:8px 10px;font-size:11px;" type="button" title="Ganti No TSP">Ganti</button>
-              </div>
-            </div>
-            <div class="btn-row">
-              <button id="tsn-btn-simpan" class="btn btn-success" type="button" style="flex:1;">SIMPAN PENGGANTIAN</button>
-              <button id="tsn-btn-cancel2" class="btn btn-outline" type="button">BATAL</button>
-            </div>
-          </div>
-
           <div class="card">
             <div class="search-bar" style="align-items:center;">
               <input id="tsn-search" class="input" type="search" placeholder="Cari Type atau No Seri..." />
@@ -2033,39 +1982,6 @@
 
         <!-- SUBPAGE: TIDAK TERDAFTAR (Screen2) -->
         <section id="page-tidak-terdaftar" class="hidden">
-          <div id="td-form-card" class="card form-frame hidden">
-            <div class="card-header">
-              <h3 class="card-title">Input / Update Barang Tidak Terdaftar</h3>
-            </div>
-            <div class="field">
-              <label for="td-seri">NO SERI *</label>
-              <div class="btn-row">
-                <input id="td-seri" class="input mono" style="flex:1;text-transform:uppercase;" type="text" placeholder="Masukkan No Seri" />
-                <button id="td-btn-cek-seri" class="btn btn-soft" type="button">Cek Seri</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="td-type">TYPE *</label>
-              <input id="td-type" class="input" style="text-transform:uppercase;" type="text" placeholder="Contoh: PS-PFL8051" />
-            </div>
-            <div class="field">
-              <label for="td-layanan">LAYANAN *</label>
-              <input id="td-layanan" class="input" style="text-transform:uppercase;" type="text" placeholder="Contoh: KUNJUNGAN / KONSUMEN LANGSUNG" />
-            </div>
-            <div class="field">
-              <label for="td-status">STATUS *</label>
-              <input id="td-status" class="input" style="text-transform:uppercase;" type="text" placeholder="Contoh: COMPLETED" />
-            </div>
-            <div class="field">
-              <label for="td-ket">KETERANGAN *</label>
-              <input id="td-ket" class="input" style="text-transform:uppercase;" type="text" placeholder="Masukkan keterangan" />
-            </div>
-            <div class="btn-row">
-              <button id="td-btn-simpan" class="btn btn-success" type="button" style="flex:1;">SIMPAN</button>
-              <button id="td-btn-cancel2" class="btn btn-outline" type="button">BATAL</button>
-            </div>
-          </div>
-
           <div class="card">
             <div class="search-bar">
               <input id="td-search" class="input" type="search" placeholder="Cari No Seri..." />
@@ -2220,6 +2136,151 @@
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM TUKAR NO SERI -->
+  <div id="modal-tsn-form" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>Form Penggantian No Seri</h3>
+      </div>
+      <div class="field">
+        <label>TYPE</label>
+        <input id="tsn-type" class="input" type="text" readonly />
+      </div>
+      <div class="field">
+        <label>NO SERI LAMA</label>
+        <input id="tsn-seri-lama" class="input mono" type="text" readonly />
+      </div>
+      <div class="field">
+        <label for="tsn-seri-baru">SERI PENGGANTI * (12 DIGIT)</label>
+        <div class="btn-row">
+          <input id="tsn-seri-baru" class="input mono" style="flex:1;min-width:0;text-transform:uppercase;" type="text" placeholder="Scan/Ketik Manual" />
+          <button id="tsn-btn-cam" class="btn btn-primary" type="button" style="padding:8px 12px;font-size:16px;" title="Scan Kamera" aria-label="Scan Kamera">📷</button>
+          <label class="btn btn-soft" style="margin:0;cursor:pointer;padding:8px 12px;font-size:16px;" title="Scan Foto" aria-label="Scan Foto">
+            🖼
+            <input id="tsn-scan-file" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+        </div>
+        <div id="tsn-scanner-wrap" class="hidden" style="margin-top:8px;">
+          <div class="camera-box" id="tsn-camera-box">
+            <video id="tsn-video" playsinline muted class="hidden"></video>
+            <div id="tsn-html5qr-region" class="html5qr-region-box hidden"></div>
+            <div class="scan-reticle hidden" id="tsn-reticle">
+              <div class="scan-frame"><div class="scan-laser"></div></div>
+            </div>
+            <div class="camera-placeholder" id="tsn-cam-placeholder">
+              <div style="font-size:26px;margin-bottom:4px;">📷</div>
+              <div><strong>Membuka Kamera...</strong></div>
+            </div>
+            <div class="camera-overlay-actions">
+              <button id="tsn-btn-torch" class="cam-ov-btn" type="button" title="Nyalakan Flash" aria-label="Nyalakan Flash">🔦</button>
+              <button id="tsn-btn-cam-stop" class="cam-ov-btn close-cam" type="button" title="Tutup Kamera" aria-label="Tutup Kamera">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tsn-no-tsp">NO BUKTI TSP *</label>
+        <div class="btn-row">
+          <input id="tsn-no-tsp" class="input mono" style="flex:1;text-transform:uppercase;" type="text" placeholder="Masukkan nomor bukti TSP" />
+          <button id="tsn-btn-clear-tsp" class="btn btn-outline hidden" style="padding:8px 10px;font-size:11px;" type="button" title="Ganti No TSP">Ganti</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="tsn-btn-simpan" class="btn btn-success" type="button" style="flex:1;">SIMPAN PENGGANTIAN</button>
+        <button id="tsn-btn-cancel2" class="btn btn-outline" type="button">BATAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM TIDAK TERDAFTAR -->
+  <div id="modal-td-form" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>Input / Update Barang Tidak Terdaftar</h3>
+      </div>
+      <div class="field">
+        <label for="td-seri">NO SERI *</label>
+        <div class="btn-row">
+          <input id="td-seri" class="input mono" style="flex:1;text-transform:uppercase;" type="text" placeholder="Masukkan No Seri" />
+          <button id="td-btn-cek-seri" class="btn btn-soft" type="button">Cek Seri</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="td-type">TYPE *</label>
+        <input id="td-type" class="input" style="text-transform:uppercase;" type="text" placeholder="Contoh: PS-PFL8051" />
+      </div>
+      <div class="field">
+        <label for="td-layanan-select">LAYANAN *</label>
+        <select id="td-layanan-select" class="select">
+          <option value="">-- Pilih Layanan --</option>
+          <option value="KONSUMEN LANGSUNG">KONSUMEN LANGSUNG</option>
+          <option value="KUNJUNGAN">KUNJUNGAN</option>
+          <option value="LUAR KOTA">LUAR KOTA</option>
+          <option value="TOKO">TOKO</option>
+          <option value="__OTHER__">Lain-Lain</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="td-status-select">STATUS *</label>
+        <select id="td-status-select" class="select">
+          <option value="">-- Pilih Status --</option>
+          <option value="WIP">WIP</option>
+          <option value="WIP TECH">WIP TECH</option>
+          <option value="PRINTED">PRINTED</option>
+          <option value="WIP COMP">WIP COMP</option>
+          <option value="__OTHER__">Lain-Lain</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="td-ket">KETERANGAN *</label>
+        <input id="td-ket" class="input" style="text-transform:uppercase;" type="text" placeholder="Masukkan keterangan" />
+      </div>
+      <div class="btn-row">
+        <button id="td-btn-simpan" class="btn btn-success" type="button" style="flex:1;">SIMPAN</button>
+        <button id="td-btn-hapus-form" class="btn btn-danger hidden" type="button" title="Hapus dari database" aria-label="Hapus" style="padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+        <button id="td-btn-cancel2" class="btn btn-outline" type="button">BATAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INPUT LAIN-LAIN -->
+  <div id="modal-custom-input" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:80;">
+    <div class="modal" style="max-width:390px;">
+      <div class="modal-head">
+        <h3 id="ci-title">Input Manual</h3>
+      </div>
+      <form id="ci-form">
+        <div class="field">
+          <label id="ci-label" for="ci-input">MASUKKAN NILAI *</label>
+          <input id="ci-input" class="input" style="text-transform:uppercase;" type="text" placeholder="Ketik manual..." autocomplete="off" />
+        </div>
+        <div class="btn-row" style="justify-content:flex-end;margin-top:12px;">
+          <button id="ci-btn-batal" class="btn btn-outline" type="button">Batal</button>
+          <button id="ci-btn-ok" class="btn btn-primary" type="submit">OK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI HAPUS TIDAK TERDAFTAR -->
+  <div id="modal-confirm-delete" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:80;">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-head">
+        <h3>Hapus Barang Tidak Terdaftar</h3>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 8px;font-size:13px;color:var(--text);">Yakin ingin menghapus nomor seri berikut dari database?</p>
+        <div id="del-confirm-seri" class="mono" style="padding:8px 10px;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:4px;font-weight:800;font-size:13px;color:var(--danger);text-align:center;">-</div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button id="del-btn-batal" class="btn btn-outline" type="button">Batal</button>
+        <button id="del-btn-ya" class="btn btn-danger" type="button">Ya, Hapus</button>
+      </div>
     </div>
   </div>
 
@@ -2416,6 +2477,16 @@
       }
 
       let lastBackExitAt = 0;
+      let lastBadgeRefreshAt = 0;
+
+      function refreshSliderBadges(force = false) {
+        if ($('app-shell').classList.contains('hidden')) return;
+        const now = Date.now();
+        if (!force && (now - lastBadgeRefreshAt) < 800) return;
+        lastBadgeRefreshAt = now;
+        loadDashboardStats();
+        loadNotifCount();
+      }
 
       function setSliderOpen(open, { fromPop = false } = {}) {
         const shell = $('app-shell');
@@ -2432,6 +2503,7 @@
           if (!open) lastBackExitAt = 0;
           else if (!fromPop) armSliderTrap(false);
         }
+        if (open) refreshSliderBadges(false);
       }
 
       function toggleSlider() {
@@ -2525,13 +2597,24 @@
 
       let suppressNextPop = false;
 
+      const MODAL_IDS = [
+        'modal-custom-input', 'modal-confirm-delete', 'modal-td-form', 'modal-tsn-form',
+        'modal-col-filter', 'modal-row-detail', 'modal-edit-ket', 'modal-settings'
+      ];
+
       function getOpenModal() {
-        const modalIds = ['modal-col-filter', 'modal-row-detail', 'modal-edit-ket', 'modal-settings'];
-        for (const id of modalIds) {
+        for (const id of MODAL_IDS) {
           const el = $(id);
           if (el && !el.classList.contains('hidden')) return el;
         }
         return null;
+      }
+
+      function getOpenModalCount() {
+        return MODAL_IDS.reduce((n, id) => {
+          const el = $(id);
+          return n + ((el && !el.classList.contains('hidden')) ? 1 : 0);
+        }, 0);
       }
 
       function closeModalEl(el) {
@@ -2582,9 +2665,11 @@
           ensureBaseHistoryState();
           if (!isDesktop()) armSliderTrap(true);
           const cur = history.state || {};
-          if (!cur.tsmModalTrap) {
+          const openCount = getOpenModalCount();
+          const trapLevel = Number(cur.tsmModalLevel) || 0;
+          if (!cur.tsmModalTrap || trapLevel < openCount) {
             const depth = (Number(cur.tsmDepth) || 0) + 1;
-            history.pushState({ tsmModalTrap: true, tsmDepth: depth, tsmActivated: true }, '');
+            history.pushState({ tsmModalTrap: true, tsmModalLevel: openCount, tsmDepth: depth, tsmActivated: true }, '');
           }
         } catch (_) {}
       }
@@ -3918,6 +4003,7 @@
           toast('DATA BERHASIL DI UPDATE', 'success');
           closeModalEl($('modal-edit-ket'));
           await loadScanList();
+          refreshSliderBadges(true);
         } catch (err) {
           toast('Gagal menyimpan: ' + err.message, 'error');
         } finally {
@@ -3932,7 +4018,7 @@
         state.currentPage = 'tukar_seri';
         showSection('page-tukar-seri');
         $('topbar-subtitle').textContent = 'Barang Tukar No Seri';
-        $('tsn-form-card').classList.add('hidden');
+        $('modal-tsn-form').classList.add('hidden');
         $('tsn-search').value = '';
         await loadTukarSeri();
       }
@@ -3984,9 +4070,9 @@
             $('tsn-seri-baru').value = '';
             $('tsn-no-tsp').value = prefillTsp;
             $('tsn-btn-clear-tsp').classList.toggle('hidden', !prefillTsp);
-            $('tsn-form-card').classList.remove('hidden');
-            $('tsn-seri-baru').focus();
-            document.querySelector('.main')?.scrollTo({ top: 0, behavior: 'smooth' });
+            $('modal-tsn-form').classList.remove('hidden');
+            armModalTrap();
+            setTimeout(() => $('tsn-seri-baru').focus(), 20);
           });
           listEl.appendChild(card);
         });
@@ -4012,8 +4098,9 @@
           ]);
           toast('DATA BERHASIL DI UPDATE', 'success');
           await stopCamera();
-          $('tsn-form-card').classList.add('hidden');
+          closeModalEl($('modal-tsn-form'));
           await loadTukarSeri();
+          refreshSliderBadges(true);
         } catch (err) {
           toast('Gagal menyimpan penggantian: ' + err.message, 'error');
         } finally {
@@ -4028,7 +4115,7 @@
         state.currentPage = 'tidak_terdaftar';
         showSection('page-tidak-terdaftar');
         $('topbar-subtitle').textContent = 'Barang Tidak Terdaftar';
-        $('td-form-card').classList.add('hidden');
+        $('modal-td-form').classList.add('hidden');
         $('td-search').value = '';
         await loadTidakTerdaftar();
       }
@@ -4066,10 +4153,127 @@
               <div class="item-seri mono">${escapeHtml(seri)}</div>
               <div class="item-meta">Klik untuk melengkapi data barang</div>
             </div>
-            <span class="pill pill-red">Belum Lengkap</span>
+            <div class="btn-row" style="gap:6px;flex-shrink:0;">
+              <span class="pill pill-red">Belum Lengkap</span>
+              <button type="button" class="btn btn-danger btn-sm td-btn-del" title="Hapus dari database" aria-label="Hapus" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            </div>
           `;
+          card.querySelector('.td-btn-del').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDeleteTdModal(seri);
+          });
           card.addEventListener('click', () => openTdForm(seri));
           listEl.appendChild(card);
+        });
+      }
+
+      let pendingDeleteTdSeri = '';
+
+      function openDeleteTdModal(seri) {
+        const target = cleanScannedCode(seri);
+        if (!target) return;
+        pendingDeleteTdSeri = target;
+        $('del-confirm-seri').textContent = target;
+        $('modal-confirm-delete').classList.remove('hidden');
+        armModalTrap();
+      }
+
+      async function confirmDeleteTidakTerdaftar() {
+        const seri = pendingDeleteTdSeri;
+        if (!seri) return;
+        const btn = $('del-btn-ya');
+        btn.disabled = true;
+        showLoader(`Menghapus ${seri}...`);
+        try {
+          const resp = (await apiGet(API_SCANER, { mode: 'hapus_tidak_terdaftar', seri })).trim();
+          const upper = resp.toUpperCase();
+          if (/(HAPUS|TERHAPUS|SUKSES|BERHASIL|DELETED|\bOK\b)/.test(upper)) {
+            toast(`Data ${seri} berhasil dihapus`, 'success');
+            closeModalEl($('modal-confirm-delete'));
+            if (state.tdSelectedOriginalSeri === seri && !$('modal-td-form').classList.contains('hidden')) {
+              closeModalEl($('modal-td-form'));
+            }
+            await loadTidakTerdaftar();
+            refreshSliderBadges(true);
+          } else {
+            toast('Server belum menghapus data: ' + (resp || 'mode=hapus_tidak_terdaftar belum tersedia di GAS'), 'warning', 4500);
+          }
+        } catch (err) {
+          toast('Gagal menghapus data: ' + err.message, 'error');
+        } finally {
+          hideLoader();
+          btn.disabled = false;
+        }
+      }
+
+      const customInputState = {
+        selectId: '',
+        prevVal: ''
+      };
+
+      function setSelectOptionValue(selectId, rawValue = '') {
+        const sel = $(selectId);
+        if (!sel) return;
+        sel.querySelectorAll('option[data-custom="1"]').forEach((opt) => opt.remove());
+        const val = String(rawValue || '').trim().toUpperCase();
+        if (!val) {
+          sel.value = '';
+          sel.dataset.prevVal = '';
+          return;
+        }
+        const hasPreset = Array.from(sel.options).some((o) => o.value && o.value !== '__OTHER__' && o.value === val);
+        if (hasPreset) {
+          sel.value = val;
+        } else {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          opt.setAttribute('data-custom', '1');
+          const otherOpt = sel.querySelector('option[value="__OTHER__"]');
+          sel.insertBefore(opt, otherOpt || null);
+          sel.value = val;
+        }
+        sel.dataset.prevVal = val;
+      }
+
+      function openCustomSelectModal(selectId, title, label, placeholder) {
+        const sel = $(selectId);
+        if (!sel) return;
+        const prev = String(sel.dataset.prevVal || '');
+        const wasCustom = Array.from(sel.options).some((o) => o.value === prev && o.getAttribute('data-custom') === '1');
+        customInputState.selectId = selectId;
+        customInputState.prevVal = prev;
+        $('ci-title').textContent = title;
+        $('ci-label').textContent = label;
+        $('ci-input').placeholder = placeholder || 'Ketik manual...';
+        $('ci-input').value = wasCustom ? prev : '';
+        $('modal-custom-input').classList.remove('hidden');
+        armModalTrap();
+        setTimeout(() => $('ci-input').focus(), 20);
+      }
+
+      function cancelCustomSelectModal(fromPop = false) {
+        const sel = $(customInputState.selectId);
+        if (sel) {
+          sel.value = customInputState.prevVal || '';
+          sel.dataset.prevVal = sel.value;
+        }
+        customInputState.selectId = '';
+        if (!fromPop) closeModalEl($('modal-custom-input'));
+      }
+
+      function bindComboField(selectId, title, label, placeholder) {
+        const sel = $(selectId);
+        if (!sel) return;
+        sel.dataset.prevVal = sel.value || '';
+        sel.addEventListener('change', () => {
+          if (sel.value === '__OTHER__') {
+            openCustomSelectModal(selectId, title, label, placeholder);
+          } else {
+            sel.dataset.prevVal = sel.value;
+          }
         });
       }
 
@@ -4077,12 +4281,13 @@
         state.tdSelectedOriginalSeri = seri;
         $('td-seri').value = seri;
         $('td-type').value = '';
-        $('td-layanan').value = '';
-        $('td-status').value = '';
+        setSelectOptionValue('td-layanan-select', '');
+        setSelectOptionValue('td-status-select', '');
         $('td-ket').value = '';
-        $('td-form-card').classList.remove('hidden');
+        $('td-btn-hapus-form').classList.toggle('hidden', !seri);
+        $('modal-td-form').classList.remove('hidden');
+        armModalTrap();
         if (seri) await lookupTdSeri(seri);
-        document.querySelector('.main')?.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       async function lookupTdSeri(seri) {
@@ -4092,8 +4297,8 @@
           const d = safeJsonParse(txt, {});
           if (d?.status_koneksi === 'SUKSES') {
             $('td-type').value = d.nama_barang !== 'not found' ? (d.nama_barang || '') : '';
-            $('td-layanan').value = d.layanan !== 'not found' ? (d.layanan || '') : '';
-            $('td-status').value = d.status_barang !== 'not found' ? (d.status_barang || '') : '';
+            setSelectOptionValue('td-layanan-select', d.layanan !== 'not found' ? (d.layanan || '') : '');
+            setSelectOptionValue('td-status-select', d.status_barang !== 'not found' ? (d.status_barang || '') : '');
             $('td-ket').value = d.seri_tsn !== 'not found' ? (d.seri_tsn || '') : '';
           }
         } catch (_) {}
@@ -4102,8 +4307,10 @@
       async function saveTidakTerdaftar() {
         const seri = cleanScannedCode($('td-seri').value);
         const type = $('td-type').value.trim().toUpperCase();
-        const layanan = $('td-layanan').value.trim().toUpperCase();
-        const status = $('td-status').value.trim().toUpperCase();
+        const rawLayanan = $('td-layanan-select').value;
+        const rawStatus = $('td-status-select').value;
+        const layanan = (rawLayanan === '__OTHER__' ? '' : rawLayanan).trim().toUpperCase();
+        const status = (rawStatus === '__OTHER__' ? '' : rawStatus).trim().toUpperCase();
         const ket = $('td-ket').value.trim().toUpperCase();
 
         if (!seri) { toast('NO SERI KOSONG', 'warning'); return; }
@@ -4121,8 +4328,9 @@
             toast('DATA NO SERI SUDAH ADA', 'warning');
           } else {
             toast('DATA BERHASIL DI UPDATE', 'success');
-            $('td-form-card').classList.add('hidden');
+            closeModalEl($('modal-td-form'));
             await loadTidakTerdaftar();
+            refreshSliderBadges(true);
           }
         } catch (err) {
           toast('Gagal menyimpan: ' + err.message, 'error');
@@ -4725,6 +4933,8 @@
           const openModal = getOpenModal();
           if (openModal) {
             openModal.classList.add('hidden');
+            if (openModal.id === 'modal-custom-input') cancelCustomSelectModal(true);
+            if (openModal.id === 'modal-tsn-form') stopCamera();
             lastBackExitAt = 0;
             return;
           }
@@ -4928,7 +5138,13 @@
         });
         $('tsn-btn-cancel2').addEventListener('click', async () => {
           await stopCamera();
-          $('tsn-form-card').classList.add('hidden');
+          closeModalEl($('modal-tsn-form'));
+        });
+        $('modal-tsn-form').addEventListener('click', async (e) => {
+          if (e.target.id === 'modal-tsn-form') {
+            await stopCamera();
+            closeModalEl($('modal-tsn-form'));
+          }
         });
         $('tsn-btn-cam').addEventListener('click', () => {
           if (state.scanner.active && state.scanner.mode === 'tsn') stopCamera();
@@ -4951,11 +5167,39 @@
         });
 
         // Tidak terdaftar
+        bindComboField('td-layanan-select', 'Input Layanan (Lain-Lain)', 'LAYANAN MANUAL *', 'Ketik jenis layanan...');
+        bindComboField('td-status-select', 'Input Status (Lain-Lain)', 'STATUS MANUAL *', 'Ketik status barang...');
+        $('ci-btn-batal').addEventListener('click', () => cancelCustomSelectModal(false));
+        $('modal-custom-input').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-custom-input') cancelCustomSelectModal(false);
+        });
+        $('ci-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = $('ci-input').value.trim().toUpperCase();
+          if (!val) {
+            toast('INPUT TIDAK BOLEH KOSONG', 'warning');
+            $('ci-input').focus();
+            return;
+          }
+          const selId = customInputState.selectId;
+          customInputState.selectId = '';
+          setSelectOptionValue(selId, val);
+          closeModalEl($('modal-custom-input'));
+        });
         $('td-search').addEventListener('input', renderTidakTerdaftar);
         $('td-btn-tambah').addEventListener('click', () => openTdForm(''));
-        $('td-btn-cancel2').addEventListener('click', () => $('td-form-card').classList.add('hidden'));
+        $('td-btn-cancel2').addEventListener('click', () => closeModalEl($('modal-td-form')));
+        $('modal-td-form').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-td-form') closeModalEl($('modal-td-form'));
+        });
         $('td-btn-cek-seri').addEventListener('click', () => lookupTdSeri(cleanScannedCode($('td-seri').value)));
         $('td-btn-simpan').addEventListener('click', saveTidakTerdaftar);
+        $('td-btn-hapus-form').addEventListener('click', () => openDeleteTdModal(state.tdSelectedOriginalSeri || $('td-seri').value));
+        $('del-btn-batal').addEventListener('click', () => closeModalEl($('modal-confirm-delete')));
+        $('del-btn-ya').addEventListener('click', confirmDeleteTidakTerdaftar);
+        $('modal-confirm-delete').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-confirm-delete') closeModalEl($('modal-confirm-delete'));
+        });
 
         // Laporan
         $('laporan-kirim').addEventListener('click', sendLaporan);
