@@ -1518,7 +1518,7 @@
     }
     .sj-item-grid {
       display: grid;
-      grid-template-columns: 1.1fr 62px 1fr 62px 96px 1fr 1fr auto;
+      grid-template-columns: 1.2fr 68px 1fr 1.2fr auto;
       gap: 6px;
       align-items: center;
     }
@@ -1536,49 +1536,88 @@
     }
     .sj-sheet {
       background: #fff;
-      color: #000;
-      border: 1px solid var(--border-strong);
-      padding: 18px 20px;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 16px 18px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 11px;
-      line-height: 1.32;
-      min-width: 680px;
+      line-height: 1.38;
+      width: 100%;
+      max-width: 794px;
+      min-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+    .sj-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 3px;
+      padding: 14px 16px;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 980px;
+    }
     .sj-form-banner {
       display: grid;
-      grid-template-columns: 120px 1fr 120px;
-      align-items: center;
-      border-top: 2px solid #000;
-      border-bottom: 2px solid #000;
-      padding: 5px 4px;
-      margin-bottom: 8px;
-      font-weight: 800;
+      grid-template-columns: 150px 1fr;
+      border: 2px solid #0f172a;
+      margin-bottom: 10px;
     }
-    .sj-form-pt { font-size: 13px; text-align: left; }
-    .sj-form-title { font-size: 14px; text-align: center; letter-spacing: 0.3px; }
+    .sj-form-pt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      border-right: 2px solid #0f172a;
+      padding: 8px;
+      letter-spacing: 0.04em;
+    }
+    .sj-form-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 8px;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
     .sj-meta-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-size: 11px;
     }
     .sj-meta-top-table { border-collapse: collapse; }
-    .sj-meta-top-table td { padding: 1px 4px 1px 0; vertical-align: top; }
+    .sj-meta-top-table td {
+      padding: 3px 4px;
+      vertical-align: top;
+      border-bottom: 1px solid #eef2f7;
+    }
     .sj-tx-list {
-      margin: 4px 0 8px 34px;
-      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin: 6px 0 10px;
+      font-size: 10.8px;
     }
     .sj-tx-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 2px;
+      padding: 1.5px 4px;
+      border-radius: 4px;
+      cursor: pointer;
     }
+    .sj-tx-row:hover { background: #f8fafc; }
     .sj-tx-left {
       display: flex;
       align-items: center;
@@ -1588,126 +1627,202 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 11px;
-      height: 13px;
-      border: 1.4px solid #000;
-      font-size: 10px;
-      font-weight: 800;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #0f172a;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 900;
       line-height: 1;
+      background: #fff;
       flex-shrink: 0;
     }
+    .sj-chk-box.checked {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
     .sj-tx-area {
-      font-weight: 800;
-      padding-right: 110px;
-      font-size: 11px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 4px;
+      padding: 1px 6px;
     }
     .sj-req-note {
-      font-size: 9.5px;
-      font-weight: 800;
-      margin: 4px 0 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
+      margin: 4px 0;
     }
     .sj-print-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.5px;
+      margin: 4px 0 8px;
+      font-size: 10.8px;
     }
     .sj-print-table th,
     .sj-print-table td {
-      border: 1px solid #000;
-      padding: 2.5px 5px;
-      height: 18px;
+      border: 1px solid #94a3b8;
+      padding: 4.5px 6px;
       vertical-align: middle;
     }
     .sj-print-table th {
-      background: #00b0f0;
-      color: #000;
-      font-weight: 800;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
       font-size: 10px;
       text-align: center;
       text-transform: uppercase;
-      padding: 4px 4px;
+      border: 1px solid #475569;
+      padding: 5.5px 5px;
+    }
+    .sj-print-table tr.sj-empty-row td {
+      border: none;
+      color: #94a3b8;
+      font-style: italic;
+      text-align: center;
+      padding: 18px 6px;
+      background: transparent;
+    }
+    .sj-footer-area {
+      margin-top: auto;
+      padding-top: 10px;
     }
     .sj-sub-note {
-      font-size: 9.5px;
-      margin: 2px 0 10px;
+      font-size: 10.5px;
+      color: #475569;
+      margin: 6px 0 12px;
+      line-height: 1.4;
     }
-    .sj-mid-sign-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin: 6px 0 12px 34px;
+    .sj-sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
     }
     .sj-sign-box {
-      border-collapse: collapse;
-      width: 220px;
-      font-size: 10.5px;
-      text-align: center;
+      padding: 4px 8px;
     }
-    .sj-sign-box th,
-    .sj-sign-box td {
-      border: 1.5px solid #000;
-      width: 50%;
-    }
-    .sj-sign-box th {
-      padding: 3px 6px;
-      font-weight: 800;
-    }
-    .sj-sign-blank {
-      height: 48px;
+    .sj-sign-space {
+      height: 58px;
     }
     .sj-sign-role {
-      padding: 3px 6px;
-      font-weight: 800;
+      font-size: 11px;
+      color: #0f172a;
     }
-    .sj-doc-code {
-      font-size: 9.5px;
-      margin-top: 14px;
-      padding-right: 4px;
-    }
-    .sj-footer-notes {
-      font-size: 9.5px;
-      margin-top: 6px;
-      line-height: 1.45;
+    .sj-bottom-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-top: 8px;
     }
     .sj-printed-at {
-      margin-top: 8px;
-      font-size: 10px;
-      font-weight: 800;
+      font-size: 8.5px;
+      color: #64748b;
       font-style: italic;
-      border-bottom: 2px solid #000;
-      padding-bottom: 5px;
+    }
+    .sj-doc-code {
+      text-align: right;
+      font-size: 9.5px;
+      color: #64748b;
+      margin-top: 0;
+    }
+    .sj-hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: #ffffff;
+    }
+    .sj-hist-table th,
+    .sj-hist-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      white-space: nowrap;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .sj-hist-table th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .sj-hist-table tbody tr {
+      cursor: pointer;
+    }
+    .sj-hist-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .sj-hist-table tbody tr:hover {
+      background: var(--primary-soft);
     }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
+      @page { size: A4 portrait; margin: 0mm; }
       html, body {
         background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
         height: auto !important;
         overflow: visible !important;
       }
       #view-login, .left-slider, .slider-backdrop, .topbar, .status-strip,
       .toast-container, .modal-backdrop, #global-loader, .no-print,
-      #page-home, #page-scan-list, #page-tukar-seri, #page-tidak-terdaftar,
+      #page-home, #page-scan-list, #page-tukar-seri, #page-mob, #page-tidak-terdaftar,
       #page-laporan, #page-beranda-module {
         display: none !important;
       }
-      #app-shell, .app-content, .main, #page-surat-jalan, .sj-sheet-wrap {
+      #app-shell, .app-shell.sidebar-pinned .app-content, .app-content, .main,
+      #page-surat-jalan, #sj-tsn-panel, .sj-sheet-wrap, .sj-sheet-wrap.hidden {
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
         max-width: none !important;
+        height: auto !important;
         min-height: 0 !important;
         overflow: visible !important;
         background: #fff !important;
       }
       #sj-print-sheet {
+        display: flex !important;
+        flex-direction: column !important;
         border: 0 !important;
-        padding: 0 !important;
+        border-radius: 0 !important;
+        padding: 6mm 8mm !important;
         margin: 0 !important;
         min-width: 0 !important;
+        max-width: none !important;
         width: 100% !important;
+        min-height: 294mm !important;
         box-shadow: none !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
       }
+      .sj-box {
+        flex: 1 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border: 1.5px solid #0f172a !important;
+        border-radius: 3px !important;
+        min-height: 281mm !important;
+        padding: 4.5mm 5.5mm !important;
+        box-sizing: border-box !important;
+      }
+      .sj-tx-list { gap: 2px !important; margin: 4px 0 6px !important; }
+      .sj-tx-row { font-size: 9.8px !important; padding: 1px 2px !important; }
+      .sj-footer-area { margin-top: auto !important; padding-top: 8px !important; }
     }
   </style>
 </head>
@@ -1775,6 +1890,10 @@
             <button class="slider-item slider-subitem" type="button" data-nav="tukar_seri">
               <span class="slider-item-left"><span class="slider-item-icon">⇄</span><span class="slider-item-text">Tukar No Seri</span></span>
               <span class="slider-badge" id="nav-badge-tsn">0</span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="mob">
+              <span class="slider-item-left"><span class="slider-item-icon">↩</span><span class="slider-item-text">MOB</span></span>
+              <span class="slider-badge" id="nav-badge-mob">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="tidak_terdaftar">
               <span class="slider-item-left"><span class="slider-item-icon">!</span><span class="slider-item-text">Tidak Terdaftar</span></span>
@@ -1980,6 +2099,24 @@
           </div>
         </section>
 
+        <!-- SUBPAGE: MOB (FIN RTR) -->
+        <section id="page-mob" class="hidden">
+          <div class="card">
+            <div class="search-bar" style="align-items:center;">
+              <input id="mob-search" class="input" type="search" placeholder="Cari Type, No Seri, Pemilik..." />
+              <span class="pill pill-blue" id="mob-list-count">0 item</span>
+            </div>
+            <div class="btn-row" style="margin-bottom:10px;align-items:center;">
+              <select id="mob-pemilik-filter" class="select" style="flex:1;min-width:190px;">
+                <option value="">-- Semua Nama Toko (Pemilik) --</option>
+              </select>
+              <button id="mob-btn-cetak-sj" class="btn btn-primary btn-sm" type="button">🚚 Cetak SJ MOB</button>
+            </div>
+            <div id="mob-loading" class="hidden" style="padding:20px;text-align:center;"><span class="spinner"></span> Memuat data FIN RTR...</div>
+            <div id="mob-items" class="item-list"></div>
+          </div>
+        </section>
+
         <!-- SUBPAGE: TIDAK TERDAFTAR (Screen2) -->
         <section id="page-tidak-terdaftar" class="hidden">
           <div class="card">
@@ -2021,48 +2158,62 @@
           <div id="sj-tsn-panel">
             <div class="card form-frame sj-editor-card no-print">
             <div class="card-header">
-              <h3 class="card-title">🚚 Cetak Surat Jalan (TSN)</h3>
+              <h3 id="sj-panel-title" class="card-title">🚚 Cetak Surat Jalan (TSN)</h3>
               <div class="btn-row">
                 <button id="sj-btn-load-tsn" class="btn btn-soft btn-sm" type="button">Muat Tukar Seri</button>
                 <button id="sj-btn-add-row" class="btn btn-outline btn-sm" type="button">+ Baris Manual</button>
+                <button id="sj-btn-toggle-meta" class="btn btn-outline btn-sm" type="button" title="Tampilkan / Sembunyikan Opsi Lain">Opsi Lain</button>
               </div>
+            </div>
+
+            <div id="sj-mob-pemilik-wrap" class="field hidden">
+              <label for="sj-mob-pemilik">NAMA TOKO / PEMILIK (MOB WAJIB PER TOKO)</label>
+              <select id="sj-mob-pemilik" class="select">
+                <option value="">-- Pilih Nama Toko (Pemilik) --</option>
+              </select>
+              <div id="sj-mob-pemilik-info" style="margin-top:4px;font-size:11px;color:var(--text-muted);">SOP: Surat Jalan MOB wajib dipisah per nama toko (pemilik).</div>
             </div>
 
             <div class="sj-grid">
               <div class="field">
                 <label for="sj-no">NOMOR</label>
-                <input id="sj-no" class="input mono" type="text" placeholder="099/ADM/SRV_TSM/XII/2026" />
+                <input id="sj-no" class="input mono" type="text" placeholder="001/ADM/SRV_TSM/XII/2026" />
+                <div id="sj-nosurat-status" style="margin-top:4px;font-size:11px;color:var(--text-muted);">Membaca No Surat terbaru...</div>
               </div>
               <div class="field">
                 <label for="sj-tgl">TANGGAL</label>
                 <input id="sj-tgl" class="input" type="text" placeholder="DD/MM/YYYY" />
               </div>
-              <div class="field">
-                <label for="sj-tujuan">KEPADA</label>
-                <input id="sj-tujuan" class="input" type="text" placeholder="(Kepala Gudang)" />
-              </div>
-              <div class="field">
-                <label for="sj-cabang">CABANG / AREA</label>
-                <input id="sj-cabang" class="input" type="text" placeholder="TSM" />
-              </div>
-              <div class="field">
-                <label for="sj-dibuat">DIBUAT OLEH</label>
-                <input id="sj-dibuat" class="input" type="text" placeholder="Adm Sales" />
-              </div>
-              <div class="field">
-                <label for="sj-disetujui">DISETUJUI</label>
-                <input id="sj-disetujui" class="input" type="text" placeholder="Kepala" />
-              </div>
             </div>
 
-            <div class="field">
-              <label for="sj-tx-type">JENIS TRANSAKSI (CENTANG `v`)</label>
-              <select id="sj-tx-type" class="select"></select>
+            <div id="sj-extra-fields" class="hidden">
+              <div class="sj-grid">
+                <div class="field">
+                  <label for="sj-tujuan">KEPADA</label>
+                  <input id="sj-tujuan" class="input" type="text" placeholder="(Kepala Gudang)" />
+                </div>
+                <div class="field">
+                  <label for="sj-cabang">CABANG / AREA</label>
+                  <input id="sj-cabang" class="input" type="text" placeholder="TSM" />
+                </div>
+                <div class="field">
+                  <label for="sj-dibuat">DIBUAT OLEH (OPSIONAL)</label>
+                  <input id="sj-dibuat" class="input" type="text" placeholder="Kosongkan utk ( ....... )" />
+                </div>
+                <div class="field">
+                  <label for="sj-disetujui">DISETUJUI (OPSIONAL)</label>
+                  <input id="sj-disetujui" class="input" type="text" placeholder="Kosongkan utk ( ....... )" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="sj-tx-type">JENIS TRANSAKSI (CENTANG `✓`)</label>
+                <select id="sj-tx-type" class="select"></select>
+              </div>
             </div>
 
             <div id="sj-picker-card" class="sj-picker-card hidden">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                <strong style="font-size:12px;">Pilih Barang dari Tukar No Seri</strong>
+                <strong id="sj-pick-title" style="font-size:12px;">Pilih Barang dari Tukar No Seri</strong>
                 <button id="sj-pick-close" class="btn btn-outline btn-sm" type="button">Tutup</button>
               </div>
               <div class="btn-row" style="margin-bottom:6px;">
@@ -2084,11 +2235,13 @@
 
             <div class="btn-row" style="margin-top:10px;">
               <button id="sj-btn-print" class="btn btn-primary" type="button">🖨 Cetak / Simpan PDF</button>
+              <button id="sj-btn-toggle-form" class="btn btn-soft" type="button">Lihat Form</button>
+              <button id="sj-btn-history" class="btn btn-outline" type="button">Riwayat</button>
               <button id="sj-btn-reset" class="btn btn-outline" type="button">Reset</button>
             </div>
           </div>
 
-          <div class="sj-sheet-wrap">
+          <div id="sj-sheet-wrap" class="sj-sheet-wrap hidden">
             <div id="sj-print-sheet" class="sj-sheet"></div>
           </div>
           </div>
@@ -2284,6 +2437,52 @@
     </div>
   </div>
 
+  <!-- MODAL: KONFIRMASI CETAK SURAT JALAN -->
+  <div id="modal-sj-print-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:80;">
+    <div class="modal" style="max-width:410px;">
+      <div class="modal-head">
+        <h3>Konfirmasi Cetak</h3>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:var(--text);">Cetak Surat Jalan?</p>
+        <div class="kv-list" style="margin:0;">
+          <div class="kv-row"><span class="kv-label">NO SURAT</span><span>:</span><span class="kv-val mono" id="sj-confirm-no">-</span></div>
+          <div class="kv-row"><span class="kv-label">TANGGAL</span><span>:</span><span class="kv-val" id="sj-confirm-tgl">-</span></div>
+          <div class="kv-row"><span class="kv-label">JUMLAH BARANG</span><span>:</span><span class="kv-val" id="sj-confirm-count">0 item</span></div>
+        </div>
+        <div id="sj-confirm-gas-wrap" class="field hidden" style="margin-top:10px;">
+          <label for="sj-confirm-gas-url">URL WEB APP GAS NO_SURAT (WAJIB SEKALI DIISI)</label>
+          <input id="sj-confirm-gas-url" class="input mono" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:11.5px;" />
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button id="sj-confirm-batal" class="btn btn-outline" type="button">Batal</button>
+        <button id="sj-confirm-ya" class="btn btn-primary" type="button">Ya, Cetak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RIWAYAT PDF SURAT JALAN (GOOGLE DRIVE) -->
+  <div id="modal-sj-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:80;">
+    <div class="modal" style="max-width:780px;width:96vw;max-height:86vh;display:flex;flex-direction:column;">
+      <div class="modal-head">
+        <h3 id="sj-hist-title">Riwayat PDF Surat Jalan</h3>
+        <button class="btn btn-outline btn-sm" type="button" id="sj-hist-close">Tutup</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:8px;">
+        <input id="sj-hist-search" class="input" style="flex:1;min-width:150px;" type="search" placeholder="Cari No Surat, Toko, Tanggal, Perihal..." />
+        <select id="sj-hist-filter" class="select" style="width:auto;min-width:110px;">
+          <option value="ALL">Semua</option>
+          <option value="TSN">TSN</option>
+          <option value="MOB">MOB</option>
+        </select>
+        <button id="sj-hist-refresh" class="btn btn-soft btn-sm" type="button">Refresh</button>
+      </div>
+      <div id="sj-hist-status" style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Klik baris untuk mengunduh PDF dari Google Drive.</div>
+      <div id="sj-hist-list" style="overflow:auto;flex:1;min-height:140px;max-height:56vh;border:1px solid var(--border-strong);border-radius:4px;background:#fff;"></div>
+    </div>
+  </div>
+
   <!-- MODAL: SETTINGS -->
   <div id="modal-settings" class="modal-backdrop hidden">
     <div class="modal">
@@ -2306,6 +2505,14 @@
           <option value="HENDRIK">HENDRIK</option>
           <option value="ABDUL">ABDUL</option>
         </select>
+      </div>
+      <div class="field">
+        <label for="set-no-surat-url">URL WEB APP NO_SURAT (SHEET BERSAMA)</label>
+        <input id="set-no-surat-url" class="input mono" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:11.5px;" />
+      </div>
+      <div class="field">
+        <label for="set-sj-wa-target">NO. WA TUJUAN PDF SURAT JALAN (FONNTE)</label>
+        <input id="set-sj-wa-target" class="input mono" type="text" placeholder="Contoh: 6282216415215 (pisahkan koma jika >1)" />
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--text);cursor:pointer;">
@@ -2428,10 +2635,15 @@
         user: 'scaner_user',
         role: 'scaner_role',
         format: 'scaner_format',
-        strict12: 'scaner_strict_12'
+        strict12: 'scaner_strict_12',
+        noSuratGasUrl: 'scaner_no_surat_gas_url',
+        sjWaTarget: 'scaner_sj_wa_target'
       };
+      const NO_SURAT_SHEET_ID = '1ApCUWcIiwDfpT4mO5f62lXzvo8rX3dFEbHvq_L_3ZRs';
+      const SJ_DRIVE_FOLDER_ID = '1MXmh8-CgF8Ndfrl9E1vw9KbobAvS7xxg';
+      const DEFAULT_SJ_WA_TARGET = '6282216415215';
       const LAST_TSP_KEY = 'scaner_last_tsn_tsp';
-      const SJ_DRAFT_KEY = 'scaner_sj_draft_v1';
+      const SJ_PREFS_KEY = 'scaner_sj_prefs_v1';
 
       // =========================================================
       // STATE
@@ -2441,12 +2653,16 @@
         scanListMode: 'sudah_scan',
         scanListData: [],
         tsnListData: [],
+        mobListData: [],
         tdListData: [],
         tdSelectedOriginalSeri: '',
+        tdFormSource: 'td',
         editTargetSeri: '',
         scanHistory: [],
         sjItems: [],
         sjSudahList: [],
+        sjMobAllList: [],
+        sjHistoryData: [],
         sjPickSelected: new Set(),
         berandaModule: 'grafik',
         scanner: {
@@ -2598,7 +2814,7 @@
       let suppressNextPop = false;
 
       const MODAL_IDS = [
-        'modal-custom-input', 'modal-confirm-delete', 'modal-td-form', 'modal-tsn-form',
+        'modal-sj-history', 'modal-sj-print-confirm', 'modal-custom-input', 'modal-confirm-delete', 'modal-td-form', 'modal-tsn-form',
         'modal-col-filter', 'modal-row-detail', 'modal-edit-ket', 'modal-settings'
       ];
 
@@ -3318,6 +3534,8 @@
         $('set-format').value = activeFormat;
         if (['BAUT', 'HENDRIK', 'ABDUL'].includes(activeUser)) $('set-petugas').value = activeUser;
         $('set-strict-12').checked = localStorage.getItem(STORAGE_KEYS.strict12) === '1';
+        $('set-no-surat-url').value = localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '';
+        $('set-sj-wa-target').value = localStorage.getItem(STORAGE_KEYS.sjWaTarget) ?? DEFAULT_SJ_WA_TARGET;
 
         const isSoAdmin = (nik === '02002102');
         $('btn-slider-settings').classList.toggle('hidden', !isSoAdmin);
@@ -3358,7 +3576,7 @@
       // NAVIGATION
       // =========================================================
       const PAGE_IDS = [
-        'page-home', 'page-scan-list', 'page-tukar-seri',
+        'page-home', 'page-scan-list', 'page-tukar-seri', 'page-mob',
         'page-tidak-terdaftar', 'page-laporan', 'page-surat-jalan', 'page-beranda-module'
       ];
 
@@ -3366,7 +3584,7 @@
         PAGE_IDS.forEach((p) => $(p).classList.toggle('hidden', p !== id));
       }
 
-      const SO_SUBMENU_KEYS = new Set(['home', 'sudah_scan', 'belum_scan', 'tukar_seri', 'tidak_terdaftar', 'laporan']);
+      const SO_SUBMENU_KEYS = new Set(['home', 'sudah_scan', 'belum_scan', 'tukar_seri', 'mob', 'tidak_terdaftar', 'laporan']);
       const TEKNISI_SUBMENU_KEYS = new Set(['grafik', 'pending', 'insentif', 'output', 'notifikasi', 'absen', 'link']);
 
       function setSubmenuOpen(btnId, subId, forceOpen) {
@@ -3398,6 +3616,8 @@
           openScanList(target);
         } else if (target === 'tukar_seri') {
           openTukarSeri();
+        } else if (target === 'mob') {
+          openMobList();
         } else if (target === 'tidak_terdaftar') {
           openTidakTerdaftar();
         } else if (target === 'laporan') {
@@ -3414,17 +3634,27 @@
       // =========================================================
       async function loadDashboardStats() {
         try {
-          const txt = await apiGet(API_SCANER, { mode: 'hitung_dashboard' });
-          const data = safeJsonParse(txt, {});
-          const sudah = data?.sudah_scan ?? 0;
-          const belum = data?.belum_scan ?? 0;
-          const tsn = data?.tukar_no_seri ?? 0;
-          const tidak = data?.tidak_terdaftar ?? 0;
+          const [dashRes, mobRes] = await Promise.allSettled([
+            apiGet(API_SCANER, { mode: 'hitung_dashboard' }),
+            fetchFinRtrItems()
+          ]);
+          if (dashRes.status === 'fulfilled') {
+            const data = safeJsonParse(dashRes.value, {});
+            const sudah = data?.sudah_scan ?? 0;
+            const belum = data?.belum_scan ?? 0;
+            const tsn = data?.tukar_no_seri ?? 0;
+            const tidak = data?.tidak_terdaftar ?? 0;
 
-          $('nav-badge-sudah').textContent = sudah;
-          $('nav-badge-belum').textContent = belum;
-          $('nav-badge-tsn').textContent = tsn;
-          $('nav-badge-tidak').textContent = tidak;
+            $('nav-badge-sudah').textContent = sudah;
+            $('nav-badge-belum').textContent = belum;
+            $('nav-badge-tsn').textContent = tsn;
+            $('nav-badge-tidak').textContent = tidak;
+          } else {
+            throw dashRes.reason;
+          }
+          if (mobRes.status === 'fulfilled' && Array.isArray(mobRes.value)) {
+            $('nav-badge-mob').textContent = mobRes.value.length;
+          }
         } catch (err) {
           toast('Gagal memuat ringkasan dashboard: ' + err.message, 'error');
         }
@@ -3909,6 +4139,28 @@
       // =========================================================
       // SUDAH SCAN & BELUM SCAN
       // =========================================================
+      const ICON_EDIT_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+      const ICON_TRASH_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+      function parseReportExtraMap(html) {
+        const map = new Map();
+        if (!html || typeof html !== 'string' || !html.includes('<table')) return map;
+        try {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('table tr').forEach((tr) => {
+            const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.trim());
+            if (cells.length < 7) return;
+            const seri = String(cells[0] || '').trim().toUpperCase();
+            if (!seri) return;
+            map.set(seri, {
+              pemilik: cells[2] || '',
+              ketF: cells[5] || ''
+            });
+          });
+        } catch (_) {}
+        return map;
+      }
+
       async function openScanList(mode) {
         state.scanListMode = mode;
         state.currentPage = mode;
@@ -3923,9 +4175,25 @@
         listEl.innerHTML = '';
         showLoader('Memuat daftar barang...');
         try {
-          const txt = await apiGet(API_SCANER, { mode: state.scanListMode });
+          const listPromise = apiGet(API_SCANER, { mode: state.scanListMode });
+          const reportPromise = state.scanListMode === 'sudah_scan'
+            ? apiGet(API_SCANER, { mode: 'ambil_laporan' }).catch(() => '')
+            : Promise.resolve('');
+          const [txt, reportHtml] = await Promise.all([listPromise, reportPromise]);
           const arr = safeJsonParse(txt, []);
-          state.scanListData = Array.isArray(arr) ? arr : [];
+          const extraMap = state.scanListMode === 'sudah_scan' ? parseReportExtraMap(reportHtml) : new Map();
+          state.scanListData = (Array.isArray(arr) ? arr : []).map((item) => {
+            const key = String(item.no_seri || '').trim().toUpperCase();
+            const extra = extraMap.get(key);
+            const pemilik = item.pemilik ?? extra?.pemilik ?? '';
+            const ketF = item.keterangan_f ?? extra?.ketF ?? '';
+            return {
+              ...item,
+              _pemilik: pemilik,
+              _ketF: ketF,
+              _fromTd: String(pemilik).trim() === '-'
+            };
+          });
           renderScanList();
         } catch (err) {
           listEl.innerHTML = `<div class="notice-banner">Gagal memuat data: ${escapeHtml(err.message)}</div>`;
@@ -3938,7 +4206,7 @@
         const q = $('scan-list-search').value.trim().toLowerCase();
         const filtered = state.scanListData.filter((item) => {
           if (!q) return true;
-          return [item.no_seri, item.type, item.layanan, item.status, item.tanggal, item.keterangan, item.keterangan_f]
+          return [item.no_seri, item.type, item.layanan, item.status, item.tanggal, item.keterangan, item.keterangan_f, item._ketF]
             .some((v) => String(v || '').toLowerCase().includes(q));
         });
         $('scan-list-count').textContent = `${filtered.length} item`;
@@ -3952,6 +4220,7 @@
           const card = document.createElement('div');
           card.className = 'item-card';
           const ket = state.scanListMode === 'sudah_scan' ? (item.keterangan || '') : (item.keterangan_f || '');
+          const isTdEntry = state.scanListMode === 'sudah_scan' && item._fromTd;
           card.innerHTML = `
             <div class="item-main">
               <div class="item-type">${escapeHtml(item.type || '-')}</div>
@@ -3960,10 +4229,27 @@
                 <span>📅 ${escapeHtml(item.tanggal || '-')}</span>
                 <span>🔧 ${escapeHtml(item.layanan || '-')}</span>
                 ${ket ? `<span>📝 ${escapeHtml(ket)}</span>` : ''}
+                ${(isTdEntry && item._ketF) ? `<span>🏷 ${escapeHtml(item._ketF)}</span>` : ''}
               </div>
             </div>
-            <span class="pill ${state.scanListMode === 'sudah_scan' ? 'pill-green' : 'pill-amber'}">${escapeHtml(item.status || '-')}</span>
+            <div class="btn-row" style="gap:5px;flex-shrink:0;">
+              <span class="pill ${state.scanListMode === 'sudah_scan' ? 'pill-green' : 'pill-amber'}">${escapeHtml(item.status || '-')}</span>
+              ${isTdEntry ? `
+                <button type="button" class="btn btn-soft btn-sm scan-btn-edit" title="Edit Data" aria-label="Edit Data" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center;">${ICON_EDIT_SVG}</button>
+                <button type="button" class="btn btn-danger btn-sm scan-btn-del" title="Hapus dari database" aria-label="Hapus Data" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center;">${ICON_TRASH_SVG}</button>
+              ` : ''}
+            </div>
           `;
+          if (isTdEntry) {
+            card.querySelector('.scan-btn-edit').addEventListener('click', (e) => {
+              e.stopPropagation();
+              openTdForm(item.no_seri || '', { source: 'sudah_scan', editItem: item });
+            });
+            card.querySelector('.scan-btn-del').addEventListener('click', (e) => {
+              e.stopPropagation();
+              openDeleteTdModal(item.no_seri || '', 'sudah_scan');
+            });
+          }
           card.addEventListener('click', () => openEditKetModal(item));
           listEl.appendChild(card);
         });
@@ -4109,6 +4395,147 @@
       }
 
       // =========================================================
+      // MOB (FIN RTR)
+      // =========================================================
+      function parseLaporanRowsHtml(html) {
+        if (typeof html !== 'string' || !html.includes('<table')) return [];
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const rows = [];
+        doc.querySelectorAll('table tbody tr, table tr').forEach((tr) => {
+          const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.trim());
+          if (cells.length < 6) return;
+          const no_seri = cells[0] === '-' ? '' : cells[0];
+          const type = cells[1] === '-' ? '' : cells[1];
+          const pemilik = cells[2] === '-' ? '' : cells[2];
+          const layanan = cells[3] === '-' ? '' : cells[3];
+          const status = cells[4] === '-' ? '' : cells[4];
+          const ket = cells[5] === '-' ? '' : cells[5];
+          const hasil_scan = cells[6] === '-' ? '' : (cells[6] || '');
+          if (!no_seri) return;
+          rows.push({ no_seri, type, pemilik, layanan, status, ket, hasil_scan });
+        });
+        return rows;
+      }
+
+      async function fetchFinRtrItems() {
+        const html = await apiGet(API_SCANER, { mode: 'ambil_laporan' });
+        const allRows = parseLaporanRowsHtml(html);
+        return allRows.filter((r) => String(r.ket || '').trim().toUpperCase() === 'FIN RTR');
+      }
+
+      function populatePemilikSelect(selectEl, items, emptyLabel = '-- Pilih Nama Toko (Pemilik) --', preserveVal = '') {
+        if (!selectEl) return;
+        const counts = new Map();
+        (items || []).forEach((it) => {
+          const nm = String(it.pemilik || '').trim() || '(Tanpa Nama Toko)';
+          counts.set(nm, (counts.get(nm) || 0) + 1);
+        });
+        const sortedNames = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b));
+        selectEl.innerHTML = `<option value="">${escapeHtml(emptyLabel)}</option>` +
+          sortedNames.map((nm) => `<option value="${escapeHtml(nm)}">${escapeHtml(nm)} (${counts.get(nm)} item)</option>`).join('');
+        if (preserveVal && counts.has(preserveVal)) {
+          selectEl.value = preserveVal;
+        }
+      }
+
+      async function openMobList() {
+        state.currentPage = 'mob';
+        showSection('page-mob');
+        $('topbar-subtitle').textContent = 'Daftar Barang MOB (FIN RTR)';
+        $('mob-search').value = '';
+        await loadMobList();
+      }
+
+      async function loadMobList() {
+        const listEl = $('mob-items');
+        listEl.innerHTML = '';
+        showLoader('Memuat data FIN RTR...');
+        try {
+          const items = await fetchFinRtrItems();
+          state.mobListData = items;
+          $('nav-badge-mob').textContent = items.length;
+          const prevPemilik = $('mob-pemilik-filter').value;
+          populatePemilikSelect($('mob-pemilik-filter'), items, '-- Semua Nama Toko (Pemilik) --', prevPemilik);
+          renderMobList();
+        } catch (err) {
+          listEl.innerHTML = `<div class="notice-banner">Gagal memuat data MOB: ${escapeHtml(err.message)}</div>`;
+        } finally {
+          hideLoader();
+        }
+      }
+
+      function showMobItemDetail(item) {
+        $('row-detail-title').textContent = 'Detail Barang MOB (FIN RTR)';
+        const fields = [
+          ['NO SERI', item.no_seri || '-'],
+          ['TYPE', item.type || '-'],
+          ['NAMA TOKO / PEMILIK', item.pemilik || '-'],
+          ['LAYANAN', item.layanan || '-'],
+          ['STATUS', item.status || '-'],
+          ['KETERANGAN', item.ket || '-'],
+          ['HASIL SCAN', item.hasil_scan || '-']
+        ];
+        $('row-detail-list').innerHTML = fields.map(([k, v]) => `
+          <div class="kv-row">
+            <span class="kv-label">${escapeHtml(k)}</span><span>:</span>
+            <span class="kv-val">${escapeHtml(v)}</span>
+          </div>
+        `).join('') + (item.pemilik ? `
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="mob-detail-cetak-btn" class="btn btn-primary" style="flex:1;" type="button">🚚 Cetak Surat Jalan MOB (${escapeHtml(item.pemilik)})</button>
+          </div>
+        ` : '');
+        const cetakBtn = $('mob-detail-cetak-btn');
+        if (cetakBtn) {
+          cetakBtn.addEventListener('click', () => {
+            closeModalEl($('modal-row-detail'));
+            setActiveNav('sj_mob');
+            openSuratJalan('sj_mob', { pemilik: item.pemilik });
+          });
+        }
+        $('modal-row-detail').classList.remove('hidden');
+        armModalTrap();
+      }
+
+      function renderMobList() {
+        const q = $('mob-search').value.trim().toLowerCase();
+        const pemilikSel = $('mob-pemilik-filter').value.trim();
+        const filtered = state.mobListData.filter((it) => {
+          const nm = String(it.pemilik || '').trim() || '(Tanpa Nama Toko)';
+          if (pemilikSel && nm !== pemilikSel) return false;
+          if (!q) return true;
+          return [it.type, it.no_seri, it.pemilik, it.layanan, it.status, it.ket].some((v) => String(v || '').toLowerCase().includes(q));
+        });
+        $('mob-list-count').textContent = `${filtered.length} item`;
+        const listEl = $('mob-items');
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Tidak ada data barang FIN RTR.</div>';
+          return;
+        }
+        filtered.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-main">
+              <div class="item-type">${escapeHtml(item.type || '-')}</div>
+              <div class="item-seri mono">${escapeHtml(item.no_seri || '-')}</div>
+              <div class="item-meta">🏪 <strong>${escapeHtml(item.pemilik || '-')}</strong> · ${escapeHtml(item.layanan || '-')} · ${escapeHtml(item.status || '-')}</div>
+              <div style="margin-top:4px;"><span class="pill pill-amber">${escapeHtml(item.ket || 'FIN RTR')}</span></div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm mob-btn-card-sj" style="flex-shrink:0;" title="Cetak SJ MOB Toko Ini">🚚 SJ</button>
+          `;
+          card.querySelector('.mob-btn-card-sj').addEventListener('click', (e) => {
+            e.stopPropagation();
+            setActiveNav('sj_mob');
+            openSuratJalan('sj_mob', { pemilik: item.pemilik || '' });
+          });
+          card.addEventListener('click', () => showMobItemDetail(item));
+          listEl.appendChild(card);
+        });
+      }
+
+      // =========================================================
       // TIDAK TERDAFTAR
       // =========================================================
       async function openTidakTerdaftar() {
@@ -4155,14 +4582,12 @@
             </div>
             <div class="btn-row" style="gap:6px;flex-shrink:0;">
               <span class="pill pill-red">Belum Lengkap</span>
-              <button type="button" class="btn btn-danger btn-sm td-btn-del" title="Hapus dari database" aria-label="Hapus" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center;">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-              </button>
+              <button type="button" class="btn btn-danger btn-sm td-btn-del" title="Hapus dari database" aria-label="Hapus" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center;">${ICON_TRASH_SVG}</button>
             </div>
           `;
           card.querySelector('.td-btn-del').addEventListener('click', (e) => {
             e.stopPropagation();
-            openDeleteTdModal(seri);
+            openDeleteTdModal(seri, 'td');
           });
           card.addEventListener('click', () => openTdForm(seri));
           listEl.appendChild(card);
@@ -4170,11 +4595,13 @@
       }
 
       let pendingDeleteTdSeri = '';
+      let pendingDeleteSource = 'td';
 
-      function openDeleteTdModal(seri) {
+      function openDeleteTdModal(seri, source = 'td') {
         const target = cleanScannedCode(seri);
         if (!target) return;
         pendingDeleteTdSeri = target;
+        pendingDeleteSource = source;
         $('del-confirm-seri').textContent = target;
         $('modal-confirm-delete').classList.remove('hidden');
         armModalTrap();
@@ -4195,10 +4622,11 @@
             if (state.tdSelectedOriginalSeri === seri && !$('modal-td-form').classList.contains('hidden')) {
               closeModalEl($('modal-td-form'));
             }
-            await loadTidakTerdaftar();
+            if (pendingDeleteSource === 'sudah_scan') await loadScanList();
+            else await loadTidakTerdaftar();
             refreshSliderBadges(true);
           } else {
-            toast('Server belum menghapus data: ' + (resp || 'mode=hapus_tidak_terdaftar belum tersedia di GAS'), 'warning', 4500);
+            toast('Server belum menghapus data: ' + (resp || 'pastikan GAS hapus_tidak_terdaftar mengizinkan pemilik "-"'), 'warning', 4500);
           }
         } catch (err) {
           toast('Gagal menghapus data: ' + err.message, 'error');
@@ -4277,17 +4705,30 @@
         });
       }
 
-      async function openTdForm(seri = '') {
+      async function openTdForm(seri = '', { source = 'td', editItem = null } = {}) {
         state.tdSelectedOriginalSeri = seri;
+        state.tdFormSource = source;
+        const isEditSudah = (source === 'sudah_scan' && editItem);
         $('td-seri').value = seri;
-        $('td-type').value = '';
-        setSelectOptionValue('td-layanan-select', '');
-        setSelectOptionValue('td-status-select', '');
-        $('td-ket').value = '';
+        $('td-seri').readOnly = Boolean(isEditSudah);
+        $('td-btn-cek-seri').classList.toggle('hidden', Boolean(isEditSudah));
+
+        if (isEditSudah) {
+          $('td-type').value = editItem.type || '';
+          setSelectOptionValue('td-layanan-select', editItem.layanan || '');
+          setSelectOptionValue('td-status-select', editItem.status || '');
+          $('td-ket').value = editItem._ketF || '';
+        } else {
+          $('td-type').value = '';
+          setSelectOptionValue('td-layanan-select', '');
+          setSelectOptionValue('td-status-select', '');
+          $('td-ket').value = '';
+        }
+
         $('td-btn-hapus-form').classList.toggle('hidden', !seri);
         $('modal-td-form').classList.remove('hidden');
         armModalTrap();
-        if (seri) await lookupTdSeri(seri);
+        if (seri && !isEditSudah) await lookupTdSeri(seri);
       }
 
       async function lookupTdSeri(seri) {
@@ -4319,7 +4760,9 @@
         if (!status) { toast('STATUS KOSONG', 'warning'); return; }
         if (!ket) { toast('KETERANGAN KOSONG', 'warning'); return; }
 
-        const mode = seri !== state.tdSelectedOriginalSeri ? 'input_manual_total' : 'input_baru';
+        const mode = (state.tdFormSource === 'sudah_scan' || seri === state.tdSelectedOriginalSeri)
+          ? 'input_baru'
+          : 'input_manual_total';
         const btn = $('td-btn-simpan');
         btn.disabled = true;
         try {
@@ -4329,7 +4772,8 @@
           } else {
             toast('DATA BERHASIL DI UPDATE', 'success');
             closeModalEl($('modal-td-form'));
-            await loadTidakTerdaftar();
+            if (state.tdFormSource === 'sudah_scan') await loadScanList();
+            else await loadTidakTerdaftar();
             refreshSliderBadges(true);
           }
         } catch (err) {
@@ -4419,13 +4863,6 @@
         sel.value = '1';
       }
 
-      function getDefaultSjNo() {
-        const d = new Date();
-        const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-        const rom = romans[d.getMonth()] || 'I';
-        return `001/ADM/SRV_TSM/${rom}/${d.getFullYear()}`;
-      }
-
       function getTodayDisplayDate() {
         const d = new Date();
         const day = String(d.getDate()).padStart(2, '0');
@@ -4444,33 +4881,169 @@
         return `DICETAK TANGGAL ${day}/${m}/${yy} PUKUL ${hh}.${mm}.${ss}`;
       }
 
-      function saveSjDraft() {
+      const SJ_ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+      const SJ_ROMAN_TO_INT = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
+
+      function getNoSuratGasUrl() {
+        return String(localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '').trim();
+      }
+
+      function formatSrvNoSurat(seq, site = 'TSM', now = new Date()) {
+        const pad = String(Math.max(1, Number(seq) || 1)).padStart(3, '0');
+        const rom = SJ_ROMANS[now.getMonth()] || 'I';
+        const siteU = String(site || 'TSM').trim().toUpperCase() || 'TSM';
+        return `${pad}/ADM/SRV_${siteU}/${rom}/${now.getFullYear()}`;
+      }
+
+      function parseSrvNoSuratMeta(noStr, defTrack = 'SRV', defSite = 'TSM', now = new Date()) {
+        const raw = String(noStr || '').trim();
+        const curBulan = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        if (!raw || raw === '-') return { valid: false, seq: 0, track: defTrack, site: defSite, bulanKey: curBulan };
+        const mSeq = raw.match(/^\s*0*(\d+)/);
+        const seq = mSeq ? parseInt(mSeq[1], 10) : 0;
+        const up = raw.toUpperCase();
+        const track = up.includes('/SRV_') ? 'SRV' : ((up.includes('/ADM-') || up.includes('/INT/')) ? 'ADM' : defTrack);
+        const mSrv = up.match(/\/SRV_([A-Z0-9]+)/);
+        const site = mSrv ? mSrv[1] : defSite;
+        let bulanKey = curBulan;
+        const mMy = up.match(/\/(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|0?[1-9]|1[0-2])\/(\d{2,4})\b/);
+        if (mMy) {
+          const mon = SJ_ROMAN_TO_INT[mMy[1]] || parseInt(mMy[1], 10) || (now.getMonth() + 1);
+          let yr = parseInt(mMy[2], 10);
+          if (yr < 100) yr += 2000;
+          bulanKey = `${yr}-${String(mon).padStart(2, '0')}`;
+        }
+        return { valid: seq > 0 && raw.includes('/'), seq, track, site, bulanKey };
+      }
+
+      function normalizeSjBulanKey(rawBulan, fallbackBulan = '') {
+        const s = String(rawBulan || '').replace(/^'/, '').trim();
+        if (/^\d{4}-\d{2}$/.test(s)) return s;
+        const mIso = s.match(/^(\d{4})-(\d{2})-\d{2}/);
+        if (mIso) return `${mIso[1]}-${mIso[2]}`;
+        return fallbackBulan || s;
+      }
+
+      function computeNextSrvNoSurat(rows, site = 'TSM', now = new Date()) {
+        const siteU = String(site || 'TSM').trim().toUpperCase() || 'TSM';
+        const bulanKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const usedNos = new Set();
+        const usedUruts = new Set();
+        let maxUrut = 0;
+
+        (rows || []).forEach((r) => {
+          const noSurat = String(r.no_surat || r.NO_SURAT || '').trim();
+          if (!noSurat || noSurat.toUpperCase() === 'NO_SURAT') return;
+          usedNos.add(noSurat.toUpperCase());
+
+          const rawTrack = String(r.track || r.TRACK || '').trim().toUpperCase();
+          const meta = parseSrvNoSuratMeta(noSurat, rawTrack || 'SRV', siteU, now);
+          const rTrack = (rawTrack === 'ADM' || rawTrack === 'INT') ? 'ADM' : (rawTrack === 'SRV' ? 'SRV' : meta.track);
+          const rSite = String(r.site || r.SITE || meta.site || siteU).trim().toUpperCase();
+          const rBulan = normalizeSjBulanKey(r.bulan_key || r.BULAN_KEY || '', meta.bulanKey);
+          if (rTrack === 'SRV' && rSite === siteU && rBulan === bulanKey) {
+            const u = parseInt(r.no_urut || r.NO_URUT, 10) || meta.seq || 0;
+            if (u > 0) {
+              usedUruts.add(u);
+              if (u > maxUrut) maxUrut = u;
+            }
+          }
+        });
+
+        let seq = maxUrut + 1;
+        while (usedUruts.has(seq) || usedNos.has(formatSrvNoSurat(seq, siteU, now).toUpperCase())) {
+          seq += 1;
+        }
+        return {
+          seq,
+          noSurat: formatSrvNoSurat(seq, siteU, now),
+          bulanKey,
+          site: siteU,
+          usedCount: usedNos.size
+        };
+      }
+
+      async function fetchNoSuratRowsFromSheet() {
+        const gasUrl = getNoSuratGasUrl();
+        if (gasUrl) {
+          try {
+            const txt = await apiGet(gasUrl, { action: 'get_no_surat', sheet: 'NO_SURAT', _ts: Date.now() });
+            const j = safeJsonParse(txt, null);
+            if (j && Array.isArray(j.rows)) return { rows: j.rows, via: 'gas' };
+            if (j && Array.isArray(j.no_surat)) return { rows: j.no_surat, via: 'gas' };
+          } catch (_) {}
+        }
+        const gvizUrl = `https://docs.google.com/spreadsheets/d/${NO_SURAT_SHEET_ID}/gviz/tq?tqx=out:json&sheet=NO_SURAT&_ts=${Date.now()}`;
+        const res = await fetch(gvizUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.text();
+        const json = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+        const gRows = (json.table && json.table.rows) || [];
+        const rows = [];
+        gRows.forEach((tr) => {
+          const c = (tr.c || []).map((cell) => (cell && (cell.f || cell.v)) ? String(cell.f || cell.v).trim() : '');
+          if (!c[1] || c[0].toUpperCase() === 'NO_URUT' || c[1].toUpperCase() === 'NO_SURAT') return;
+          rows.push({
+            NO_URUT: c[0] || '',
+            NO_SURAT: c[1] || '',
+            TRACK: c[2] || '',
+            JENIS_FORM: c[3] || '',
+            SITE: c[4] || '',
+            TANGGAL: c[5] || '',
+            BULAN_KEY: c[6] || ''
+          });
+        });
+        return { rows, via: 'gviz' };
+      }
+
+      async function syncLatestSrvNoSurat() {
+        const statusEl = $('sj-nosurat-status');
+        if (statusEl) statusEl.textContent = 'Membaca No Surat SRV terbaru...';
+        try {
+          const site = $('sj-cabang').value.trim() || 'TSM';
+          const { rows, via } = await fetchNoSuratRowsFromSheet();
+          const next = computeNextSrvNoSurat(rows, site, new Date());
+          $('sj-no').value = next.noSurat;
+          state.sjPreparedSeq = next.seq;
+          renderSjPreview();
+          if (statusEl) {
+            const gasReady = Boolean(getNoSuratGasUrl());
+            statusEl.textContent = gasReady
+              ? `✓ No SRV terbaru (${next.usedCount} riwayat tersimpan)`
+              : `✓ No SRV dari Sheet (${next.usedCount} riwayat · URL GAS belum diatur)`;
+          }
+          return next;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `⚠ Gagal baca Sheet NO_SURAT: ${err.message}`;
+          return null;
+        }
+      }
+
+      function saveSjPrefs() {
         try {
           const payload = {
-            no: $('sj-no').value,
-            tgl: $('sj-tgl').value,
             tujuan: $('sj-tujuan').value,
             cabang: $('sj-cabang').value,
             dibuat: $('sj-dibuat').value,
-            disetujui: $('sj-disetujui').value,
-            txType: $('sj-tx-type').value,
-            items: state.sjItems
+            disetujui: $('sj-disetujui').value
           };
-          localStorage.setItem(SJ_DRAFT_KEY, JSON.stringify(payload));
+          localStorage.setItem(SJ_PREFS_KEY, JSON.stringify(payload));
         } catch (_) {}
       }
 
-      function loadSjDraft() {
+      function loadSjDefaults(subKey = state.currentPage) {
         populateSjTxSelect();
-        const draft = safeJsonParse(localStorage.getItem(SJ_DRAFT_KEY) || '', null);
-        $('sj-no').value = draft?.no || getDefaultSjNo();
-        $('sj-tgl').value = draft?.tgl || getTodayDisplayDate();
-        $('sj-tujuan').value = draft?.tujuan || '(Kepala Gudang)';
-        $('sj-cabang').value = draft?.cabang || 'TSM';
-        $('sj-dibuat').value = draft?.dibuat || 'Adm Sales';
-        $('sj-disetujui').value = draft?.disetujui || 'Kepala';
-        $('sj-tx-type').value = draft?.txType ?? '1';
-        state.sjItems = Array.isArray(draft?.items) ? draft.items : [];
+        const prefs = safeJsonParse(localStorage.getItem(SJ_PREFS_KEY) || '', null);
+        const isMob = (subKey === 'sj_mob');
+        $('sj-no').value = formatSrvNoSurat(1, prefs?.cabang || 'TSM', new Date());
+        $('sj-tgl').value = getTodayDisplayDate();
+        $('sj-tujuan').value = prefs?.tujuan || '(Kepala Gudang)';
+        $('sj-cabang').value = prefs?.cabang || 'TSM';
+        $('sj-dibuat').value = prefs?.dibuat || '';
+        $('sj-disetujui').value = prefs?.disetujui || '';
+        $('sj-tx-type').value = isMob ? '4' : '1';
+        state.sjItems = [];
+        $('sj-picker-card').classList.add('hidden');
       }
 
       const SJ_SUBMENU_LABELS = {
@@ -4482,7 +5055,7 @@
         sj_grade_bs: 'GRADE BS'
       };
 
-      async function openSuratJalan(subKey = 'sj_tsn') {
+      async function openSuratJalan(subKey = 'sj_tsn', opts = {}) {
         const label = SJ_SUBMENU_LABELS[subKey] || 'TSN';
         state.currentPage = subKey;
         showSection('page-surat-jalan');
@@ -4491,7 +5064,7 @@
         $('btn-sj-menu').setAttribute('aria-expanded', 'true');
         $('topbar-subtitle').textContent = `Cetak Surat Jalan — ${label}`;
 
-        if (subKey !== 'sj_tsn') {
+        if (subKey !== 'sj_tsn' && subKey !== 'sj_mob') {
           $('sj-tsn-panel').classList.add('hidden');
           $('sj-coming-soon').classList.remove('hidden');
           $('sj-cs-title').textContent = `Cetak Surat Jalan — ${label}`;
@@ -4499,13 +5072,29 @@
           return;
         }
 
+        const isMob = (subKey === 'sj_mob');
         $('sj-coming-soon').classList.add('hidden');
         $('sj-tsn-panel').classList.remove('hidden');
-        loadSjDraft();
+        $('sj-panel-title').textContent = isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)';
+        $('sj-btn-load-tsn').textContent = isMob ? 'Muat Data MOB' : 'Muat Tukar Seri';
+        $('sj-pick-title').textContent = isMob ? 'Pilih Barang MOB (FIN RTR)' : 'Pilih Barang dari Tukar No Seri';
+        $('sj-mob-pemilik-wrap').classList.toggle('hidden', !isMob);
+        setSjMetaFieldsVisible(false);
+        setSjFormPreviewVisible(false);
+
+        loadSjDefaults(subKey);
         renderSjItems();
         renderSjPreview();
-        if (state.sjItems.length === 0) {
-          await loadSjTukarSeri(true);
+        if (isMob) {
+          await Promise.all([
+            loadSjMobData(true, opts.pemilik || '', false),
+            syncLatestSrvNoSurat()
+          ]);
+        } else {
+          await Promise.all([
+            loadSjTukarSeri(true, true),
+            syncLatestSrvNoSurat()
+          ]);
         }
       }
 
@@ -4514,7 +5103,10 @@
         const wrap = $('sj-items-list');
         wrap.innerHTML = '';
         if (state.sjItems.length === 0) {
-          wrap.innerHTML = '<div style="text-align:center;padding:14px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-muted);font-size:12px;">Belum ada barang. Klik <strong>Muat Tukar Seri</strong> atau <strong>+ Baris Manual</strong>.</div>';
+          const isMob = (state.currentPage === 'sj_mob');
+          const loadLabel = isMob ? 'Muat Data MOB' : 'Muat Tukar Seri';
+          const hint = isMob ? 'Pilih <strong>Nama Toko (Pemilik)</strong>, atau klik ' : 'Klik ';
+          wrap.innerHTML = `<div style="text-align:center;padding:14px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-muted);font-size:12px;">Belum ada barang. ${hint}<strong>${loadLabel}</strong> atau <strong>+ Baris Manual</strong>.</div>`;
           return;
         }
         state.sjItems.forEach((item, idx) => {
@@ -4523,10 +5115,7 @@
           card.innerHTML = `
             <div class="sj-item-grid">
               <input class="input sj-col-type" data-f="typeKeluar" type="text" placeholder="Type Keluar" value="${escapeHtml(item.typeKeluar || '')}" />
-              <input class="input" data-f="qtyOut" type="number" min="1" placeholder="Qty Out" value="${escapeHtml(String(item.qtyOut ?? 1))}" />
-              <input class="input" data-f="typeMasuk" type="text" placeholder="Type Masuk*" value="${escapeHtml(item.typeMasuk || '')}" />
-              <input class="input" data-f="qtyIn" type="text" placeholder="Qty In" value="${escapeHtml(item.qtyIn || '')}" />
-              <input class="input" data-f="selisih" type="text" placeholder="Selisih Harga" value="${escapeHtml(item.selisih || '')}" />
+              <input class="input" data-f="qtyOut" type="number" min="1" placeholder="Qty" value="${escapeHtml(String(item.qtyOut ?? 1))}" />
               <input class="input mono" data-f="seri" type="text" placeholder="No Seri" value="${escapeHtml(item.seri || '')}" />
               <input class="input mono" data-f="scl" type="text" placeholder="No SCL / Ket" value="${escapeHtml(item.scl || '')}" />
               <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
@@ -4536,13 +5125,11 @@
             inp.addEventListener('input', () => {
               const f = inp.dataset.f;
               state.sjItems[idx][f] = f === 'qtyOut' ? Math.max(1, Number(inp.value) || 1) : inp.value;
-              saveSjDraft();
               renderSjPreview();
             });
           });
           card.querySelector('.sj-col-del').addEventListener('click', () => {
             state.sjItems.splice(idx, 1);
-            saveSjDraft();
             renderSjItems();
             renderSjPreview();
           });
@@ -4566,129 +5153,112 @@
         const tgl = $('sj-tgl').value.trim() || '-';
         const tujuan = $('sj-tujuan').value.trim() || '(Kepala Gudang)';
         const cabang = $('sj-cabang').value.trim() || 'TSM';
-        const dibuat = $('sj-dibuat').value.trim() || 'Adm Sales';
-        const disetujui = $('sj-disetujui').value.trim() || 'Kepala';
+        const dibuatRaw = $('sj-dibuat').value.trim();
+        const disetujuiRaw = $('sj-disetujui').value.trim();
+        const dibuatLabel = (dibuatRaw && dibuatRaw.toUpperCase() !== 'ADM SALES') ? `( ${dibuatRaw} )` : '( …………………………………… )';
+        const disetujuiLabel = (disetujuiRaw && disetujuiRaw.toUpperCase() !== 'KEPALA') ? `( ${disetujuiRaw} )` : '( …………………………………… )';
         const txIdx = Number($('sj-tx-type').value);
 
         const txRowsHtml = SJ_TX_OPTIONS.map((lbl, idx) => `
-          <div class="sj-tx-row">
+          <div class="sj-tx-row" data-tx-idx="${idx}" title="Klik untuk memilih transaksi">
             <div class="sj-tx-left">
-              <span class="sj-chk-box">${idx === txIdx ? 'v' : '&nbsp;'}</span>
+              <span class="sj-chk-box ${idx === txIdx ? 'checked' : ''}">${idx === txIdx ? '✓' : ''}</span>
               <span>${escapeHtml(lbl)}</span>
             </div>
             ${idx === 2 ? `<span class="sj-tx-area">${escapeHtml(cabang)}</span>` : ''}
           </div>
         `).join('');
 
-        const totalRows = Math.max(20, state.sjItems.length);
-        let tableRowsHtml = '';
-        for (let i = 0; i < totalRows; i += 1) {
-          const it = state.sjItems[i];
-          if (it) {
-            tableRowsHtml += `
+        const tableRowsHtml = state.sjItems.length
+          ? state.sjItems.map((it, i) => `
               <tr>
-                <td style="text-align:center;width:30px;">${i + 1}</td>
+                <td style="text-align:center;width:36px;">${i + 1}</td>
                 <td>${escapeHtml(it.typeKeluar || '')}</td>
-                <td style="text-align:center;width:54px;">${escapeHtml(String(it.qtyOut ?? 1))}</td>
+                <td style="text-align:center;width:62px;">${escapeHtml(String(it.qtyOut ?? 1))}</td>
                 <td>${escapeHtml(it.typeMasuk || '')}</td>
-                <td style="text-align:center;width:50px;">${escapeHtml(it.qtyIn || '')}</td>
-                <td style="text-align:right;width:82px;">${escapeHtml(it.selisih || '')}</td>
+                <td style="text-align:center;width:58px;">${escapeHtml(it.qtyIn || '')}</td>
+                <td style="text-align:right;width:88px;">${escapeHtml(it.selisih || '')}</td>
                 <td>${formatSjKeteranganHtml(it)}</td>
               </tr>
-            `;
-          } else {
-            tableRowsHtml += `
-              <tr>
-                <td style="width:30px;">&nbsp;</td>
-                <td></td>
-                <td style="width:54px;"></td>
-                <td></td>
-                <td style="width:50px;"></td>
-                <td style="width:82px;"></td>
-                <td></td>
-              </tr>
-            `;
-          }
-        }
+            `).join('')
+          : '<tr class="sj-empty-row"><td colspan="7">Belum ada data</td></tr>';
 
         $('sj-print-sheet').innerHTML = `
-          <div class="sj-form-banner">
-            <div class="sj-form-pt">PT. SKM</div>
-            <div class="sj-form-title">FORM PERMINTAAN BARANG JADI</div>
-            <div></div>
-          </div>
+          <div class="sj-box">
+            <div class="sj-form-banner">
+              <div class="sj-form-pt">PT. SKM</div>
+              <div class="sj-form-title">FORM PERMINTAAN BARANG JADI</div>
+            </div>
 
-          <div class="sj-meta-top">
-            <table class="sj-meta-top-table">
-              <tr>
-                <td style="width:68px;">NOMOR</td>
-                <td style="width:10px;">:</td>
-                <td class="mono" style="font-weight:700;">${escapeHtml(no)}</td>
-              </tr>
-              <tr>
-                <td>KEPADA</td>
-                <td>:</td>
-                <td>${escapeHtml(tujuan)}</td>
-              </tr>
-            </table>
-            <table class="sj-meta-top-table" style="margin-right:110px;">
-              <tr>
-                <td>Tanggal</td>
-                <td style="padding:1px 6px;">:</td>
-                <td style="font-weight:700;">${escapeHtml(tgl)}</td>
-              </tr>
-            </table>
-          </div>
+            <div class="sj-meta-top">
+              <table class="sj-meta-top-table" style="width:58%;">
+                <tr>
+                  <td style="width:82px;font-weight:600;color:#334155;">NOMOR</td>
+                  <td style="width:10px;text-align:center;color:#64748b;">:</td>
+                  <td class="mono" style="font-weight:700;">${escapeHtml(no)}</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:#334155;">KEPADA</td>
+                  <td style="text-align:center;color:#64748b;">:</td>
+                  <td>${escapeHtml(tujuan)}</td>
+                </tr>
+              </table>
+              <table class="sj-meta-top-table" style="width:36%;">
+                <tr>
+                  <td style="width:72px;font-weight:600;color:#334155;">Tanggal</td>
+                  <td style="width:10px;text-align:center;color:#64748b;">:</td>
+                  <td style="font-weight:700;">${escapeHtml(tgl)}</td>
+                </tr>
+              </table>
+            </div>
 
-          <div class="sj-tx-list">${txRowsHtml}</div>
+            <div class="sj-tx-list">${txRowsHtml}</div>
 
-          <div class="sj-req-note">* HARUS DIISI</div>
-          <table class="sj-print-table">
-            <thead>
-              <tr>
-                <th style="width:30px;">NO</th>
-                <th>TYPE KELUAR</th>
-                <th style="width:54px;">QTY OUT</th>
-                <th>TYPE MASUK*</th>
-                <th style="width:50px;">QTY IN</th>
-                <th style="width:82px;">SELISIH HARGA</th>
-                <th>KETERANGAN</th>
-              </tr>
-            </thead>
-            <tbody>${tableRowsHtml}</tbody>
-          </table>
-
-          <div class="sj-sub-note">*hanya diisi untuk transaksi penukaran barang service beda type</div>
-
-          <div class="sj-mid-sign-wrap">
-            <table class="sj-sign-box">
+            <div class="sj-req-note">* HARUS DIISI</div>
+            <table class="sj-print-table">
               <thead>
                 <tr>
-                  <th>DIBUAT OLEH</th>
-                  <th>DISETUJUI</th>
+                  <th style="width:36px;">NO</th>
+                  <th>TYPE KELUAR</th>
+                  <th style="width:62px;">QTY OUT</th>
+                  <th>TYPE MASUK*</th>
+                  <th style="width:58px;">QTY IN</th>
+                  <th style="width:88px;">SELISIH HARGA</th>
+                  <th>KETERANGAN</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="sj-sign-blank"></td>
-                  <td class="sj-sign-blank"></td>
-                </tr>
-                <tr>
-                  <td class="sj-sign-role">${escapeHtml(dibuat)}</td>
-                  <td class="sj-sign-role">${escapeHtml(disetujui)}</td>
-                </tr>
-              </tbody>
+              <tbody>${tableRowsHtml}</tbody>
             </table>
-            <div class="sj-doc-code">PP.FG.007.R9</div>
-          </div>
 
-          <div class="sj-footer-notes">
-            <div>Catatan : &nbsp; 1. Form ini harus dilampirkan di bukti transaksi yang didistribusi ke Accounting</div>
-            <div style="padding-left:54px;">2. Form ini harus dimintakan tanda tangan Kepala Perwakilan</div>
-          </div>
+            <div class="sj-footer-area">
+              <div class="sj-sub-note">*hanya diisi untuk transaksi penukaran barang service beda type</div>
 
-          <div class="sj-printed-at">${escapeHtml(getPrintedTimestamp())}</div>
+              <div class="sj-sign-grid">
+                <div class="sj-sign-box">
+                  <div>DIBUAT OLEH</div>
+                  <div class="sj-sign-space"></div>
+                  <div class="sj-sign-role">${escapeHtml(dibuatLabel)}</div>
+                </div>
+                <div class="sj-sign-box">
+                  <div>DISETUJUI</div>
+                  <div class="sj-sign-space"></div>
+                  <div class="sj-sign-role">${escapeHtml(disetujuiLabel)}</div>
+                </div>
+              </div>
+              <div class="sj-bottom-meta">
+                <div class="sj-printed-at">${escapeHtml(getPrintedTimestamp())}</div>
+                <div class="sj-doc-code">PP.FG.007.R9</div>
+              </div>
+            </div>
+          </div>
         `;
+
+        $('sj-print-sheet').querySelectorAll('.sj-tx-row[data-tx-idx]').forEach((row) => {
+          row.addEventListener('click', () => {
+            $('sj-tx-type').value = row.getAttribute('data-tx-idx');
+            renderSjPreview();
+          });
+        });
       }
 
       async function buildSclLookupMap() {
@@ -4719,7 +5289,7 @@
         return map;
       }
 
-      async function loadSjTukarSeri(autoOpenIfEmpty = false) {
+      async function loadSjTukarSeri(autoOpenIfEmpty = false, populateDirectly = false) {
         showLoader('Memuat data Tukar Seri Baru...');
         try {
           const [txt, sclMap] = await Promise.all([
@@ -4737,6 +5307,21 @@
           });
           state.sjSudahList = list;
           state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
+          if (populateDirectly) {
+            state.sjItems = list.map((it) => ({
+              typeKeluar: it.type || '',
+              qtyOut: 1,
+              typeMasuk: '',
+              qtyIn: '',
+              selisih: '',
+              seri: it.no_seri || '',
+              scl: it.scl || ''
+            }));
+            $('sj-picker-card').classList.add('hidden');
+            renderSjItems();
+            renderSjPreview();
+            return;
+          }
           $('sj-pick-search').value = '';
           $('sj-picker-card').classList.remove('hidden');
           renderSjPickerList();
@@ -4750,16 +5335,101 @@
         }
       }
 
+      function applyMobStoreSelection(pemilik, { populateItems = true, openPicker = false } = {}) {
+        const selected = String(pemilik || '').trim();
+        const filtered = selected
+          ? state.sjMobAllList.filter((it) => (String(it.pemilik || '').trim() || '(Tanpa Nama Toko)') === selected)
+          : [];
+        state.sjSudahList = filtered;
+        state.sjPickSelected = new Set(filtered.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
+        const infoEl = $('sj-mob-pemilik-info');
+        if (infoEl) {
+          if (!state.sjMobAllList.length) {
+            infoEl.textContent = 'Belum ada data barang dengan keterangan FIN RTR.';
+          } else if (!selected) {
+            const storeCount = new Set(state.sjMobAllList.map((it) => String(it.pemilik || '').trim() || '(Tanpa Nama Toko)')).size;
+            infoEl.textContent = `Tersedia ${state.sjMobAllList.length} item FIN RTR dari ${storeCount} toko. Pilih Nama Toko di atas.`;
+          } else {
+            infoEl.textContent = `✓ Toko "${selected}": ${filtered.length} item FIN RTR siap dicetak.`;
+          }
+        }
+        if (populateItems) {
+          state.sjItems = filtered.map((it) => ({
+            typeKeluar: it.type || '',
+            qtyOut: 1,
+            typeMasuk: '',
+            qtyIn: '',
+            selisih: '',
+            seri: it.no_seri || '',
+            scl: it.scl || ''
+          }));
+          $('sj-picker-card').classList.add('hidden');
+          renderSjItems();
+          renderSjPreview();
+        }
+        if (openPicker) {
+          if (!selected) {
+            toast('Pilih Nama Toko (Pemilik) terlebih dahulu.', 'warning');
+            $('sj-mob-pemilik').focus();
+            return;
+          }
+          $('sj-pick-search').value = '';
+          $('sj-picker-card').classList.remove('hidden');
+          renderSjPickerList();
+        }
+      }
+
+      async function loadSjMobData(populateDirectly = false, preselectPemilik = '', openPicker = false) {
+        showLoader('Memuat data MOB (FIN RTR)...');
+        try {
+          const [rawList, sclMap] = await Promise.all([
+            fetchFinRtrItems(),
+            buildSclLookupMap()
+          ]);
+          const list = (Array.isArray(rawList) ? rawList : []).map((it) => {
+            const seri = String(it.no_seri || '').trim();
+            return {
+              type: it.type || '',
+              no_seri: seri,
+              pemilik: String(it.pemilik || '').trim() || '(Tanpa Nama Toko)',
+              layanan: it.layanan || '',
+              status: it.status || '',
+              ket: it.ket || '',
+              scl: sclMap.get(seri.toUpperCase()) || ''
+            };
+          });
+          state.sjMobAllList = list;
+          const uniqueStores = Array.from(new Set(list.map((it) => it.pemilik)));
+          let targetPemilik = String(preselectPemilik || $('sj-mob-pemilik').value || '').trim();
+          if (!targetPemilik && uniqueStores.length === 1) targetPemilik = uniqueStores[0];
+          populatePemilikSelect($('sj-mob-pemilik'), list, '-- Pilih Nama Toko (Pemilik) --', targetPemilik);
+          applyMobStoreSelection($('sj-mob-pemilik').value, { populateItems: populateDirectly, openPicker });
+        } catch (err) {
+          toast('Gagal memuat data MOB: ' + err.message, 'error');
+        } finally {
+          hideLoader();
+        }
+      }
+
+      async function loadSjCurrentItems(autoOpenIfEmpty = false, populateDirectly = false) {
+        if (state.currentPage === 'sj_mob') {
+          await loadSjMobData(populateDirectly, $('sj-mob-pemilik').value, !populateDirectly);
+        } else {
+          await loadSjTukarSeri(autoOpenIfEmpty, populateDirectly);
+        }
+      }
+
       function renderSjPickerList() {
         const q = ($('sj-pick-search').value || '').trim().toLowerCase();
         const filtered = state.sjSudahList.filter((it) => {
           if (!q) return true;
-          return [it.type, it.no_seri, it.scl].some((v) => String(v || '').toLowerCase().includes(q));
+          return [it.type, it.no_seri, it.scl, it.pemilik].some((v) => String(v || '').toLowerCase().includes(q));
         });
         const listEl = $('sj-pick-list');
         listEl.innerHTML = '';
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">Tidak ada data Tukar Seri.</div>';
+          const emptyMsg = state.currentPage === 'sj_mob' ? 'Tidak ada data MOB (FIN RTR) untuk toko ini.' : 'Tidak ada data Tukar Seri.';
+          listEl.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">${emptyMsg}</div>`;
           return;
         }
         filtered.forEach((it) => {
@@ -4779,7 +5449,7 @@
           info.style.minWidth = '0';
           info.innerHTML = `
             <div style="font-weight:700;">${escapeHtml(it.type || '-')}</div>
-            <div class="mono" style="font-size:11.5px;color:var(--primary);font-weight:700;">${escapeHtml(seri || '-')}${it.scl ? ` · ${escapeHtml(it.scl)}` : ''}</div>
+            <div class="mono" style="font-size:11.5px;color:var(--primary);font-weight:700;">${escapeHtml(seri || '-')}${it.scl ? ` · ${escapeHtml(it.scl)}` : ''}${it.pemilik ? ` · ${escapeHtml(it.pemilik)}` : ''}</div>
           `;
           row.appendChild(cb);
           row.appendChild(info);
@@ -4808,10 +5478,10 @@
           added += 1;
         });
         $('sj-picker-card').classList.add('hidden');
-        saveSjDraft();
         renderSjItems();
         renderSjPreview();
-        toast(added > 0 ? `${added} barang Tukar Seri ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
+        const itemLabel = state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri';
+        toast(added > 0 ? `${added} ${itemLabel} ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
       }
 
       function printSuratJalan() {
@@ -4820,7 +5490,617 @@
           return;
         }
         renderSjPreview();
-        window.print();
+        $('sj-confirm-no').textContent = $('sj-no').value.trim() || '-';
+        $('sj-confirm-tgl').textContent = $('sj-tgl').value.trim() || '-';
+        $('sj-confirm-count').textContent = `${state.sjItems.length} item`;
+        const gasUrl = getNoSuratGasUrl();
+        $('sj-confirm-gas-url').value = gasUrl;
+        $('sj-confirm-gas-wrap').classList.toggle('hidden', Boolean(gasUrl));
+        $('modal-sj-print-confirm').classList.remove('hidden');
+        armModalTrap();
+      }
+
+      async function postRecordNoSuratToGas(gasUrl, rec) {
+        const payload = {
+          key: 'VBA_ONLY_1234567',
+          action: 'record_no_surat',
+          sheet: 'NO_SURAT',
+          ...rec
+        };
+        try {
+          const resp = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const txt = (await resp.text()).trim();
+          const parsed = safeJsonParse(txt, null);
+          if (parsed && parsed.ok) return parsed;
+        } catch (_) {}
+
+        const txtGet = await apiGet(gasUrl, {
+          key: 'VBA_ONLY_1234567',
+          action: 'record_no_surat',
+          sheet: 'NO_SURAT',
+          no_urut: rec.no_urut,
+          no_surat: rec.no_surat,
+          track: rec.track,
+          jenis_form: rec.jenis_form,
+          site: rec.site,
+          tanggal: rec.tanggal,
+          bulan_key: rec.bulan_key,
+          perihal: rec.perihal,
+          dibuat_oleh: rec.dibuat_oleh,
+          printed_at: rec.printed_at
+        });
+        const parsedGet = safeJsonParse(txtGet, null);
+        if (!parsedGet || parsedGet.ok === false) {
+          throw new Error((parsedGet && parsedGet.error) || 'Respons GAS record_no_surat tidak valid');
+        }
+        return parsedGet;
+      }
+
+      function collectSjPdfCssText() {
+        const raw = Array.from(document.querySelectorAll('style'))
+          .map((s) => s.textContent || '')
+          .join('\n');
+        const stripped = raw.replace(/@media\s+print\s*\{[\s\S]*$/i, '');
+        return stripped + `
+          .sj-sheet-pdf-clone {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            padding: 24px 28px !important;
+            margin: 0 !important;
+            width: 820px !important;
+            max-width: 820px !important;
+            min-width: 820px !important;
+            min-height: 1159px !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .sj-sheet-pdf-clone .sj-box {
+            flex: 1 0 auto !important;
+            min-height: 1110px !important;
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .sj-sheet-pdf-clone .sj-footer-area {
+            margin-top: auto !important;
+          }
+        `;
+      }
+
+      function drawFallbackSjPdfCanvas(pxW, pxH) {
+        const cv = document.createElement('canvas');
+        cv.width = pxW;
+        cv.height = pxH;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pxW, pxH);
+        const s = pxW / 820;
+        ctx.scale(s, s);
+        const pad = 28;
+        const boxW = 820 - pad * 2;
+        const boxH = (pxH / s) - pad * 2;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, pad, boxW, boxH);
+        ctx.strokeRect(pad + 14, pad + 14, boxW - 28, 38);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 16px Arial, sans-serif';
+        ctx.fillText('PT. SKM', pad + 42, pad + 39);
+        ctx.font = 'bold 15px Arial, sans-serif';
+        ctx.fillText('FORM PERMINTAAN BARANG JADI', pad + 260, pad + 39);
+        ctx.font = '12px Arial, sans-serif';
+        ctx.fillText(`NOMOR   : ${$('sj-no').value.trim() || '-'}`, pad + 18, pad + 78);
+        ctx.fillText(`Tanggal : ${$('sj-tgl').value.trim() || '-'}`, pad + 510, pad + 78);
+        ctx.fillText(`KEPADA  : ${$('sj-tujuan').value.trim() || '(Kepala Gudang)'}`, pad + 18, pad + 98);
+        let y = pad + 132;
+        ctx.font = 'bold 12px Arial, sans-serif';
+        ctx.fillText('NO | TYPE KELUAR | QTY OUT | KETERANGAN', pad + 18, y);
+        y += 22;
+        ctx.font = '11px Arial, sans-serif';
+        state.sjItems.forEach((it, idx) => {
+          if (y < boxH - 90) {
+            ctx.fillText(`${idx + 1}. ${it.typeKeluar || '-'} | Qty: ${it.qtyOut ?? 1} | ${it.seri || ''} ${it.scl || ''}`, pad + 18, y);
+            y += 20;
+          }
+        });
+        ctx.fillText('DIBUAT OLEH', pad + 140, pad + boxH - 92);
+        ctx.fillText('DISETUJUI', pad + 540, pad + boxH - 92);
+        ctx.font = 'italic 9px Arial, sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(getPrintedTimestamp(), pad + 16, pad + boxH - 14);
+        ctx.fillText('PP.FG.007.R9', pad + boxW - 86, pad + boxH - 14);
+        return cv;
+      }
+
+      function assemblePdfBlobFromJpegBytes(bytes, pxW, pxH, ptW, ptH) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const pushStr = (str) => { const b = enc.encode(str); chunks.push(b); offset += b.length; };
+        const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+        const offsets = [0, 0, 0];
+        const startObj = (id, bodyStr) => {
+          offsets[id] = offset;
+          pushStr(`${id} 0 obj\n${bodyStr}\nendobj\n`);
+        };
+
+        const imgId = 3;
+        offsets[imgId] = offset;
+        pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
+        pushBytes(bytes);
+        pushStr('\nendstream\nendobj\n');
+
+        const streamStr = `q ${ptW.toFixed(2)} 0 0 ${ptH.toFixed(2)} 0 0 cm /Im0 Do Q\n`;
+        const contId = 4;
+        startObj(contId, `<< /Length ${enc.encode(streamStr).length} >>\nstream\n${streamStr}endstream`);
+
+        const pageId = 5;
+        startObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW.toFixed(2)} ${ptH.toFixed(2)}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>`);
+
+        offsets[2] = offset;
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageId} 0 R] /Count 1 >>\nendobj\n`);
+
+        offsets[1] = offset;
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        const xrefPos = offset;
+        pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+        for (let i = 1; i < offsets.length; i++) {
+          pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+        }
+        pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+
+        const out = new Uint8Array(offset);
+        let pos = 0;
+        chunks.forEach((c) => { out.set(c, pos); pos += c.length; });
+        return new Blob([out], { type: 'application/pdf' });
+      }
+
+      function setSjMetaFieldsVisible(visible) {
+        const extra = $('sj-extra-fields');
+        const btn = $('sj-btn-toggle-meta');
+        if (extra) extra.classList.toggle('hidden', !visible);
+        if (btn) {
+          btn.textContent = visible ? 'Tutup Opsi' : 'Opsi Lain';
+          btn.classList.toggle('btn-soft', visible);
+          btn.classList.toggle('btn-outline', !visible);
+        }
+      }
+
+      function setSjFormPreviewVisible(visible) {
+        const wrap = $('sj-sheet-wrap');
+        const btn = $('sj-btn-toggle-form');
+        if (wrap) wrap.classList.toggle('hidden', !visible);
+        if (btn) btn.textContent = visible ? 'Sembunyikan Form' : 'Lihat Form';
+      }
+
+      async function generateSuratJalanPdfBlob() {
+        const sheetEl = $('sj-print-sheet');
+        if (!sheetEl) throw new Error('Elemen Surat Jalan tidak ditemukan');
+        const renderW = 820;
+        const stdH = Math.round(renderW * (841.89 / 595.28)); // ~1159px exact A4 aspect ratio
+        const clone = sheetEl.cloneNode(true);
+        clone.classList.add('sj-sheet-pdf-clone');
+        let naturalH = Math.ceil(sheetEl.scrollHeight || 0);
+        if (!naturalH) {
+          const probeWrap = document.createElement('div');
+          probeWrap.style.cssText = `position:fixed;left:-99999px;top:0;width:${renderW}px;visibility:hidden;pointer-events:none;`;
+          probeWrap.appendChild(clone);
+          document.body.appendChild(probeWrap);
+          naturalH = Math.ceil(clone.scrollHeight || 0);
+          probeWrap.remove();
+        }
+        const renderH = Math.max(stdH, naturalH);
+        const scale = 2;
+        const pxW = Math.round(renderW * scale);
+        const pxH = Math.round(renderH * scale);
+
+        clone.style.minHeight = `${renderH}px`;
+        const boxClone = clone.querySelector('.sj-box');
+        if (boxClone) boxClone.style.minHeight = `${renderH - 48}px`;
+
+        const rawCss = collectSjPdfCssText()
+          .replace(/<\/style>/gi, '')
+          .replace(/\]\]>/g, '] ]>');
+        const xhtml = new XMLSerializer().serializeToString(clone);
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${pxW}" height="${pxH}" viewBox="0 0 ${renderW} ${renderH}">
+          <foreignObject x="0" y="0" width="${renderW}" height="${renderH}">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="width:${renderW}px;min-height:${renderH}px;background:#ffffff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;">
+              <style><![CDATA[\n${rawCss}\n]]></style>
+              ${xhtml}
+            </div>
+          </foreignObject>
+        </svg>`;
+        const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}`;
+
+        const canvas = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const cv = document.createElement('canvas');
+              cv.width = pxW;
+              cv.height = pxH;
+              const ctx = cv.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, pxW, pxH);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, pxW, pxH);
+              cv.toDataURL('image/jpeg', 0.86);
+              cv.dataset.renderMode = 'svg';
+              resolve(cv);
+            } catch (_) {
+              resolve(drawFallbackSjPdfCanvas(pxW, pxH));
+            }
+          };
+          img.onerror = () => resolve(drawFallbackSjPdfCanvas(pxW, pxH));
+          img.src = svgDataUrl;
+        });
+
+        const jpegUrl = canvas.toDataURL('image/jpeg', 0.86);
+        const binStr = atob(jpegUrl.split(',')[1]);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const ptW = 595.28;
+        const ptH = ptW * (renderH / renderW);
+        const blob = assemblePdfBlobFromJpegBytes(bytes, canvas.width, canvas.height, ptW, ptH);
+        return { blob, renderMode: canvas.dataset.renderMode || 'fallback', size: blob.size };
+      }
+
+      function buildSjPdfFilename({ isMob = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
+        const clean = (v) => String(v || '').trim().replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+        const parts = ['SURAT_JALAN', isMob ? 'MOB' : 'TSN'];
+        if (isMob && pemilik) parts.push(clean(pemilik));
+        if (noSurat) parts.push(clean(noSurat));
+        if (tanggal) parts.push(clean(tanggal));
+        return `${parts.filter(Boolean).join('_')}.pdf`;
+      }
+
+      function getSjWaTarget() {
+        const stored = localStorage.getItem(STORAGE_KEYS.sjWaTarget);
+        return String(stored === null ? DEFAULT_SJ_WA_TARGET : stored).trim();
+      }
+
+      async function blobToBase64(blob) {
+        const ab = await blob.arrayBuffer();
+        const bytes = new Uint8Array(ab);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(bin);
+      }
+
+      function savePdfBlobToDevice(blob, filename) {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || 'SURAT_JALAN.pdf';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+
+      async function postSaveSuratPdfToGas(gasUrl, rec) {
+        const payload = {
+          key: 'VBA_ONLY_1234567',
+          action: 'save_surat_pdf',
+          sheet: 'REKAP PDF SURAT',
+          folder_id: SJ_DRIVE_FOLDER_ID,
+          ...rec
+        };
+        const bodyStr = JSON.stringify(payload);
+        try {
+          const resp = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          });
+          const txt = (await resp.text()).trim();
+          const parsed = safeJsonParse(txt, null);
+          if (parsed && parsed.ok) return parsed;
+          if (parsed && parsed.ok === false) {
+            throw new Error(parsed.error || 'Gagal simpan PDF ke Drive');
+          }
+          const snippet = txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+          throw new Error(snippet || 'Respons GAS save_surat_pdf bukan JSON');
+        } catch (err) {
+          if (err && /Gagal simpan PDF|Unknown action|kosong|Access denied|permission|DriveApp|not found/i.test(err.message || '')) {
+            throw err;
+          }
+          await fetch(gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          });
+          await new Promise((r) => setTimeout(r, 2200));
+          const { rows } = await fetchRekapPdfRows().catch(() => ({ rows: [] }));
+          const targetNo = String(rec.no_surat || '').trim().toUpperCase();
+          const targetFile = String(rec.filename || '').trim().toUpperCase();
+          const hit = (rows || []).find((r) => {
+            const rNo = String(r.NO_SURAT || '').trim().toUpperCase();
+            const rFile = String(r.NAMA_FILE || '').trim().toUpperCase();
+            return (targetFile && rFile === targetFile) || (targetNo && rNo === targetNo);
+          });
+          if (hit) {
+            return {
+              ok: true,
+              opaque: true,
+              file_id: hit.FILE_ID || '',
+              view_url: hit.LINK_DRIVE || '',
+              download_url: hit.LINK_DOWNLOAD || '',
+              wa_sent: Boolean(hit.WA_TUJUAN || rec.wa_target)
+            };
+          }
+          throw new Error('Belum masuk ke REKAP PDF SURAT — pastikan GAS sudah Deploy New Version & Run otorisasiAksesDriveDanSheet');
+        }
+      }
+
+      async function fetchRekapPdfRows() {
+        const gasUrl = getNoSuratGasUrl();
+        if (gasUrl) {
+          try {
+            const txt = await apiGet(gasUrl, { action: 'get_rekap_pdf', sheet: 'REKAP PDF SURAT', _ts: Date.now() });
+            const j = safeJsonParse(txt, null);
+            if (j && Array.isArray(j.rows)) return { rows: j.rows, via: 'gas' };
+            if (j && Array.isArray(j.rekap_pdf)) return { rows: j.rekap_pdf, via: 'gas' };
+          } catch (_) {}
+        }
+        const gvizUrl = `https://docs.google.com/spreadsheets/d/${NO_SURAT_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('REKAP PDF SURAT')}&_ts=${Date.now()}`;
+        const res = await fetch(gvizUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.text();
+        const json = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+        if (json && json.status === 'error') {
+          return { rows: [], via: 'gviz' };
+        }
+        const gRows = (json.table && json.table.rows) || [];
+        const rows = [];
+        gRows.forEach((tr) => {
+          const c = (tr.c || []).map((cell) => (cell && (cell.f || cell.v)) ? String(cell.f || cell.v).trim() : '');
+          if (!c[0] || c[0].toUpperCase() === 'NO_SURAT') return;
+          rows.push({
+            NO_SURAT: c[0] || '',
+            JENIS_FORM: c[1] || '',
+            NAMA_TOKO: c[2] || '',
+            TANGGAL: c[3] || '',
+            SITE: c[4] || '',
+            PERIHAL: c[5] || '',
+            NAMA_FILE: c[6] || '',
+            FILE_ID: c[7] || '',
+            LINK_DRIVE: c[8] || '',
+            LINK_DOWNLOAD: c[9] || '',
+            WA_TUJUAN: c[10] || '',
+            DIBUAT_OLEH: c[11] || '',
+            CREATED_AT: c[12] || ''
+          });
+        });
+        return { rows, via: 'gviz' };
+      }
+
+      function triggerDrivePdfDownload(item) {
+        const fileId = String(item.FILE_ID || item.file_id || '').trim();
+        let dlUrl = String(item.LINK_DOWNLOAD || item.link_download || '').trim();
+        if (!dlUrl && fileId) {
+          dlUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+        }
+        if (!dlUrl) {
+          dlUrl = String(item.LINK_DRIVE || item.link_drive || '').trim();
+        }
+        if (!dlUrl) {
+          toast('Link download PDF tidak ditemukan untuk nomor surat ini.', 'warning');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = String(item.NAMA_FILE || item.filename || 'SURAT_JALAN.pdf').trim();
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast(`Mengunduh PDF ${item.NO_SURAT || ''}...`, 'success');
+      }
+
+      function renderSjHistoryList() {
+        const q = ($('sj-hist-search').value || '').trim().toLowerCase();
+        const cat = $('sj-hist-filter').value || 'ALL';
+        const filtered = state.sjHistoryData.filter((it) => {
+          const jenis = String(it.JENIS_FORM || it.jenis_form || '').toUpperCase();
+          if (cat === 'TSN' && !jenis.includes('TSN')) return false;
+          if (cat === 'MOB' && !jenis.includes('MOB')) return false;
+          if (!q) return true;
+          return [it.NO_SURAT, it.JENIS_FORM, it.NAMA_TOKO, it.TANGGAL, it.PERIHAL, it.NAMA_FILE]
+            .some((v) => String(v || '').toLowerCase().includes(q));
+        });
+        const listEl = $('sj-hist-list');
+        listEl.innerHTML = '';
+        $('sj-hist-status').textContent = `${filtered.length} PDF tersimpan · klik baris untuk download langsung.`;
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12.5px;">Belum ada riwayat PDF Surat Jalan tersimpan di Google Drive.</div>';
+          return;
+        }
+        const table = document.createElement('table');
+        table.className = 'sj-hist-table';
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th style="text-align:center;width:36px;">No</th>
+              <th>No Surat</th>
+              <th>Jenis</th>
+              <th>Nama Toko</th>
+              <th>Tanggal</th>
+              <th>Perihal</th>
+              <th style="text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+        const tbody = table.querySelector('tbody');
+        filtered.forEach((item, idx) => {
+          const noSurat = String(item.NO_SURAT || item.no_surat || '-').trim();
+          const jenis = String(item.JENIS_FORM || item.jenis_form || '-').trim();
+          const toko = String(item.NAMA_TOKO || item.nama_toko || '').trim() || '-';
+          const tgl = String(item.TANGGAL || item.tanggal || '-').trim();
+          const perihal = String(item.PERIHAL || item.perihal || '').trim() || '-';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="text-align:center;color:var(--text-muted);">${idx + 1}</td>
+            <td class="mono" style="font-weight:700;color:var(--primary);">${escapeHtml(noSurat)}</td>
+            <td>${escapeHtml(jenis)}</td>
+            <td>${escapeHtml(toko)}</td>
+            <td>${escapeHtml(tgl)}</td>
+            <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(perihal)}">${escapeHtml(perihal)}</td>
+            <td style="text-align:center;"><button type="button" class="btn btn-soft btn-sm sj-hist-dl-btn" style="padding:4px 9px;font-size:11px;">Unduh</button></td>
+          `;
+          tr.querySelector('.sj-hist-dl-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerDrivePdfDownload(item);
+          });
+          tr.addEventListener('click', () => triggerDrivePdfDownload(item));
+          tbody.appendChild(tr);
+        });
+        listEl.appendChild(table);
+      }
+
+      async function loadSjHistoryList() {
+        const listEl = $('sj-hist-list');
+        listEl.innerHTML = '<div style="text-align:center;padding:22px;color:var(--text-muted);font-size:12px;"><span class="spinner"></span> Memuat riwayat PDF Drive...</div>';
+        try {
+          const { rows } = await fetchRekapPdfRows();
+          state.sjHistoryData = (Array.isArray(rows) ? rows : []).slice().reverse();
+          renderSjHistoryList();
+        } catch (err) {
+          $('sj-hist-status').textContent = `Gagal memuat riwayat: ${err.message}`;
+          listEl.innerHTML = `<div class="notice-banner">Gagal memuat riwayat PDF: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function openSjHistoryModal() {
+        const defFilter = state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL');
+        $('sj-hist-filter').value = defFilter;
+        $('sj-hist-search').value = '';
+        $('modal-sj-history').classList.remove('hidden');
+        armModalTrap();
+        await loadSjHistoryList();
+      }
+
+      async function confirmPrintSuratJalan() {
+        const inlineUrl = $('sj-confirm-gas-url').value.trim();
+        if (inlineUrl) {
+          localStorage.setItem(STORAGE_KEYS.noSuratGasUrl, inlineUrl);
+          $('set-no-surat-url').value = inlineUrl;
+        }
+        const gasUrl = getNoSuratGasUrl();
+        if (!gasUrl) {
+          toast('Isi URL Web App GAS NO_SURAT agar nomor tersimpan ke Google Sheet.', 'warning', 4500);
+          $('sj-confirm-gas-wrap').classList.remove('hidden');
+          $('sj-confirm-gas-url').focus();
+          return;
+        }
+
+        const btn = $('sj-confirm-ya');
+        btn.disabled = true;
+        showLoader('Mohon Tunggu...');
+        try {
+          const now = new Date();
+          const isMob = (state.currentPage === 'sj_mob');
+          const pemilik = isMob ? $('sj-mob-pemilik').value.trim() : '';
+          const site = $('sj-cabang').value.trim().toUpperCase() || 'TSM';
+          const reqNo = $('sj-no').value.trim();
+          const meta = parseSrvNoSuratMeta(reqNo, 'SRV', site, now);
+          const itemSummary = state.sjItems
+            .slice(0, 4)
+            .map((it) => [it.typeKeluar, it.seri].filter(Boolean).join(' '))
+            .filter(Boolean)
+            .join(' • ');
+          const perihal = `${pemilik ? `[${pemilik}] ` : ''}${itemSummary || (isMob ? 'FORM MOB' : 'FORM TSN')}`;
+
+          const rec = {
+            no_urut: meta.seq || state.sjPreparedSeq || 1,
+            no_surat: reqNo,
+            track: 'SRV',
+            jenis_form: isMob ? 'FORM MOB' : 'FORM TSN',
+            site,
+            tanggal: $('sj-tgl').value.trim() || getTodayDisplayDate(),
+            bulan_key: meta.bulanKey || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`,
+            perihal,
+            dibuat_oleh: $('sj-dibuat').value.trim() || 'Adm Sales',
+            printed_at: now.toISOString()
+          };
+
+          const gsRes = await postRecordNoSuratToGas(gasUrl, rec);
+          const finalNo = String(gsRes.used_no_surat || reqNo).trim();
+          if (finalNo && finalNo !== reqNo) {
+            $('sj-no').value = finalNo;
+          }
+          renderSjPreview();
+
+          const backupFile = buildSjPdfFilename({
+            isMob,
+            pemilik,
+            noSurat: finalNo,
+            tanggal: rec.tanggal
+          });
+          let pdfBlob = null;
+          try {
+            const genRes = await generateSuratJalanPdfBlob();
+            pdfBlob = genRes.blob;
+          } catch (_) {}
+
+          if (pdfBlob) {
+            const pdfBase64 = await blobToBase64(pdfBlob);
+            const pdfPayload = {
+              no_surat: finalNo,
+              jenis_form: rec.jenis_form,
+              nama_toko: pemilik,
+              tanggal: rec.tanggal,
+              site,
+              perihal,
+              filename: backupFile,
+              pdf_base64: pdfBase64,
+              wa_target: getSjWaTarget(),
+              dibuat_oleh: rec.dibuat_oleh,
+              created_at: now.toISOString()
+            };
+            // Utama simpan ke Google Drive + REKAP PDF SURAT + WA; jika gagal otomatis simpan ke perangkat sebagai cadangan
+            postSaveSuratPdfToGas(gasUrl, pdfPayload).catch(() => {
+              savePdfBlobToDevice(pdfBlob, backupFile);
+            });
+          }
+
+          closeModalEl($('modal-sj-print-confirm'));
+          hideLoader();
+
+          setTimeout(() => {
+            window.print();
+            if (gsRes.next_no_surat) {
+              $('sj-no').value = String(gsRes.next_no_surat);
+              renderSjPreview();
+            } else {
+              syncLatestSrvNoSurat();
+            }
+          }, 80);
+        } catch (err) {
+          toast('Gagal menyimpan No Surat ke Google Sheet: ' + err.message, 'error', 4500);
+        } finally {
+          hideLoader();
+          btn.disabled = false;
+        }
       }
 
       // =========================================================
@@ -4912,6 +6192,8 @@
       // =========================================================
       function openSettingsModal() {
         if (localStorage.getItem(STORAGE_KEYS.nik) !== '02002102') return;
+        $('set-no-surat-url').value = localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '';
+        $('set-sj-wa-target').value = localStorage.getItem(STORAGE_KEYS.sjWaTarget) ?? DEFAULT_SJ_WA_TARGET;
         $('modal-settings').classList.remove('hidden');
         armModalTrap();
       }
@@ -5048,9 +6330,14 @@
           const fmt = $('set-format').value;
           const pet = $('set-petugas').value;
           const strict = $('set-strict-12').checked ? '1' : '0';
+          const noSuratUrl = $('set-no-surat-url').value.trim();
+          const sjWaTarget = $('set-sj-wa-target').value.trim();
           localStorage.setItem(STORAGE_KEYS.format, fmt);
           localStorage.setItem(STORAGE_KEYS.user, pet);
           localStorage.setItem(STORAGE_KEYS.strict12, strict);
+          if (noSuratUrl) localStorage.setItem(STORAGE_KEYS.noSuratGasUrl, noSuratUrl);
+          else localStorage.removeItem(STORAGE_KEYS.noSuratGasUrl);
+          localStorage.setItem(STORAGE_KEYS.sjWaTarget, sjWaTarget);
           closeModalEl($('modal-settings'));
           toast('Pengaturan disimpan', 'success');
         });
@@ -5061,9 +6348,10 @@
           if (state.currentPage === 'home') loadDashboardStats();
           else if (state.currentPage === 'sudah_scan' || state.currentPage === 'belum_scan') loadScanList();
           else if (state.currentPage === 'tukar_seri') loadTukarSeri();
+          else if (state.currentPage === 'mob') loadMobList();
           else if (state.currentPage === 'tidak_terdaftar') loadTidakTerdaftar();
           else if (state.currentPage === 'laporan') loadLaporanPage();
-          else if (state.currentPage === 'sj_tsn') loadSjTukarSeri(false);
+          else if (state.currentPage === 'sj_tsn' || state.currentPage === 'sj_mob') loadSjCurrentItems(false, true);
           else if (SJ_SUBMENU_LABELS[state.currentPage]) return;
           else loadBerandaModuleData();
         });
@@ -5117,6 +6405,15 @@
 
         // Tukar seri
         $('tsn-search').addEventListener('input', renderTukarSeri);
+
+        // MOB (FIN RTR)
+        $('mob-search').addEventListener('input', renderMobList);
+        $('mob-pemilik-filter').addEventListener('change', renderMobList);
+        $('mob-btn-cetak-sj').addEventListener('click', () => {
+          const pemilik = $('mob-pemilik-filter').value.trim();
+          setActiveNav('sj_mob');
+          openSuratJalan('sj_mob', { pemilik });
+        });
         $('tsn-no-tsp').addEventListener('input', () => {
           const val = $('tsn-no-tsp').value.trim().toUpperCase();
           if (val) {
@@ -5194,7 +6491,7 @@
         });
         $('td-btn-cek-seri').addEventListener('click', () => lookupTdSeri(cleanScannedCode($('td-seri').value)));
         $('td-btn-simpan').addEventListener('click', saveTidakTerdaftar);
-        $('td-btn-hapus-form').addEventListener('click', () => openDeleteTdModal(state.tdSelectedOriginalSeri || $('td-seri').value));
+        $('td-btn-hapus-form').addEventListener('click', () => openDeleteTdModal(state.tdSelectedOriginalSeri || $('td-seri').value, state.tdFormSource));
         $('del-btn-batal').addEventListener('click', () => closeModalEl($('modal-confirm-delete')));
         $('del-btn-ya').addEventListener('click', confirmDeleteTidakTerdaftar);
         $('modal-confirm-delete').addEventListener('click', (e) => {
@@ -5207,20 +6504,23 @@
         // Cetak Surat Jalan
         ['sj-no', 'sj-tgl', 'sj-tujuan', 'sj-cabang', 'sj-dibuat', 'sj-disetujui'].forEach((id) => {
           $(id).addEventListener('input', () => {
-            saveSjDraft();
+            saveSjPrefs();
             renderSjPreview();
           });
         });
         $('sj-tx-type').addEventListener('change', () => {
-          saveSjDraft();
+          saveSjPrefs();
           renderSjPreview();
         });
-        $('sj-btn-load-tsn').addEventListener('click', () => loadSjTukarSeri(false));
+        $('sj-mob-pemilik').addEventListener('change', () => {
+          applyMobStoreSelection($('sj-mob-pemilik').value, { populateItems: true, openPicker: false });
+        });
+        $('sj-btn-load-tsn').addEventListener('click', () => loadSjCurrentItems(false, false));
         $('sj-pick-close').addEventListener('click', () => $('sj-picker-card').classList.add('hidden'));
         $('sj-pick-search').addEventListener('input', renderSjPickerList);
         $('sj-pick-all').addEventListener('click', () => {
           const q = ($('sj-pick-search').value || '').trim().toLowerCase();
-          const visible = state.sjSudahList.filter((it) => !q || [it.type, it.no_seri, it.scl].some((v) => String(v || '').toLowerCase().includes(q)));
+          const visible = state.sjSudahList.filter((it) => !q || [it.type, it.no_seri, it.scl, it.pemilik].some((v) => String(v || '').toLowerCase().includes(q)));
           const keys = visible.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`);
           const allSelected = keys.length > 0 && keys.every((k) => state.sjPickSelected.has(k));
           keys.forEach((k) => {
@@ -5232,19 +6532,46 @@
         $('sj-pick-apply').addEventListener('click', applySjPickedItems);
         $('sj-btn-add-row').addEventListener('click', () => {
           state.sjItems.push({ typeKeluar: '', qtyOut: 1, typeMasuk: '', qtyIn: '', selisih: '', seri: '', scl: '' });
-          saveSjDraft();
           renderSjItems();
           renderSjPreview();
         });
-        $('sj-btn-reset').addEventListener('click', () => {
-          localStorage.removeItem(SJ_DRAFT_KEY);
-          state.sjItems = [];
-          loadSjDraft();
+        $('sj-btn-reset').addEventListener('click', async () => {
+          const subKey = state.currentPage === 'sj_mob' ? 'sj_mob' : 'sj_tsn';
+          loadSjDefaults(subKey);
           renderSjItems();
           renderSjPreview();
-          toast('Form Surat Jalan direset', 'info');
+          await Promise.all([
+            loadSjCurrentItems(true, true),
+            syncLatestSrvNoSurat()
+          ]);
+          toast('Data Surat Jalan dimuat ulang dari server', 'info');
         });
         $('sj-btn-print').addEventListener('click', printSuratJalan);
+        $('sj-btn-history').addEventListener('click', openSjHistoryModal);
+        $('sj-hist-close').addEventListener('click', () => closeModalEl($('modal-sj-history')));
+        $('modal-sj-history').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-sj-history') closeModalEl($('modal-sj-history'));
+        });
+        $('sj-hist-search').addEventListener('input', renderSjHistoryList);
+        $('sj-hist-filter').addEventListener('change', renderSjHistoryList);
+        $('sj-hist-refresh').addEventListener('click', loadSjHistoryList);
+        $('sj-btn-toggle-meta').addEventListener('click', () => {
+          const isHidden = $('sj-extra-fields').classList.contains('hidden');
+          setSjMetaFieldsVisible(isHidden);
+        });
+        $('sj-btn-toggle-form').addEventListener('click', () => {
+          const isHidden = $('sj-sheet-wrap').classList.contains('hidden');
+          if (isHidden) renderSjPreview();
+          setSjFormPreviewVisible(isHidden);
+          if (isHidden) {
+            $('sj-sheet-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        $('sj-confirm-batal').addEventListener('click', () => closeModalEl($('modal-sj-print-confirm')));
+        $('sj-confirm-ya').addEventListener('click', confirmPrintSuratJalan);
+        $('modal-sj-print-confirm').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-sj-print-confirm') closeModalEl($('modal-sj-print-confirm'));
+        });
 
         // Modul Teknisi & Operasional
         $('bm-teknisi-select').addEventListener('change', loadBerandaModuleData);
