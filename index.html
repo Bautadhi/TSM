@@ -2887,6 +2887,7 @@
         ttdGradeConfig: 'scaner_ttd_grade_config_v1'
       };
       const NO_SURAT_SHEET_ID = '1ApCUWcIiwDfpT4mO5f62lXzvo8rX3dFEbHvq_L_3ZRs';
+      const DEFAULT_NO_SURAT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxy_NOfFpLJrWBEeTNkNnFzvzNOQINFs0dBT_n3_S34yz4SlYC7XH3anjh8LEVI1azQnA/exec';
       const SJ_DRIVE_FOLDER_ID = '1MXmh8-CgF8Ndfrl9E1vw9KbobAvS7xxg';
       const DEFAULT_SJ_WA_TARGET = '6282216415215';
       const LAST_TSP_KEY = 'scaner_last_tsn_tsp';
@@ -3794,7 +3795,7 @@
         $('set-format').value = activeFormat;
         if (['BAUT', 'HENDRIK', 'ABDUL'].includes(activeUser)) $('set-petugas').value = activeUser;
         $('set-strict-12').checked = localStorage.getItem(STORAGE_KEYS.strict12) === '1';
-        $('set-no-surat-url').value = localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '';
+        $('set-no-surat-url').value = getNoSuratGasUrl();
         $('set-sj-wa-target').value = localStorage.getItem(STORAGE_KEYS.sjWaTarget) ?? DEFAULT_SJ_WA_TARGET;
 
         const isSoAdmin = (nik === '02002102');
@@ -5146,7 +5147,7 @@
       const SJ_ROMAN_TO_INT = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
 
       function getNoSuratGasUrl() {
-        return String(localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '').trim();
+        return String(localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || DEFAULT_NO_SURAT_GAS_URL).trim();
       }
 
       function formatSrvNoSurat(seq, site = 'TSM', now = new Date()) {
@@ -7103,7 +7104,7 @@
 
       async function openSettingsModal() {
         if (localStorage.getItem(STORAGE_KEYS.nik) !== '02002102') return;
-        $('set-no-surat-url').value = localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '';
+        $('set-no-surat-url').value = getNoSuratGasUrl();
         $('set-sj-wa-target').value = localStorage.getItem(STORAGE_KEYS.sjWaTarget) ?? DEFAULT_SJ_WA_TARGET;
         const localBefore = getTtdGradeConfig();
         ttdPadState.draft = { ...localBefore };
@@ -7259,7 +7260,7 @@
           localStorage.setItem(STORAGE_KEYS.format, fmt);
           localStorage.setItem(STORAGE_KEYS.user, pet);
           localStorage.setItem(STORAGE_KEYS.strict12, strict);
-          if (noSuratUrl) localStorage.setItem(STORAGE_KEYS.noSuratGasUrl, noSuratUrl);
+          if (noSuratUrl && noSuratUrl !== DEFAULT_NO_SURAT_GAS_URL) localStorage.setItem(STORAGE_KEYS.noSuratGasUrl, noSuratUrl);
           else localStorage.removeItem(STORAGE_KEYS.noSuratGasUrl);
           localStorage.setItem(STORAGE_KEYS.sjWaTarget, sjWaTarget);
           syncDraftFromActiveTtdSlot();
