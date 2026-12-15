@@ -1767,6 +1767,219 @@
     .sj-hist-table tbody tr:hover {
       background: var(--primary-soft);
     }
+
+    /* Form Grade BS (Portrait) */
+    .sj-sheet.is-grade {
+      max-width: 794px;
+      min-width: 640px;
+      padding: 18px 20px;
+    }
+    .grd-box {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 980px;
+    }
+    .grd-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .grd-skm-wordmark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .grd-poly-wordmark {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #dc2626;
+      line-height: 1;
+    }
+    .grd-office-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f172a;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      line-height: 1.32;
+      color: #0f172a;
+    }
+    .grd-office-title {
+      font-weight: 800;
+      margin-bottom: 1px;
+    }
+    .grd-meta-kv {
+      width: 410px;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+    .grd-meta-kv td {
+      padding: 3px 4px;
+      vertical-align: top;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .grd-banner {
+      background: #f1f5f9;
+      border-top: 2px solid #0f172a;
+      border-bottom: 2px solid #0f172a;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      padding: 6px 10px;
+      margin: 6px 0 8px;
+      color: #0f172a;
+    }
+    .grd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 8px;
+      font-size: 9.8px;
+      table-layout: fixed;
+    }
+    .grd-table th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: center;
+      border: 1.2px solid #475569;
+      padding: 5px 4px;
+      font-size: 9.5px;
+    }
+    .grd-table td {
+      border: 1px solid #94a3b8;
+      padding: 4px 5px;
+      vertical-align: middle;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .grd-table tr.grd-empty-row td {
+      border: none;
+      color: #94a3b8;
+      font-style: italic;
+      text-align: center;
+      padding: 16px 6px;
+      background: transparent;
+    }
+    .grd-footer {
+      margin-top: auto;
+      padding-top: 18px;
+    }
+    .grd-sig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #0f172a;
+    }
+    .grd-sig-box {
+      padding: 4px 8px;
+    }
+    .grd-sig-space {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .grd-sig-img {
+      max-height: 60px;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .grd-sig-name {
+      font-weight: 700;
+    }
+    .grd-sig-role {
+      font-size: 10.5px;
+      color: #475569;
+    }
+    .grd-item-grid {
+      display: grid;
+      grid-template-columns: 98px 140px 1fr 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+    .grd-item-grid-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 68px auto;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    @media (max-width: 780px) {
+      .grd-item-grid,
+      .grd-item-grid-row2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grd-item-grid-row2 .sj-col-del { justify-self: end; }
+    }
+    /* Canvas TTD di Pengaturan */
+    .ttd-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 10px;
+      background: var(--surface-2);
+      margin-bottom: 12px;
+    }
+    .ttd-canvas-wrap {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    #set-ttd-canvas {
+      display: block;
+      width: 100%;
+      height: 130px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .ttd-prev-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 4px 8px;
+      margin-top: 6px;
+    }
+    .ttd-prev-box img {
+      max-height: 46px;
+      max-width: 180px;
+      object-fit: contain;
+    }
+    @media print {
+      .sj-sheet.is-grade {
+        min-height: 294mm !important;
+        padding: 6mm 8mm !important;
+      }
+      .sj-sheet.is-grade .grd-box {
+        min-height: 281mm !important;
+        padding: 4.5mm 5.5mm !important;
+        box-sizing: border-box !important;
+      }
+    }
     @media print {
       @page { size: A4 portrait; margin: 0mm; }
       html, body {
@@ -2188,24 +2401,24 @@
 
             <div id="sj-extra-fields" class="hidden">
               <div class="sj-grid">
-                <div class="field">
+                <div id="sj-tujuan-wrap" class="field">
                   <label for="sj-tujuan">KEPADA</label>
                   <input id="sj-tujuan" class="input" type="text" placeholder="(Kepala Gudang)" />
                 </div>
-                <div class="field">
+                <div id="sj-cabang-wrap" class="field">
                   <label for="sj-cabang">CABANG / AREA</label>
                   <input id="sj-cabang" class="input" type="text" placeholder="TSM" />
                 </div>
-                <div class="field">
+                <div id="sj-dibuat-wrap" class="field">
                   <label for="sj-dibuat">DIBUAT OLEH (OPSIONAL)</label>
                   <input id="sj-dibuat" class="input" type="text" placeholder="Kosongkan utk ( ....... )" />
                 </div>
-                <div class="field">
+                <div id="sj-disetujui-wrap" class="field">
                   <label for="sj-disetujui">DISETUJUI (OPSIONAL)</label>
                   <input id="sj-disetujui" class="input" type="text" placeholder="Kosongkan utk ( ....... )" />
                 </div>
               </div>
-              <div class="field">
+              <div id="sj-tx-wrap" class="field">
                 <label for="sj-tx-type">JENIS TRANSAKSI (CENTANG `✓`)</label>
                 <select id="sj-tx-type" class="select"></select>
               </div>
@@ -2475,6 +2688,7 @@
           <option value="ALL">Semua</option>
           <option value="TSN">TSN</option>
           <option value="MOB">MOB</option>
+          <option value="GRADE">GRADE</option>
         </select>
         <button id="sj-hist-refresh" class="btn btn-soft btn-sm" type="button">Refresh</button>
       </div>
@@ -2485,7 +2699,7 @@
 
   <!-- MODAL: SETTINGS -->
   <div id="modal-settings" class="modal-backdrop hidden">
-    <div class="modal">
+    <div class="modal" style="max-height:88vh;overflow-y:auto;">
       <div class="modal-head">
         <h3>Pengaturan Aplikasi</h3>
         <button class="btn btn-outline" type="button" id="btn-close-settings">Tutup</button>
@@ -2513,6 +2727,38 @@
       <div class="field">
         <label for="set-sj-wa-target">NO. WA TUJUAN PDF SURAT JALAN (FONNTE)</label>
         <input id="set-sj-wa-target" class="input mono" type="text" placeholder="Contoh: 6282216415215 (pisahkan koma jika >1)" />
+      </div>
+      <div class="ttd-box">
+        <div style="font-size:11.5px;font-weight:800;color:var(--text);margin-bottom:6px;text-transform:uppercase;">Tanda Tangan Form Grade (Google Sheet)</div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="set-ttd-slot">POSISI PENANDA TANGAN</label>
+          <select id="set-ttd-slot" class="select">
+            <option value="1">Di Buat Oleh</option>
+            <option value="2">Mengetahui</option>
+            <option value="3">Menyetujui</option>
+          </select>
+        </div>
+        <div class="sj-grid" style="margin-bottom:6px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="set-ttd-name">NAMA</label>
+            <input id="set-ttd-name" class="input" type="text" placeholder="Nama Penanda Tangan" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="set-ttd-role">JABATAN</label>
+            <input id="set-ttd-role" class="input" type="text" placeholder="Jabatan" />
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:6px;">PREVIEW TTD TERSIMPAN:</div>
+        <div id="set-ttd-prev" class="ttd-prev-box"><span style="font-size:11px;color:var(--text-muted);">Belum ada TTD</span></div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:8px;">TULIS TANDA TANGAN DI CANVAS:</div>
+        <div class="ttd-canvas-wrap">
+          <canvas id="set-ttd-canvas" width="420" height="130"></canvas>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button id="set-ttd-clear" class="btn btn-outline btn-sm" type="button">Bersihkan</button>
+          <button id="set-ttd-erase" class="btn btn-danger btn-sm" type="button">Hapus TTD</button>
+          <button id="set-ttd-save" class="btn btn-soft btn-sm" style="margin-left:auto;" type="button">Simpan TTD ke Sheet</button>
+        </div>
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--text);cursor:pointer;">
@@ -2637,13 +2883,26 @@
         format: 'scaner_format',
         strict12: 'scaner_strict_12',
         noSuratGasUrl: 'scaner_no_surat_gas_url',
-        sjWaTarget: 'scaner_sj_wa_target'
+        sjWaTarget: 'scaner_sj_wa_target',
+        ttdGradeConfig: 'scaner_ttd_grade_config_v1'
       };
       const NO_SURAT_SHEET_ID = '1ApCUWcIiwDfpT4mO5f62lXzvo8rX3dFEbHvq_L_3ZRs';
       const SJ_DRIVE_FOLDER_ID = '1MXmh8-CgF8Ndfrl9E1vw9KbobAvS7xxg';
       const DEFAULT_SJ_WA_TARGET = '6282216415215';
       const LAST_TSP_KEY = 'scaner_last_tsn_tsp';
       const SJ_PREFS_KEY = 'scaner_sj_prefs_v1';
+      const TTD_CONFIG_KEY = 'TTD_GRADE_TSM';
+      const DEFAULT_TTD_GRADE = {
+        sig1: '',
+        name1: 'Baut Adhi W',
+        role1: 'HoDS Tasikmalaya',
+        sig2: '',
+        name2: 'Suyono',
+        role2: 'Area Service',
+        sig3: '',
+        name3: 'Ferry Ediyanto',
+        role3: 'District Manager'
+      };
 
       // =========================================================
       // STATE
@@ -2662,6 +2921,7 @@
         sjItems: [],
         sjSudahList: [],
         sjMobAllList: [],
+        sjGradeAllList: [],
         sjHistoryData: [],
         sjPickSelected: new Set(),
         berandaModule: 'grafik',
@@ -3545,6 +3805,7 @@
         $('bm-pending-scope').value = 'user';
 
         populateTeknisiSelect();
+        fetchTtdConfigFromSheet().catch(() => {});
 
         if (!window.isSecureContext) {
           $('secure-context-warn').classList.remove('hidden');
@@ -4895,6 +5156,20 @@
         return `${pad}/ADM/SRV_${siteU}/${rom}/${now.getFullYear()}`;
       }
 
+      function formatIntNoSurat(seq, site = 'TSM', now = new Date()) {
+        const pad = String(Math.max(1, Number(seq) || 1)).padStart(3, '0');
+        const rom = SJ_ROMANS[now.getMonth()] || 'I';
+        const siteU = String(site || 'TSM').trim().toUpperCase() || 'TSM';
+        const yy = String(now.getFullYear()).slice(-2);
+        return `${pad}/ADM-${siteU}/INT/${rom}/${yy}`;
+      }
+
+      function formatSuratNoByTrack(seq, track = 'SRV', site = 'TSM', now = new Date()) {
+        return String(track || 'SRV').toUpperCase() === 'INT'
+          ? formatIntNoSurat(seq, site, now)
+          : formatSrvNoSurat(seq, site, now);
+      }
+
       function parseSrvNoSuratMeta(noStr, defTrack = 'SRV', defSite = 'TSM', now = new Date()) {
         const raw = String(noStr || '').trim();
         const curBulan = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -4902,9 +5177,10 @@
         const mSeq = raw.match(/^\s*0*(\d+)/);
         const seq = mSeq ? parseInt(mSeq[1], 10) : 0;
         const up = raw.toUpperCase();
-        const track = up.includes('/SRV_') ? 'SRV' : ((up.includes('/ADM-') || up.includes('/INT/')) ? 'ADM' : defTrack);
+        const track = up.includes('/SRV_') ? 'SRV' : ((up.includes('/ADM-') || up.includes('/INT/')) ? 'INT' : defTrack);
         const mSrv = up.match(/\/SRV_([A-Z0-9]+)/);
-        const site = mSrv ? mSrv[1] : defSite;
+        const mInt = up.match(/\/ADM-([A-Z0-9]+)/);
+        const site = (mSrv && mSrv[1]) || (mInt && mInt[1]) || defSite;
         let bulanKey = curBulan;
         const mMy = up.match(/\/(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|0?[1-9]|1[0-2])\/(\d{2,4})\b/);
         if (mMy) {
@@ -4924,7 +5200,8 @@
         return fallbackBulan || s;
       }
 
-      function computeNextSrvNoSurat(rows, site = 'TSM', now = new Date()) {
+      function computeNextNoSurat(rows, targetTrack = 'SRV', site = 'TSM', now = new Date()) {
+        const trackU = String(targetTrack || 'SRV').trim().toUpperCase() === 'INT' ? 'INT' : 'SRV';
         const siteU = String(site || 'TSM').trim().toUpperCase() || 'TSM';
         const bulanKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         const usedNos = new Set();
@@ -4937,11 +5214,12 @@
           usedNos.add(noSurat.toUpperCase());
 
           const rawTrack = String(r.track || r.TRACK || '').trim().toUpperCase();
-          const meta = parseSrvNoSuratMeta(noSurat, rawTrack || 'SRV', siteU, now);
-          const rTrack = (rawTrack === 'ADM' || rawTrack === 'INT') ? 'ADM' : (rawTrack === 'SRV' ? 'SRV' : meta.track);
+          const meta = parseSrvNoSuratMeta(noSurat, rawTrack || trackU, siteU, now);
+          const isIntRow = (rawTrack === 'INT' || rawTrack === 'ADM' || meta.track === 'INT' || noSurat.toUpperCase().includes('/INT/'));
+          const rTrack = isIntRow ? 'INT' : (rawTrack === 'SRV' ? 'SRV' : meta.track);
           const rSite = String(r.site || r.SITE || meta.site || siteU).trim().toUpperCase();
           const rBulan = normalizeSjBulanKey(r.bulan_key || r.BULAN_KEY || '', meta.bulanKey);
-          if (rTrack === 'SRV' && rSite === siteU && rBulan === bulanKey) {
+          if (rTrack === trackU && rSite === siteU && rBulan === bulanKey) {
             const u = parseInt(r.no_urut || r.NO_URUT, 10) || meta.seq || 0;
             if (u > 0) {
               usedUruts.add(u);
@@ -4951,16 +5229,21 @@
         });
 
         let seq = maxUrut + 1;
-        while (usedUruts.has(seq) || usedNos.has(formatSrvNoSurat(seq, siteU, now).toUpperCase())) {
+        while (usedUruts.has(seq) || usedNos.has(formatSuratNoByTrack(seq, trackU, siteU, now).toUpperCase())) {
           seq += 1;
         }
         return {
           seq,
-          noSurat: formatSrvNoSurat(seq, siteU, now),
+          noSurat: formatSuratNoByTrack(seq, trackU, siteU, now),
           bulanKey,
           site: siteU,
+          track: trackU,
           usedCount: usedNos.size
         };
+      }
+
+      function computeNextSrvNoSurat(rows, site = 'TSM', now = new Date()) {
+        return computeNextNoSurat(rows, 'SRV', site, now);
       }
 
       async function fetchNoSuratRowsFromSheet() {
@@ -4996,27 +5279,32 @@
         return { rows, via: 'gviz' };
       }
 
-      async function syncLatestSrvNoSurat() {
+      async function syncLatestSuratNo(targetTrack = (state.currentPage === 'sj_grade_bs' ? 'INT' : 'SRV')) {
+        const trackU = String(targetTrack || 'SRV').toUpperCase() === 'INT' ? 'INT' : 'SRV';
         const statusEl = $('sj-nosurat-status');
-        if (statusEl) statusEl.textContent = 'Membaca No Surat SRV terbaru...';
+        if (statusEl) statusEl.textContent = `Membaca No Surat ${trackU} terbaru...`;
         try {
           const site = $('sj-cabang').value.trim() || 'TSM';
-          const { rows, via } = await fetchNoSuratRowsFromSheet();
-          const next = computeNextSrvNoSurat(rows, site, new Date());
+          const { rows } = await fetchNoSuratRowsFromSheet();
+          const next = computeNextNoSurat(rows, trackU, site, new Date());
           $('sj-no').value = next.noSurat;
           state.sjPreparedSeq = next.seq;
           renderSjPreview();
           if (statusEl) {
             const gasReady = Boolean(getNoSuratGasUrl());
             statusEl.textContent = gasReady
-              ? `✓ No SRV terbaru (${next.usedCount} riwayat tersimpan)`
-              : `✓ No SRV dari Sheet (${next.usedCount} riwayat · URL GAS belum diatur)`;
+              ? `✓ No ${trackU} terbaru (${next.usedCount} riwayat tersimpan)`
+              : `✓ No ${trackU} dari Sheet (${next.usedCount} riwayat · URL GAS belum diatur)`;
           }
           return next;
         } catch (err) {
           if (statusEl) statusEl.textContent = `⚠ Gagal baca Sheet NO_SURAT: ${err.message}`;
           return null;
         }
+      }
+
+      async function syncLatestSrvNoSurat() {
+        return syncLatestSuratNo(state.currentPage === 'sj_grade_bs' ? 'INT' : 'SRV');
       }
 
       function saveSjPrefs() {
@@ -5035,15 +5323,27 @@
         populateSjTxSelect();
         const prefs = safeJsonParse(localStorage.getItem(SJ_PREFS_KEY) || '', null);
         const isMob = (subKey === 'sj_mob');
-        $('sj-no').value = formatSrvNoSurat(1, prefs?.cabang || 'TSM', new Date());
+        const isGrade = (subKey === 'sj_grade_bs');
+        const site = prefs?.cabang || 'TSM';
+        $('sj-no').value = formatSuratNoByTrack(1, isGrade ? 'INT' : 'SRV', site, new Date());
         $('sj-tgl').value = getTodayDisplayDate();
         $('sj-tujuan').value = prefs?.tujuan || '(Kepala Gudang)';
-        $('sj-cabang').value = prefs?.cabang || 'TSM';
+        $('sj-cabang').value = site;
         $('sj-dibuat').value = prefs?.dibuat || '';
         $('sj-disetujui').value = prefs?.disetujui || '';
         $('sj-tx-type').value = isMob ? '4' : '1';
         state.sjItems = [];
         $('sj-picker-card').classList.add('hidden');
+      }
+
+      function syncSjPrintOrientation() {
+        let styleEl = document.getElementById('sj-dynamic-print-style');
+        if (!styleEl) {
+          styleEl = document.createElement('style');
+          styleEl.id = 'sj-dynamic-print-style';
+          document.head.appendChild(styleEl);
+        }
+        styleEl.textContent = '@media print { @page { size: A4 portrait; margin: 0mm; } }';
       }
 
       const SJ_SUBMENU_LABELS = {
@@ -5064,7 +5364,12 @@
         $('btn-sj-menu').setAttribute('aria-expanded', 'true');
         $('topbar-subtitle').textContent = `Cetak Surat Jalan — ${label}`;
 
-        if (subKey !== 'sj_tsn' && subKey !== 'sj_mob') {
+        const isTsn = (subKey === 'sj_tsn');
+        const isMob = (subKey === 'sj_mob');
+        const isGrade = (subKey === 'sj_grade_bs');
+        syncSjPrintOrientation(isGrade);
+
+        if (!isTsn && !isMob && !isGrade) {
           $('sj-tsn-panel').classList.add('hidden');
           $('sj-coming-soon').classList.remove('hidden');
           $('sj-cs-title').textContent = `Cetak Surat Jalan — ${label}`;
@@ -5072,39 +5377,74 @@
           return;
         }
 
-        const isMob = (subKey === 'sj_mob');
         $('sj-coming-soon').classList.add('hidden');
         $('sj-tsn-panel').classList.remove('hidden');
-        $('sj-panel-title').textContent = isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)';
-        $('sj-btn-load-tsn').textContent = isMob ? 'Muat Data MOB' : 'Muat Tukar Seri';
-        $('sj-pick-title').textContent = isMob ? 'Pilih Barang MOB (FIN RTR)' : 'Pilih Barang dari Tukar No Seri';
+        $('sj-panel-title').textContent = isGrade
+          ? '📋 Form GRADE — Pemeriksaan Barang Cacat'
+          : (isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)');
+        $('sj-btn-load-tsn').textContent = isGrade
+          ? 'Muat Data GRADE'
+          : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri');
+        $('sj-pick-title').textContent = isGrade
+          ? 'Pilih Barang GRADE (Gabungan FIN TSN & FIN RTR)'
+          : (isMob ? 'Pilih Barang MOB (FIN RTR)' : 'Pilih Barang dari Tukar No Seri');
         $('sj-mob-pemilik-wrap').classList.toggle('hidden', !isMob);
+        ['sj-tujuan-wrap', 'sj-dibuat-wrap', 'sj-disetujui-wrap', 'sj-tx-wrap'].forEach((id) => {
+          const el = $(id);
+          if (el) el.classList.toggle('hidden', isGrade);
+        });
         setSjMetaFieldsVisible(false);
         setSjFormPreviewVisible(false);
 
         loadSjDefaults(subKey);
         renderSjItems();
         renderSjPreview();
-        if (isMob) {
+        if (isGrade) {
+          await Promise.all([
+            loadSjGradeData(true, false),
+            syncLatestSuratNo('INT'),
+            fetchTtdConfigFromSheet().then(renderSjPreview).catch(() => {})
+          ]);
+        } else if (isMob) {
           await Promise.all([
             loadSjMobData(true, opts.pemilik || '', false),
-            syncLatestSrvNoSurat()
+            syncLatestSuratNo('SRV')
           ]);
         } else {
           await Promise.all([
             loadSjTukarSeri(true, true),
-            syncLatestSrvNoSurat()
+            syncLatestSuratNo('SRV')
           ]);
         }
+      }
+
+      function parseGradeAndKeluhan(raw) {
+        const s = String(raw || '').replace(/^\s+/, '');
+        if (!s) return { grade: '', ket: '' };
+        const grade = s.slice(0, 1).toUpperCase();
+        const ket = s.length > 2 ? s.slice(2).trim() : '';
+        return { grade, ket };
+      }
+
+      function getTtdGradeConfig() {
+        const stored = safeJsonParse(localStorage.getItem(STORAGE_KEYS.ttdGradeConfig) || '', null);
+        return { ...DEFAULT_TTD_GRADE, ...(stored && typeof stored === 'object' ? stored : {}) };
+      }
+
+      function saveTtdGradeConfigLocal(cfg) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ttdGradeConfig, JSON.stringify({ ...DEFAULT_TTD_GRADE, ...(cfg || {}) }));
+        } catch (_) {}
       }
 
       function renderSjItems() {
         $('sj-item-count').textContent = state.sjItems.length;
         const wrap = $('sj-items-list');
         wrap.innerHTML = '';
+        const isMob = (state.currentPage === 'sj_mob');
+        const isGrade = (state.currentPage === 'sj_grade_bs');
         if (state.sjItems.length === 0) {
-          const isMob = (state.currentPage === 'sj_mob');
-          const loadLabel = isMob ? 'Muat Data MOB' : 'Muat Tukar Seri';
+          const loadLabel = isGrade ? 'Muat Data GRADE' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri');
           const hint = isMob ? 'Pilih <strong>Nama Toko (Pemilik)</strong>, atau klik ' : 'Klik ';
           wrap.innerHTML = `<div style="text-align:center;padding:14px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-muted);font-size:12px;">Belum ada barang. ${hint}<strong>${loadLabel}</strong> atau <strong>+ Baris Manual</strong>.</div>`;
           return;
@@ -5112,22 +5452,56 @@
         state.sjItems.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'sj-item-card';
-          card.innerHTML = `
-            <div class="sj-item-grid">
-              <input class="input sj-col-type" data-f="typeKeluar" type="text" placeholder="Type Keluar" value="${escapeHtml(item.typeKeluar || '')}" />
-              <input class="input" data-f="qtyOut" type="number" min="1" placeholder="Qty" value="${escapeHtml(String(item.qtyOut ?? 1))}" />
-              <input class="input mono" data-f="seri" type="text" placeholder="No Seri" value="${escapeHtml(item.seri || '')}" />
-              <input class="input mono" data-f="scl" type="text" placeholder="No SCL / Ket" value="${escapeHtml(item.scl || '')}" />
-              <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
-            </div>
-          `;
-          card.querySelectorAll('input[data-f]').forEach((inp) => {
-            inp.addEventListener('input', () => {
-              const f = inp.dataset.f;
-              state.sjItems[idx][f] = f === 'qtyOut' ? Math.max(1, Number(inp.value) || 1) : inp.value;
-              renderSjPreview();
+          if (isGrade) {
+            card.innerHTML = `
+              <div class="grd-item-grid">
+                <input class="input" data-f="tglOs" type="text" placeholder="Tgl OS" value="${escapeHtml(item.tglOs || '')}" />
+                <input class="input mono" data-f="scl" type="text" placeholder="No. OS (SCL)" value="${escapeHtml(item.scl || '')}" />
+                <input class="input" data-f="typeKeluar" type="text" placeholder="Type Barang" value="${escapeHtml(item.typeKeluar || '')}" />
+                <input class="input mono" data-f="seri" type="text" placeholder="No. Seri" value="${escapeHtml(item.seri || '')}" />
+                <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
+              </div>
+              <div class="grd-item-grid-row2">
+                <input class="input" data-f="pemilik" type="text" placeholder="Nama Pemilik / Toko" value="${escapeHtml(item.pemilik || '')}" />
+                <input class="input" data-f="keluhan" type="text" placeholder="Keluhan (cth: B BODI PENYOK)" value="${escapeHtml(item.keluhan || '')}" />
+                <input class="input" data-f="ketCacat" type="text" placeholder="Keterangan Cacat" value="${escapeHtml(item.ketCacat || '')}" />
+                <input class="input" data-f="grade" type="text" maxlength="2" placeholder="Grade" style="text-align:center;font-weight:700;" value="${escapeHtml(item.grade || '')}" />
+              </div>
+            `;
+            card.querySelectorAll('input[data-f]').forEach((inp) => {
+              inp.addEventListener('input', () => {
+                const f = inp.dataset.f;
+                state.sjItems[idx][f] = inp.value;
+                if (f === 'keluhan') {
+                  const parsed = parseGradeAndKeluhan(inp.value);
+                  state.sjItems[idx].grade = parsed.grade;
+                  state.sjItems[idx].ketCacat = parsed.ket;
+                  const gInp = card.querySelector('input[data-f="grade"]');
+                  const kInp = card.querySelector('input[data-f="ketCacat"]');
+                  if (gInp) gInp.value = parsed.grade;
+                  if (kInp) kInp.value = parsed.ket;
+                }
+                renderSjPreview();
+              });
             });
-          });
+          } else {
+            card.innerHTML = `
+              <div class="sj-item-grid">
+                <input class="input sj-col-type" data-f="typeKeluar" type="text" placeholder="Type Keluar" value="${escapeHtml(item.typeKeluar || '')}" />
+                <input class="input" data-f="qtyOut" type="number" min="1" placeholder="Qty" value="${escapeHtml(String(item.qtyOut ?? 1))}" />
+                <input class="input mono" data-f="seri" type="text" placeholder="No Seri" value="${escapeHtml(item.seri || '')}" />
+                <input class="input mono" data-f="scl" type="text" placeholder="No SCL / Ket" value="${escapeHtml(item.scl || '')}" />
+                <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
+              </div>
+            `;
+            card.querySelectorAll('input[data-f]').forEach((inp) => {
+              inp.addEventListener('input', () => {
+                const f = inp.dataset.f;
+                state.sjItems[idx][f] = f === 'qtyOut' ? Math.max(1, Number(inp.value) || 1) : inp.value;
+                renderSjPreview();
+              });
+            });
+          }
           card.querySelector('.sj-col-del').addEventListener('click', () => {
             state.sjItems.splice(idx, 1);
             renderSjItems();
@@ -5148,7 +5522,115 @@
         return '';
       }
 
+      function renderGradePreview() {
+        const sheet = $('sj-print-sheet');
+        sheet.classList.add('is-grade');
+        const no = $('sj-no').value.trim() || '-';
+        const tgl = $('sj-tgl').value.trim() || '-';
+        const cabang = $('sj-cabang').value.trim().toUpperCase() || 'TSM';
+        const branchLabel = cabang === 'TSM' ? 'TASIKMALAYA' : cabang;
+        const ttd = getTtdGradeConfig();
+
+        const rowsHtml = state.sjItems.length
+          ? state.sjItems.map((it) => {
+              const parsed = (it.grade || it.ketCacat) ? { grade: it.grade || '', ket: it.ketCacat || '' } : parseGradeAndKeluhan(it.keluhan || '');
+              return `
+                <tr>
+                  <td style="text-align:center;">${escapeHtml(it.tglOs || '')}</td>
+                  <td class="mono">${escapeHtml(it.scl || '')}</td>
+                  <td>${escapeHtml(it.typeKeluar || '')}</td>
+                  <td class="mono" style="text-align:center;">${escapeHtml(it.seri || '')}</td>
+                  <td>${escapeHtml(it.pemilik || '')}</td>
+                  <td>${escapeHtml(parsed.ket)}</td>
+                  <td style="text-align:center;font-weight:700;">${escapeHtml(parsed.grade)}</td>
+                </tr>
+              `;
+            }).join('')
+          : '<tr class="grd-empty-row"><td colspan="7">Belum ada data</td></tr>';
+
+        const sigCellHtml = (title, sigUrl, name, role) => `
+          <div class="grd-sig-box">
+            <div class="grd-sig-label">${escapeHtml(title)}</div>
+            <div class="grd-sig-space">${sigUrl ? `<img class="grd-sig-img" src="${escapeHtml(sigUrl)}" alt="TTD ${escapeHtml(name)}" />` : ''}</div>
+            <div class="grd-sig-name">${escapeHtml(name || '-')}</div>
+            <div class="grd-sig-role">${escapeHtml(role || '')}</div>
+          </div>
+        `;
+
+        sheet.innerHTML = `
+          <div class="grd-box">
+            <div class="grd-brand-row">
+              <div class="grd-skm-wordmark">PT. SARANA KENCANA MULYA</div>
+              <div class="grd-poly-wordmark">POLYTRON</div>
+            </div>
+
+            <div class="grd-office-head">
+              <div>
+                <strong>${escapeHtml(branchLabel)} OFFICE :</strong>
+                Jl.I.R.H. Juanda NO.29<br />
+                Bungursari<br />
+                Kota Tasikmalaya<br />
+                Jawa Barat
+              </div>
+              <div>
+                <strong>HEAD OFFICE :</strong>
+                JL.KHR Asnawi, P.O.Box 185<br />
+                Kudus, Indonesia<br />
+                Phone : (0291) 433255, 433266<br />
+                Fax : (0291) 431001, 431030
+              </div>
+            </div>
+
+            <table class="grd-meta-kv">
+              <tr>
+                <td style="width:94px;">No surat</td>
+                <td style="width:12px;text-align:center;">:</td>
+                <td class="mono" style="font-weight:700;">${escapeHtml(no)}</td>
+              </tr>
+              <tr>
+                <td>Tanggal</td>
+                <td style="text-align:center;">:</td>
+                <td style="font-weight:700;">${escapeHtml(tgl)}</td>
+              </tr>
+            </table>
+
+            <div class="grd-banner">FORM PEMERIKSAAN BARANG CACAT PDS ${escapeHtml(cabang)}</div>
+
+            <table class="grd-table">
+              <thead>
+                <tr>
+                  <th style="width:68px;">TGL. OS</th>
+                  <th style="width:108px;">NO. OS</th>
+                  <th style="width:80px;">TYPE</th>
+                  <th style="width:94px;">NO. SERI</th>
+                  <th style="width:126px;">NAMA PEMILIK</th>
+                  <th>KETERANGAN CACAT</th>
+                  <th style="width:46px;">GRADE</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+
+            <div class="grd-footer">
+              <div class="grd-sig-grid">
+                ${sigCellHtml('Di Buat Oleh', ttd.sig1, ttd.name1, ttd.role1)}
+                ${sigCellHtml('Mengetahui', ttd.sig2, ttd.name2, ttd.role2)}
+                ${sigCellHtml('Menyetujui', ttd.sig3, ttd.name3, ttd.role3)}
+              </div>
+              <div class="sj-bottom-meta" style="margin-top:8px;">
+                <div class="sj-printed-at">${escapeHtml(getPrintedTimestamp())}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderSjPreview() {
+        if (state.currentPage === 'sj_grade_bs') {
+          renderGradePreview();
+          return;
+        }
+        $('sj-print-sheet').classList.remove('is-grade');
         const no = $('sj-no').value.trim() || '-';
         const tgl = $('sj-tgl').value.trim() || '-';
         const tujuan = $('sj-tujuan').value.trim() || '(Kepala Gudang)';
@@ -5261,7 +5743,7 @@
         });
       }
 
-      async function buildSclLookupMap() {
+      async function buildPendingOrderInfoMap() {
         const map = new Map();
         const results = await Promise.allSettled([
           apiGet(API_BERANDA, { mode: 'PENDING' }),
@@ -5274,19 +5756,152 @@
           if (parsed && parsed.tabel) html = parsed.tabel;
           if (typeof html !== 'string' || !html.includes('<table')) return;
           const doc = new DOMParser().parseFromString(html, 'text/html');
+          let idxTgl = 0;
+          let idxPemilik = -1;
+          let idxKeluhan = -1;
+          const headerCells = Array.from(doc.querySelectorAll('table tr th')).map((th) => th.textContent.trim().toUpperCase());
+          if (headerCells.length) {
+            const ft = headerCells.findIndex((h) => h.includes('TGL'));
+            if (ft >= 0) idxTgl = ft;
+            idxPemilik = headerCells.findIndex((h) => h.includes('PEMILIK') || h.includes('KONSUMEN') || h.includes('TOKO') || h.includes('NAMA'));
+            idxKeluhan = headerCells.findIndex((h) => h.includes('KELUHAN') || h.includes('KERUSAKAN') || h.includes('CACAT'));
+          }
           doc.querySelectorAll('table tr').forEach((tr) => {
             const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.trim());
-            const scl = cells.find((c) => /^SCL\//i.test(c));
-            if (!scl) return;
+            if (!cells.length) return;
+            const scl = cells.find((c) => /^SCL\//i.test(c)) || '';
+            const tglCell = cells[idxTgl] || cells.find((c) => /^\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}$/.test(c)) || '';
+            const pemilikCell = idxPemilik >= 0 ? (cells[idxPemilik] || '') : '';
+            const keluhanCell = idxKeluhan >= 0 ? (cells[idxKeluhan] || '') : '';
             cells.forEach((c) => {
               const clean = c.replace(/\s+/g, '').toUpperCase();
               if (/^[A-Z0-9]{10,16}$/.test(clean) && !map.has(clean)) {
-                map.set(clean, scl);
+                map.set(clean, {
+                  scl,
+                  tglOs: tglCell,
+                  pemilik: pemilikCell === '-' ? '' : pemilikCell,
+                  keluhan: keluhanCell === '-' ? '' : keluhanCell
+                });
               }
             });
           });
         });
         return map;
+      }
+
+      async function buildSclLookupMap() {
+        const infoMap = await buildPendingOrderInfoMap();
+        const sclMap = new Map();
+        infoMap.forEach((info, seri) => {
+          if (info && info.scl) sclMap.set(seri, info.scl);
+        });
+        return sclMap;
+      }
+
+      async function fetchGradeCombinedItems() {
+        const [gradeRes, tsnRes, lapRes, belumRes, orderMap] = await Promise.allSettled([
+          apiGet(API_SCANER, { mode: 'ambil_data_grade' }),
+          apiGet(API_SCANER, { mode: 'ambil_fin_tsn' }),
+          apiGet(API_SCANER, { mode: 'ambil_laporan' }),
+          apiGet(API_SCANER, { mode: 'belum_scan' }),
+          buildPendingOrderInfoMap()
+        ]);
+        const pendingMap = orderMap.status === 'fulfilled' ? orderMap.value : new Map();
+        const belumMap = new Map();
+        if (belumRes.status === 'fulfilled') {
+          const bArr = safeJsonParse(belumRes.value, []);
+          if (Array.isArray(bArr)) {
+            bArr.forEach((b) => {
+              const s = String(b.no_seri || '').trim().toUpperCase();
+              if (s) belumMap.set(s, b);
+            });
+          }
+        }
+
+        const bySeri = new Map();
+        const mergeRow = (raw) => {
+          const seri = String(raw.no_seri || '').trim();
+          if (!seri) return;
+          const key = seri.toUpperCase();
+          const prev = bySeri.get(key) || {};
+          const pend = pendingMap.get(key) || {};
+          const blm = belumMap.get(key) || {};
+          const cleanPem = (v) => {
+            const s = String(v || '').trim();
+            return (!s || s === '-') ? '' : s;
+          };
+          const keluhan = String(raw.keluhan || prev.keluhan || pend.keluhan || '').trim();
+          bySeri.set(key, {
+            no_seri: seri,
+            type: raw.type || prev.type || blm.type || '',
+            pemilik: cleanPem(raw.pemilik) || cleanPem(prev.pemilik) || cleanPem(pend.pemilik) || '',
+            ket: String(raw.ket || prev.ket || blm.keterangan_f || '').trim(),
+            scl: raw.no_scl || raw.scl || prev.scl || pend.scl || '',
+            tglOs: raw.tgl_os || raw.tglOs || prev.tglOs || pend.tglOs || blm.tanggal || '',
+            keluhan
+          });
+        };
+
+        if (gradeRes.status === 'fulfilled') {
+          const gArr = safeJsonParse(gradeRes.value, null);
+          if (Array.isArray(gArr)) gArr.forEach(mergeRow);
+        }
+        if (tsnRes.status === 'fulfilled') {
+          const tArr = safeJsonParse(tsnRes.value, null);
+          if (Array.isArray(tArr)) tArr.forEach((it) => mergeRow({ ...it, ket: it.ket || 'FIN TSN' }));
+        }
+        if (lapRes.status === 'fulfilled' && typeof lapRes.value === 'string') {
+          const lapRows = parseLaporanRowsHtml(lapRes.value);
+          lapRows.forEach((r) => {
+            const k = String(r.ket || '').trim().toUpperCase();
+            if (k === 'FIN TSN' || k === 'FIN RTR') mergeRow(r);
+          });
+        }
+
+        return Array.from(bySeri.values()).map((it) => {
+          const parsed = parseGradeAndKeluhan(it.keluhan);
+          return {
+            ...it,
+            ketCacat: parsed.ket,
+            grade: parsed.grade
+          };
+        });
+      }
+
+      async function loadSjGradeData(populateDirectly = false, openPicker = false) {
+        showLoader('Memuat data GRADE (FIN TSN & FIN RTR)...');
+        try {
+          const list = await fetchGradeCombinedItems();
+          state.sjGradeAllList = list;
+          state.sjSudahList = list;
+          state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
+          if (populateDirectly) {
+            state.sjItems = list.map((it) => ({
+              tglOs: it.tglOs || '',
+              scl: it.scl || '',
+              typeKeluar: it.type || '',
+              seri: it.no_seri || '',
+              pemilik: it.pemilik || '',
+              keluhan: it.keluhan || '',
+              ketCacat: it.ketCacat || '',
+              grade: it.grade || '',
+              qtyOut: 1
+            }));
+            $('sj-picker-card').classList.add('hidden');
+            renderSjItems();
+            renderSjPreview();
+            return;
+          }
+          if (openPicker || !populateDirectly) {
+            $('sj-pick-search').value = '';
+            $('sj-picker-card').classList.remove('hidden');
+            renderSjPickerList();
+          }
+        } catch (err) {
+          toast('Gagal memuat data GRADE: ' + err.message, 'error');
+        } finally {
+          hideLoader();
+        }
       }
 
       async function loadSjTukarSeri(autoOpenIfEmpty = false, populateDirectly = false) {
@@ -5412,7 +6027,9 @@
       }
 
       async function loadSjCurrentItems(autoOpenIfEmpty = false, populateDirectly = false) {
-        if (state.currentPage === 'sj_mob') {
+        if (state.currentPage === 'sj_grade_bs') {
+          await loadSjGradeData(populateDirectly, !populateDirectly);
+        } else if (state.currentPage === 'sj_mob') {
           await loadSjMobData(populateDirectly, $('sj-mob-pemilik').value, !populateDirectly);
         } else {
           await loadSjTukarSeri(autoOpenIfEmpty, populateDirectly);
@@ -5423,12 +6040,14 @@
         const q = ($('sj-pick-search').value || '').trim().toLowerCase();
         const filtered = state.sjSudahList.filter((it) => {
           if (!q) return true;
-          return [it.type, it.no_seri, it.scl, it.pemilik].some((v) => String(v || '').toLowerCase().includes(q));
+          return [it.type, it.no_seri, it.scl, it.pemilik, it.keluhan, it.grade].some((v) => String(v || '').toLowerCase().includes(q));
         });
         const listEl = $('sj-pick-list');
         listEl.innerHTML = '';
         if (filtered.length === 0) {
-          const emptyMsg = state.currentPage === 'sj_mob' ? 'Tidak ada data MOB (FIN RTR) untuk toko ini.' : 'Tidak ada data Tukar Seri.';
+          const emptyMsg = state.currentPage === 'sj_grade_bs'
+            ? 'Tidak ada data gabungan FIN TSN & FIN RTR.'
+            : (state.currentPage === 'sj_mob' ? 'Tidak ada data MOB (FIN RTR) untuk toko ini.' : 'Tidak ada data Tukar Seri.');
           listEl.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">${emptyMsg}</div>`;
           return;
         }
@@ -5448,8 +6067,9 @@
           const info = document.createElement('div');
           info.style.minWidth = '0';
           info.innerHTML = `
-            <div style="font-weight:700;">${escapeHtml(it.type || '-')}</div>
+            <div style="font-weight:700;">${escapeHtml(it.type || '-')}${it.grade ? ` <span style="color:#b91c1c;">[Grade ${escapeHtml(it.grade)}]</span>` : ''}</div>
             <div class="mono" style="font-size:11.5px;color:var(--primary);font-weight:700;">${escapeHtml(seri || '-')}${it.scl ? ` · ${escapeHtml(it.scl)}` : ''}${it.pemilik ? ` · ${escapeHtml(it.pemilik)}` : ''}</div>
+            ${it.keluhan ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(it.keluhan)}</div>` : ''}
           `;
           row.appendChild(cb);
           row.appendChild(info);
@@ -5460,6 +6080,7 @@
       function applySjPickedItems() {
         const existingSeri = new Set(state.sjItems.map((x) => String(x.seri || '').trim().toUpperCase()).filter(Boolean));
         let added = 0;
+        const isGrade = (state.currentPage === 'sj_grade_bs');
         state.sjSudahList.forEach((it) => {
           const seri = String(it.no_seri || '').trim();
           const key = seri || `${it.type || ''}`;
@@ -5467,20 +6088,25 @@
           if (seri && existingSeri.has(seri.toUpperCase())) return;
           if (seri) existingSeri.add(seri.toUpperCase());
           state.sjItems.push({
+            tglOs: it.tglOs || '',
             typeKeluar: it.type || '',
             qtyOut: 1,
             typeMasuk: '',
             qtyIn: '',
             selisih: '',
             seri,
-            scl: it.scl || ''
+            scl: it.scl || '',
+            pemilik: it.pemilik || '',
+            keluhan: it.keluhan || '',
+            ketCacat: it.ketCacat || '',
+            grade: it.grade || ''
           });
           added += 1;
         });
         $('sj-picker-card').classList.add('hidden');
         renderSjItems();
         renderSjPreview();
-        const itemLabel = state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri';
+        const itemLabel = isGrade ? 'barang GRADE' : (state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri');
         toast(added > 0 ? `${added} ${itemLabel} ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
       }
 
@@ -5562,32 +6188,59 @@
             display: flex !important;
             flex-direction: column !important;
           }
-          .sj-sheet-pdf-clone .sj-box {
+          .sj-sheet-pdf-clone .sj-box,
+          .sj-sheet-pdf-clone .grd-box {
             flex: 1 0 auto !important;
             min-height: 1110px !important;
             display: flex !important;
             flex-direction: column !important;
           }
-          .sj-sheet-pdf-clone .sj-footer-area {
+          .sj-sheet-pdf-clone .sj-footer-area,
+          .sj-sheet-pdf-clone .grd-footer {
             margin-top: auto !important;
           }
         `;
       }
 
-      function drawFallbackSjPdfCanvas(pxW, pxH) {
+      function drawFallbackSjPdfCanvas(pxW, pxH, isGrade = false) {
         const cv = document.createElement('canvas');
         cv.width = pxW;
         cv.height = pxH;
         const ctx = cv.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, pxW, pxH);
-        const s = pxW / 820;
+        const baseW = 820;
+        const s = pxW / baseW;
         ctx.scale(s, s);
         const pad = 28;
-        const boxW = 820 - pad * 2;
+        const boxW = baseW - pad * 2;
         const boxH = (pxH / s) - pad * 2;
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2;
+        if (isGrade) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 20px Georgia, serif';
+          ctx.fillText('PT. SARANA KENCANA MULYA', pad, pad + 20);
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '900 22px Arial, sans-serif';
+          ctx.fillText('POLYTRON', baseW - pad - 130, pad + 20);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '12px Arial, sans-serif';
+          ctx.fillText(`No surat : ${$('sj-no').value.trim() || '-'}`, pad, pad + 96);
+          ctx.fillText(`Tanggal  : ${$('sj-tgl').value.trim() || '-'}`, pad, pad + 114);
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.fillText(`FORM PEMERIKSAAN BARANG CACAT PDS ${$('sj-cabang').value.trim().toUpperCase() || 'TSM'}`, pad + 120, pad + 146);
+          let y = pad + 182;
+          ctx.font = '11px Arial, sans-serif';
+          state.sjItems.forEach((it) => {
+            if (y < boxH - 80) {
+              ctx.fillText(`${it.tglOs || '-'} | ${it.scl || '-'} | ${it.typeKeluar || '-'} | ${it.seri || '-'} | ${it.pemilik || '-'} | ${it.ketCacat || '-'} | ${it.grade || '-'}`, pad, y);
+              y += 20;
+            }
+          });
+          ctx.fillText(getPrintedTimestamp(), pad, pad + boxH - 10);
+          return cv;
+        }
         ctx.strokeRect(pad, pad, boxW, boxH);
         ctx.strokeRect(pad + 14, pad + 14, boxW - 28, 38);
         ctx.fillStyle = '#0f172a';
@@ -5686,10 +6339,12 @@
       async function generateSuratJalanPdfBlob() {
         const sheetEl = $('sj-print-sheet');
         if (!sheetEl) throw new Error('Elemen Surat Jalan tidak ditemukan');
+        const isGrade = (state.currentPage === 'sj_grade_bs') || sheetEl.classList.contains('is-grade');
         const renderW = 820;
-        const stdH = Math.round(renderW * (841.89 / 595.28)); // ~1159px exact A4 aspect ratio
+        const stdH = Math.round(renderW * (841.89 / 595.28)); // ~1159px exact A4 portrait aspect ratio
         const clone = sheetEl.cloneNode(true);
         clone.classList.add('sj-sheet-pdf-clone');
+        if (isGrade) clone.classList.add('is-grade');
         let naturalH = Math.ceil(sheetEl.scrollHeight || 0);
         if (!naturalH) {
           const probeWrap = document.createElement('div');
@@ -5705,7 +6360,7 @@
         const pxH = Math.round(renderH * scale);
 
         clone.style.minHeight = `${renderH}px`;
-        const boxClone = clone.querySelector('.sj-box');
+        const boxClone = clone.querySelector(isGrade ? '.grd-box' : '.sj-box');
         if (boxClone) boxClone.style.minHeight = `${renderH - 48}px`;
 
         const rawCss = collectSjPdfCssText()
@@ -5739,10 +6394,10 @@
               cv.dataset.renderMode = 'svg';
               resolve(cv);
             } catch (_) {
-              resolve(drawFallbackSjPdfCanvas(pxW, pxH));
+              resolve(drawFallbackSjPdfCanvas(pxW, pxH, isGrade));
             }
           };
-          img.onerror = () => resolve(drawFallbackSjPdfCanvas(pxW, pxH));
+          img.onerror = () => resolve(drawFallbackSjPdfCanvas(pxW, pxH, isGrade));
           img.src = svgDataUrl;
         });
 
@@ -5756,9 +6411,10 @@
         return { blob, renderMode: canvas.dataset.renderMode || 'fallback', size: blob.size };
       }
 
-      function buildSjPdfFilename({ isMob = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
+      function buildSjPdfFilename({ isMob = false, isGrade = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
         const clean = (v) => String(v || '').trim().replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
-        const parts = ['SURAT_JALAN', isMob ? 'MOB' : 'TSN'];
+        const tag = isGrade ? 'FORM_GRADE' : (isMob ? 'MOB' : 'TSN');
+        const parts = [isGrade ? tag : 'SURAT_JALAN', isGrade ? '' : tag].filter(Boolean);
         if (isMob && pemilik) parts.push(clean(pemilik));
         if (noSurat) parts.push(clean(noSurat));
         if (tanggal) parts.push(clean(tanggal));
@@ -5923,6 +6579,7 @@
           const jenis = String(it.JENIS_FORM || it.jenis_form || '').toUpperCase();
           if (cat === 'TSN' && !jenis.includes('TSN')) return false;
           if (cat === 'MOB' && !jenis.includes('MOB')) return false;
+          if (cat === 'GRADE' && !jenis.includes('GRADE')) return false;
           if (!q) return true;
           return [it.NO_SURAT, it.JENIS_FORM, it.NAMA_TOKO, it.TANGGAL, it.PERIHAL, it.NAMA_FILE]
             .some((v) => String(v || '').toLowerCase().includes(q));
@@ -5991,7 +6648,9 @@
       }
 
       async function openSjHistoryModal() {
-        const defFilter = state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL');
+        const defFilter = state.currentPage === 'sj_grade_bs'
+          ? 'GRADE'
+          : (state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL'));
         $('sj-hist-filter').value = defFilter;
         $('sj-hist-search').value = '';
         $('modal-sj-history').classList.remove('hidden');
@@ -6019,27 +6678,32 @@
         try {
           const now = new Date();
           const isMob = (state.currentPage === 'sj_mob');
+          const isGrade = (state.currentPage === 'sj_grade_bs');
           const pemilik = isMob ? $('sj-mob-pemilik').value.trim() : '';
           const site = $('sj-cabang').value.trim().toUpperCase() || 'TSM';
           const reqNo = $('sj-no').value.trim();
-          const meta = parseSrvNoSuratMeta(reqNo, 'SRV', site, now);
+          const track = isGrade ? 'INT' : 'SRV';
+          const meta = parseSrvNoSuratMeta(reqNo, track, site, now);
           const itemSummary = state.sjItems
             .slice(0, 4)
             .map((it) => [it.typeKeluar, it.seri].filter(Boolean).join(' '))
             .filter(Boolean)
             .join(' • ');
-          const perihal = `${pemilik ? `[${pemilik}] ` : ''}${itemSummary || (isMob ? 'FORM MOB' : 'FORM TSN')}`;
+          const jenisForm = isGrade ? 'FORM GRADE' : (isMob ? 'FORM MOB' : 'FORM TSN');
+          const perihalPrefix = isGrade ? '[GRADE] ' : (pemilik ? `[${pemilik}] ` : '');
+          const perihal = `${perihalPrefix}${itemSummary || jenisForm}`;
+          const ttdCfg = isGrade ? getTtdGradeConfig() : null;
 
           const rec = {
             no_urut: meta.seq || state.sjPreparedSeq || 1,
             no_surat: reqNo,
-            track: 'SRV',
-            jenis_form: isMob ? 'FORM MOB' : 'FORM TSN',
+            track,
+            jenis_form: jenisForm,
             site,
             tanggal: $('sj-tgl').value.trim() || getTodayDisplayDate(),
             bulan_key: meta.bulanKey || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`,
             perihal,
-            dibuat_oleh: $('sj-dibuat').value.trim() || 'Adm Sales',
+            dibuat_oleh: isGrade ? (ttdCfg.name1 || 'Baut Adhi W') : ($('sj-dibuat').value.trim() || 'Adm Sales'),
             printed_at: now.toISOString()
           };
 
@@ -6052,6 +6716,7 @@
 
           const backupFile = buildSjPdfFilename({
             isMob,
+            isGrade,
             pemilik,
             noSurat: finalNo,
             tanggal: rec.tanggal
@@ -6067,7 +6732,7 @@
             const pdfPayload = {
               no_surat: finalNo,
               jenis_form: rec.jenis_form,
-              nama_toko: pemilik,
+              nama_toko: isGrade ? 'GABUNGAN (TSN + MOB)' : pemilik,
               tanggal: rec.tanggal,
               site,
               perihal,
@@ -6092,7 +6757,7 @@
               $('sj-no').value = String(gsRes.next_no_surat);
               renderSjPreview();
             } else {
-              syncLatestSrvNoSurat();
+              syncLatestSuratNo(track);
             }
           }, 80);
         } catch (err) {
@@ -6190,12 +6855,271 @@
       // =========================================================
       // EVENT WIRING
       // =========================================================
-      function openSettingsModal() {
+      // =========================================================
+      // TANDA TANGAN (TTD) FORM GRADE VIA CANVAS & GOOGLE SHEET
+      // =========================================================
+      async function fetchTtdConfigFromSheet() {
+        let rows = [];
+        const gasUrl = getNoSuratGasUrl();
+        if (gasUrl) {
+          try {
+            const txt = await apiGet(gasUrl, { action: 'get_wa_config', sheet: 'WA_CONFIG', _ts: Date.now() });
+            const j = safeJsonParse(txt, null);
+            if (j && Array.isArray(j.rows)) rows = j.rows;
+          } catch (_) {}
+        }
+        if (!rows.length) {
+          try {
+            const gvizUrl = `https://docs.google.com/spreadsheets/d/${NO_SURAT_SHEET_ID}/gviz/tq?tqx=out:json&sheet=WA_CONFIG&_ts=${Date.now()}`;
+            const res = await fetch(gvizUrl, { cache: 'no-store' });
+            if (res.ok) {
+              const raw = await res.text();
+              const json = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+              const gRows = (json.table && json.table.rows) || [];
+              gRows.forEach((tr) => {
+                const c = (tr.c || []).map((cell) => (cell && (cell.f || cell.v)) ? String(cell.f || cell.v).trim() : '');
+                if (c[0] && c[0].toUpperCase() !== 'CONFIG_KEY') {
+                  rows.push({ CONFIG_KEY: c[0], VALUE_JSON: c[1] || '{}' });
+                }
+              });
+            }
+          } catch (_) {}
+        }
+        const hit = rows.find((r) => String(r.CONFIG_KEY || r.config_key || '').trim().toUpperCase() === TTD_CONFIG_KEY);
+        if (hit) {
+          const parsed = safeJsonParse(hit.VALUE_JSON || hit.value_json || '{}', null);
+          if (parsed && typeof parsed === 'object') {
+            const merged = { ...DEFAULT_TTD_GRADE, ...parsed };
+            saveTtdGradeConfigLocal(merged);
+            return merged;
+          }
+        }
+        return getTtdGradeConfig();
+      }
+
+      async function saveTtdConfigToSheet(cfg) {
+        saveTtdGradeConfigLocal(cfg);
+        const gasUrl = getNoSuratGasUrl();
+        if (!gasUrl) throw new Error('URL GAS NO_SURAT belum diatur');
+        const payload = {
+          key: 'VBA_ONLY_1234567',
+          action: 'sync_wa_config',
+          sheet: 'WA_CONFIG',
+          config_key: TTD_CONFIG_KEY,
+          value_json: JSON.stringify(cfg),
+          updated_at: new Date().toISOString(),
+          site: 'TSM'
+        };
+        const bodyStr = JSON.stringify(payload);
+        try {
+          const resp = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          });
+          const txt = (await resp.text()).trim();
+          const parsed = safeJsonParse(txt, null);
+          if (parsed && parsed.ok) return parsed;
+          if (parsed && parsed.ok === false) throw new Error(parsed.error || 'Gagal simpan TTD ke Google Sheet');
+        } catch (err) {
+          if (err && /Gagal simpan TTD/i.test(err.message || '')) throw err;
+          await fetch(gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          });
+          return { ok: true, opaque: true };
+        }
+        return { ok: true };
+      }
+
+      const ttdPadState = {
+        draft: null,
+        dirtyCanvas: false,
+        userTouched: false,
+        drawing: false,
+        lastX: 0,
+        lastY: 0,
+        activeSlot: '1'
+      };
+
+      function trimCanvasSignatureToDataUrl(canvas) {
+        if (!canvas) return '';
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const w = canvas.width;
+        const h = canvas.height;
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+        let minX = w;
+        let minY = h;
+        let maxX = -1;
+        let maxY = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const a = d[(y * w + x) * 4 + 3];
+            if (a > 12) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX < minX || maxY < minY) return '';
+        const pad = 8;
+        const sx = Math.max(0, minX - pad);
+        const sy = Math.max(0, minY - pad);
+        const sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
+        const sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
+        const maxOutW = 280;
+        const maxOutH = 100;
+        const scale = Math.min(1, maxOutW / sw, maxOutH / sh);
+        const outW = Math.max(1, Math.round(sw * scale));
+        const outH = Math.max(1, Math.round(sh * scale));
+        const out = document.createElement('canvas');
+        out.width = outW;
+        out.height = outH;
+        out.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, outW, outH);
+        return out.toDataURL('image/png');
+      }
+
+      function clearTtdCanvasElement() {
+        const cv = $('set-ttd-canvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ttdPadState.dirtyCanvas = false;
+      }
+
+      function drawDataUrlOnTtdCanvas(dataUrl) {
+        clearTtdCanvasElement();
+        const cv = $('set-ttd-canvas');
+        if (!cv || !dataUrl) return;
+        const img = new Image();
+        img.onload = () => {
+          const ctx = cv.getContext('2d');
+          const ratio = Math.min((cv.width - 24) / img.width, (cv.height - 16) / img.height, 1.5);
+          const dw = img.width * ratio;
+          const dh = img.height * ratio;
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+        };
+        img.src = dataUrl;
+      }
+
+      function updateTtdPreviewBox(sigUrl) {
+        const prev = $('set-ttd-prev');
+        if (!prev) return;
+        if (sigUrl) {
+          prev.innerHTML = `<img src="${escapeHtml(sigUrl)}" alt="Preview TTD" />`;
+        } else {
+          prev.textContent = 'Belum ada TTD';
+        }
+      }
+
+      function syncDraftFromActiveTtdSlot() {
+        if (!ttdPadState.draft) return;
+        const s = ttdPadState.activeSlot || '1';
+        ttdPadState.draft[`name${s}`] = ($('set-ttd-name').value || '').trim();
+        ttdPadState.draft[`role${s}`] = ($('set-ttd-role').value || '').trim();
+        if (ttdPadState.dirtyCanvas) {
+          ttdPadState.draft[`sig${s}`] = trimCanvasSignatureToDataUrl($('set-ttd-canvas'));
+          ttdPadState.dirtyCanvas = false;
+        }
+      }
+
+      function renderTtdSettingsSlot(slot) {
+        if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
+        const s = String(slot || '1');
+        ttdPadState.activeSlot = s;
+        $('set-ttd-slot').value = s;
+        $('set-ttd-name').value = ttdPadState.draft[`name${s}`] || '';
+        $('set-ttd-role').value = ttdPadState.draft[`role${s}`] || '';
+        const sigUrl = ttdPadState.draft[`sig${s}`] || '';
+        updateTtdPreviewBox(sigUrl);
+        drawDataUrlOnTtdCanvas(sigUrl);
+      }
+
+      function initTtdCanvasPad() {
+        const cv = $('set-ttd-canvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        const getPt = (ev) => {
+          const r = cv.getBoundingClientRect();
+          return {
+            x: (ev.clientX - r.left) * (cv.width / (r.width || cv.width)),
+            y: (ev.clientY - r.top) * (cv.height / (r.height || cv.height))
+          };
+        };
+        const endStroke = () => {
+          if (!ttdPadState.drawing) return;
+          ttdPadState.drawing = false;
+          if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
+          const s = ttdPadState.activeSlot || '1';
+          const url = trimCanvasSignatureToDataUrl(cv);
+          ttdPadState.draft[`sig${s}`] = url;
+          ttdPadState.dirtyCanvas = false;
+          ttdPadState.userTouched = true;
+          saveTtdGradeConfigLocal(ttdPadState.draft);
+          updateTtdPreviewBox(url);
+        };
+        cv.addEventListener('pointerdown', (ev) => {
+          ev.preventDefault();
+          cv.setPointerCapture?.(ev.pointerId);
+          const p = getPt(ev);
+          ttdPadState.drawing = true;
+          ttdPadState.dirtyCanvas = true;
+          ttdPadState.userTouched = true;
+          ttdPadState.lastX = p.x;
+          ttdPadState.lastY = p.y;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + 0.01, p.y + 0.01);
+          ctx.stroke();
+        });
+        cv.addEventListener('pointermove', (ev) => {
+          if (!ttdPadState.drawing) return;
+          ev.preventDefault();
+          const p = getPt(ev);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(ttdPadState.lastX, ttdPadState.lastY);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ttdPadState.lastX = p.x;
+          ttdPadState.lastY = p.y;
+        });
+        cv.addEventListener('pointerup', endStroke);
+        cv.addEventListener('pointercancel', endStroke);
+      }
+
+      async function openSettingsModal() {
         if (localStorage.getItem(STORAGE_KEYS.nik) !== '02002102') return;
         $('set-no-surat-url').value = localStorage.getItem(STORAGE_KEYS.noSuratGasUrl) || '';
         $('set-sj-wa-target').value = localStorage.getItem(STORAGE_KEYS.sjWaTarget) ?? DEFAULT_SJ_WA_TARGET;
+        const localBefore = getTtdGradeConfig();
+        ttdPadState.draft = { ...localBefore };
+        ttdPadState.dirtyCanvas = false;
+        ttdPadState.userTouched = false;
+        renderTtdSettingsSlot($('set-ttd-slot').value || '1');
         $('modal-settings').classList.remove('hidden');
         armModalTrap();
+        fetchTtdConfigFromSheet().then((fresh) => {
+          if (ttdPadState.userTouched || ttdPadState.drawing || ttdPadState.dirtyCanvas) return;
+          if (JSON.stringify(fresh) === JSON.stringify(localBefore)) return;
+          ttdPadState.draft = { ...fresh };
+          if (!$('modal-settings').classList.contains('hidden')) {
+            renderTtdSettingsSlot($('set-ttd-slot').value || '1');
+          }
+        }).catch(() => {});
       }
 
       function initEvents() {
@@ -6338,8 +7262,59 @@
           if (noSuratUrl) localStorage.setItem(STORAGE_KEYS.noSuratGasUrl, noSuratUrl);
           else localStorage.removeItem(STORAGE_KEYS.noSuratGasUrl);
           localStorage.setItem(STORAGE_KEYS.sjWaTarget, sjWaTarget);
+          syncDraftFromActiveTtdSlot();
+          if (ttdPadState.draft) {
+            saveTtdGradeConfigLocal(ttdPadState.draft);
+            if (state.currentPage === 'sj_grade_bs') renderSjPreview();
+          }
           closeModalEl($('modal-settings'));
           toast('Pengaturan disimpan', 'success');
+        });
+
+        initTtdCanvasPad();
+        $('set-ttd-slot').addEventListener('change', () => {
+          syncDraftFromActiveTtdSlot();
+          renderTtdSettingsSlot($('set-ttd-slot').value);
+        });
+        ['set-ttd-name', 'set-ttd-role'].forEach((id) => {
+          $(id).addEventListener('input', () => { ttdPadState.userTouched = true; });
+        });
+        $('set-ttd-clear').addEventListener('click', () => {
+          ttdPadState.userTouched = true;
+          clearTtdCanvasElement();
+          const s = ttdPadState.activeSlot || '1';
+          if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
+          ttdPadState.draft[`sig${s}`] = '';
+          updateTtdPreviewBox('');
+        });
+        $('set-ttd-erase').addEventListener('click', () => {
+          ttdPadState.userTouched = true;
+          clearTtdCanvasElement();
+          const s = ttdPadState.activeSlot || '1';
+          if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
+          ttdPadState.draft[`sig${s}`] = '';
+          updateTtdPreviewBox('');
+          saveTtdGradeConfigLocal(ttdPadState.draft);
+          if (state.currentPage === 'sj_grade_bs') renderSjPreview();
+          toast('TTD slot dihapus dari tampilan lokal', 'info');
+        });
+        $('set-ttd-save').addEventListener('click', async () => {
+          const btn = $('set-ttd-save');
+          syncDraftFromActiveTtdSlot();
+          const cfg = ttdPadState.draft || getTtdGradeConfig();
+          btn.disabled = true;
+          showLoader('Menyimpan TTD ke Google Sheet...');
+          try {
+            await saveTtdConfigToSheet(cfg);
+            if (state.currentPage === 'sj_grade_bs') renderSjPreview();
+            toast('TTD tersimpan ke Google Sheet', 'success');
+          } catch (err) {
+            saveTtdGradeConfigLocal(cfg);
+            toast('Tersimpan di perangkat · gagal sync Sheet: ' + err.message, 'warning', 4500);
+          } finally {
+            hideLoader();
+            btn.disabled = false;
+          }
         });
 
         $('btn-refresh-all').addEventListener('click', () => {
@@ -6351,7 +7326,7 @@
           else if (state.currentPage === 'mob') loadMobList();
           else if (state.currentPage === 'tidak_terdaftar') loadTidakTerdaftar();
           else if (state.currentPage === 'laporan') loadLaporanPage();
-          else if (state.currentPage === 'sj_tsn' || state.currentPage === 'sj_mob') loadSjCurrentItems(false, true);
+          else if (state.currentPage === 'sj_tsn' || state.currentPage === 'sj_mob' || state.currentPage === 'sj_grade_bs') loadSjCurrentItems(false, true);
           else if (SJ_SUBMENU_LABELS[state.currentPage]) return;
           else loadBerandaModuleData();
         });
@@ -6531,18 +7506,18 @@
         });
         $('sj-pick-apply').addEventListener('click', applySjPickedItems);
         $('sj-btn-add-row').addEventListener('click', () => {
-          state.sjItems.push({ typeKeluar: '', qtyOut: 1, typeMasuk: '', qtyIn: '', selisih: '', seri: '', scl: '' });
+          state.sjItems.push({ tglOs: '', typeKeluar: '', qtyOut: 1, typeMasuk: '', qtyIn: '', selisih: '', seri: '', scl: '', pemilik: '', keluhan: '', ketCacat: '', grade: '' });
           renderSjItems();
           renderSjPreview();
         });
         $('sj-btn-reset').addEventListener('click', async () => {
-          const subKey = state.currentPage === 'sj_mob' ? 'sj_mob' : 'sj_tsn';
+          const subKey = (state.currentPage === 'sj_grade_bs' || state.currentPage === 'sj_mob') ? state.currentPage : 'sj_tsn';
           loadSjDefaults(subKey);
           renderSjItems();
           renderSjPreview();
           await Promise.all([
             loadSjCurrentItems(true, true),
-            syncLatestSrvNoSurat()
+            syncLatestSuratNo(subKey === 'sj_grade_bs' ? 'INT' : 'SRV')
           ]);
           toast('Data Surat Jalan dimuat ulang dari server', 'info');
         });
