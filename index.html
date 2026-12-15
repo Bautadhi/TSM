@@ -1710,6 +1710,17 @@
     }
     .sj-sign-space {
       height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .sj-sign-img {
+      max-height: 54px;
+      max-width: 170px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
     }
     .sj-sign-role {
       font-size: 11px;
@@ -1867,6 +1878,17 @@
       color: #0f172a;
       word-break: break-word;
     }
+    .grd-table td.grd-col-nowrap {
+      white-space: nowrap;
+      word-break: normal;
+      font-size: 9.2px;
+    }
+    .grd-table td.grd-col-wrap {
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.28;
+    }
     .grd-table tr.grd-empty-row td {
       border: none;
       color: #94a3b8;
@@ -1886,6 +1908,9 @@
       text-align: center;
       font-size: 11px;
       color: #0f172a;
+    }
+    .grd-sig-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
     }
     .grd-sig-box {
       padding: 4px 8px;
@@ -1913,13 +1938,13 @@
     }
     .grd-item-grid {
       display: grid;
-      grid-template-columns: 98px 140px 1fr 1fr 1fr;
+      grid-template-columns: 98px 150px 1fr 1fr 40px;
       gap: 6px;
       align-items: center;
     }
     .grd-item-grid-row2 {
       display: grid;
-      grid-template-columns: 1fr 1fr 68px auto;
+      grid-template-columns: 1fr 1.35fr 72px;
       gap: 6px;
       align-items: center;
       margin-top: 6px;
@@ -1929,7 +1954,217 @@
       .grd-item-grid-row2 {
         grid-template-columns: 1fr 1fr;
       }
-      .grd-item-grid-row2 .sj-col-del { justify-self: end; }
+      .grd-item-grid .sj-col-del { justify-self: end; grid-column: span 2; }
+    }
+    /* Form ACC Panel (2 Halaman Landscape A4) */
+    .sj-sheet.is-acc-panel {
+      max-width: 1060px;
+      min-width: 820px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .acc-pages-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .acc-page {
+      width: 1060px;
+      max-width: 100%;
+      min-height: 748px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+    .acc-page-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .acc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 8px;
+      font-size: 9.5px;
+    }
+    .acc-table th {
+      background: #dbeafe;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: center;
+      border: 1.2px solid #475569;
+      padding: 4.5px 4px;
+      font-size: 9.2px;
+    }
+    .acc-table td {
+      border: 1px solid #94a3b8;
+      padding: 4px 5px;
+      vertical-align: middle;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .acc-table td.acc-col-scl {
+      white-space: nowrap;
+      word-break: normal;
+      font-size: 9px;
+    }
+    .acc-table tr.grd-empty-row td {
+      border: none;
+      color: #94a3b8;
+      font-style: italic;
+      text-align: center;
+      padding: 16px 6px;
+      background: transparent;
+    }
+    .acc-notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .acc-note-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 4px;
+      padding: 7px 10px;
+      background: #ffffff;
+      min-height: 62px;
+    }
+    .acc-note-title {
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    .acc-note-body {
+      font-size: 10px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      color: #0f172a;
+      min-height: 36px;
+    }
+    .acc-photo-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 4px;
+      flex: 1 0 auto;
+    }
+    .acc-photo-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .acc-photo-slot {
+      border: 1.5px solid #334155;
+      border-radius: 4px;
+      height: 245px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .acc-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .acc-photo-empty {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px;
+    }
+    .acc-photo-badge {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .acc-photo-cap {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-top: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .acc-extra-panel {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface-2);
+    }
+    .acc-pics-editor {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .acc-pic-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+    }
+    .acc-pic-thumb {
+      width: 44px;
+      height: 36px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .acc-item-grid {
+      display: grid;
+      grid-template-columns: 92px 142px 1fr 1fr 40px;
+      gap: 6px;
+      align-items: center;
+    }
+    .acc-item-grid-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .acc-item-grid-row3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 72px 84px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    @media (max-width: 780px) {
+      .acc-item-grid, .acc-item-grid-row2, .acc-item-grid-row3, .acc-pics-editor {
+        grid-template-columns: 1fr 1fr;
+      }
+      .acc-item-grid .sj-col-del { grid-column: span 2; justify-self: end; }
     }
     /* Canvas TTD di Pengaturan */
     .ttd-box {
@@ -1979,6 +2214,34 @@
         padding: 4.5mm 5.5mm !important;
         box-sizing: border-box !important;
       }
+      #sj-print-sheet.is-acc-panel {
+        display: block !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+      }
+      #sj-print-sheet.is-acc-panel .acc-pages-stack {
+        display: block !important;
+        gap: 0 !important;
+      }
+      #sj-print-sheet.is-acc-panel .acc-page {
+        width: 100% !important;
+        height: 204mm !important;
+        min-height: 204mm !important;
+        max-height: 204mm !important;
+        border: 0 !important;
+        padding: 6mm 8mm !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #sj-print-sheet.is-acc-panel .acc-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+        margin-top: 0 !important;
+      }
+      #sj-print-sheet.is-acc-panel .acc-photo-empty {
+        display: none !important;
+      }
     }
     @media print {
       @page { size: A4 portrait; margin: 0mm; }
@@ -1992,7 +2255,7 @@
       }
       #view-login, .left-slider, .slider-backdrop, .topbar, .status-strip,
       .toast-container, .modal-backdrop, #global-loader, .no-print,
-      #page-home, #page-scan-list, #page-tukar-seri, #page-mob, #page-tidak-terdaftar,
+      #page-home, #page-scan-list, #page-tukar-seri, #page-mob, #page-acc-panel, #page-tidak-terdaftar,
       #page-laporan, #page-beranda-module {
         display: none !important;
       }
@@ -2090,30 +2353,34 @@
           </button>
           <div id="so-submenu" class="slider-sublist">
             <button id="nav-btn-scan" class="slider-item slider-subitem active" type="button" data-nav="home">
-              <span class="slider-item-left"><span class="slider-item-icon">📷</span><span class="slider-item-text" id="nav-scan-label">Menu Scan</span></span>
+              <span class="slider-item-left"><span class="slider-item-text" id="nav-scan-label">MENU SCAN</span></span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sudah_scan">
-              <span class="slider-item-left"><span class="slider-item-icon">✓</span><span class="slider-item-text">Sudah Scan</span></span>
-              <span class="slider-badge ok" id="nav-badge-sudah">0</span>
+              <span class="slider-item-left"><span class="slider-item-text">SUDAH SCAN</span></span>
+              <span class="slider-badge ok hidden" id="nav-badge-sudah">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="belum_scan">
-              <span class="slider-item-left"><span class="slider-item-icon">⏳</span><span class="slider-item-text">Belum Scan</span></span>
-              <span class="slider-badge warn" id="nav-badge-belum">0</span>
+              <span class="slider-item-left"><span class="slider-item-text">BELUM SCAN</span></span>
+              <span class="slider-badge warn hidden" id="nav-badge-belum">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="tukar_seri">
-              <span class="slider-item-left"><span class="slider-item-icon">⇄</span><span class="slider-item-text">Tukar No Seri</span></span>
-              <span class="slider-badge" id="nav-badge-tsn">0</span>
+              <span class="slider-item-left"><span class="slider-item-text">TUKAR NO SERI</span></span>
+              <span class="slider-badge hidden" id="nav-badge-tsn">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="mob">
-              <span class="slider-item-left"><span class="slider-item-icon">↩</span><span class="slider-item-text">MOB</span></span>
-              <span class="slider-badge" id="nav-badge-mob">0</span>
+              <span class="slider-item-left"><span class="slider-item-text">MOB</span></span>
+              <span class="slider-badge hidden" id="nav-badge-mob">0</span>
+            </button>
+            <button class="slider-item slider-subitem" type="button" data-nav="acc_panel">
+              <span class="slider-item-left"><span class="slider-item-text">ACC PANEL</span></span>
+              <span class="slider-badge warn hidden" id="nav-badge-acc-panel">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="tidak_terdaftar">
-              <span class="slider-item-left"><span class="slider-item-icon">!</span><span class="slider-item-text">Tidak Terdaftar</span></span>
-              <span class="slider-badge danger" id="nav-badge-tidak">0</span>
+              <span class="slider-item-left"><span class="slider-item-text">TIDAK TERDAFTAR</span></span>
+              <span class="slider-badge danger hidden" id="nav-badge-tidak">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="laporan">
-              <span class="slider-item-left"><span class="slider-item-icon">📄</span><span class="slider-item-text">Laporan SO</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">LAPORAN SO</span></span>
             </button>
           </div>
           <button id="btn-sj-menu" class="slider-item expanded" type="button" aria-expanded="true">
@@ -2123,51 +2390,57 @@
           <div id="sj-submenu" class="slider-sublist">
             <button class="slider-item slider-subitem" type="button" data-nav="sj_tsn">
               <span class="slider-item-left"><span class="slider-item-text">TSN</span></span>
+              <span class="slider-badge hidden" id="nav-badge-sj-tsn">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_mob">
               <span class="slider-item-left"><span class="slider-item-text">MOB</span></span>
+              <span class="slider-badge hidden" id="nav-badge-sj-mob">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_tsp">
               <span class="slider-item-left"><span class="slider-item-text">TSP</span></span>
+              <span class="slider-badge hidden" id="nav-badge-sj-tsp">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_trade_in">
-              <span class="slider-item-left"><span class="slider-item-text">Trade In</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">TRADE IN</span></span>
+              <span class="slider-badge hidden" id="nav-badge-sj-trade-in">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_acc_panel">
-              <span class="slider-item-left"><span class="slider-item-text">Acc Panel</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">ACC PANEL</span></span>
+              <span class="slider-badge warn hidden" id="nav-badge-sj-acc-panel">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_grade_bs">
-              <span class="slider-item-left"><span class="slider-item-text">Grade BS</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">GRADE BS</span></span>
+              <span class="slider-badge warn hidden" id="nav-badge-sj-grade-bs">0</span>
             </button>
           </div>
         </div>
 
-        <button id="btn-teknisi-menu" class="slider-item expanded" type="button" aria-expanded="true">
+        <button id="btn-teknisi-menu" class="slider-item" type="button" aria-expanded="false">
           <span class="slider-item-left"><span class="slider-item-icon">🛠</span><span class="slider-item-text">TEKNISI</span></span>
           <span class="slider-chevron">▾</span>
         </button>
-        <div id="teknisi-submenu" class="slider-sublist">
+        <div id="teknisi-submenu" class="slider-sublist hidden">
           <button class="slider-item slider-subitem" type="button" data-nav="grafik">
-            <span class="slider-item-left"><span class="slider-item-icon">📈</span><span class="slider-item-text">Grafik Teknisi</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">GRAFIK TEKNISI</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="pending">
-            <span class="slider-item-left"><span class="slider-item-icon">📌</span><span class="slider-item-text">Pending</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">PENDING</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="insentif">
-            <span class="slider-item-left"><span class="slider-item-icon">💰</span><span class="slider-item-text">Insentif Teknisi</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">INSENTIF TEKNISI</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="output">
-            <span class="slider-item-left"><span class="slider-item-icon">📊</span><span class="slider-item-text">Output Teknisi</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">OUTPUT TEKNISI</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="notifikasi">
-            <span class="slider-item-left"><span class="slider-item-icon">🔔</span><span class="slider-item-text">Notifikasi</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">NOTIFIKASI</span></span>
             <span class="slider-badge warn" id="nav-badge-notif">0</span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="absen">
-            <span class="slider-item-left"><span class="slider-item-icon">🗓</span><span class="slider-item-text">Absen Teknisi</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">ABSEN TEKNISI</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="link">
-            <span class="slider-item-left"><span class="slider-item-icon">🔗</span><span class="slider-item-text">Link Form (Teknisi/CS)</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">LINK FORM (TEKNISI/CS)</span></span>
           </button>
         </div>
       </nav>
@@ -2325,8 +2598,20 @@
               </select>
               <button id="mob-btn-cetak-sj" class="btn btn-primary btn-sm" type="button">🚚 Cetak SJ MOB</button>
             </div>
-            <div id="mob-loading" class="hidden" style="padding:20px;text-align:center;"><span class="spinner"></span> Memuat data FIN RTR...</div>
+            <div id="mob-loading" class="hidden" style="padding:20px;text-align:center;"><span class="spinner"></span> Memuat data MOB...</div>
             <div id="mob-items" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- SUBPAGE: ACC PANEL (PANEL PECAH) -->
+        <section id="page-acc-panel" class="hidden">
+          <div class="card">
+            <div class="search-bar" style="align-items:center;">
+              <input id="acc-search" class="input" type="search" placeholder="Cari Type, No Seri, Pemilik, SCL..." />
+              <span class="pill pill-amber" id="acc-list-count">0 item</span>
+              <button id="acc-btn-open-form" class="btn btn-primary btn-sm" type="button">📋 Form ACC Panel</button>
+            </div>
+            <div id="acc-items" class="item-list"></div>
           </div>
         </section>
 
@@ -2444,6 +2729,53 @@
                 <span style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Daftar Barang (<span id="sj-item-count">0</span>)</span>
               </div>
               <div id="sj-items-list"></div>
+            </div>
+
+            <div id="sj-acc-panel-extra" class="acc-extra-panel hidden">
+              <div class="sj-grid">
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="acc-analisa">ANALISA SERVICE</label>
+                  <textarea id="acc-analisa" class="input" rows="2" style="resize:vertical;"></textarea>
+                </div>
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="acc-note">NOTE (OPSIONAL)</label>
+                  <textarea id="acc-note" class="input" rows="2" style="resize:vertical;" placeholder="Catatan tambahan..."></textarea>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
+                <span style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Lampiran Foto Panel Pecah (Halaman 2 PDF)</span>
+                <button id="acc-btn-clear-all-pics" class="btn btn-outline btn-sm" type="button" style="color:var(--danger);border-color:#fecaca;">Hapus Semua Foto</button>
+              </div>
+              <div class="acc-pics-editor">
+                <div class="acc-pic-ctrl">
+                  <img id="acc-pic-prev-1" class="acc-pic-thumb hidden" alt="PIC 1" />
+                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 1</div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="1">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="1" title="Hapus PIC 1">✕</button>
+                  <input id="acc-pic-input-1" type="file" accept="image/*" class="hidden" />
+                </div>
+                <div class="acc-pic-ctrl">
+                  <img id="acc-pic-prev-2" class="acc-pic-thumb hidden" alt="PIC 2" />
+                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 2</div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="2">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="2" title="Hapus PIC 2">✕</button>
+                  <input id="acc-pic-input-2" type="file" accept="image/*" class="hidden" />
+                </div>
+                <div class="acc-pic-ctrl">
+                  <img id="acc-pic-prev-3" class="acc-pic-thumb hidden" alt="PIC 3" />
+                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 3</div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="3">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="3" title="Hapus PIC 3">✕</button>
+                  <input id="acc-pic-input-3" type="file" accept="image/*" class="hidden" />
+                </div>
+                <div class="acc-pic-ctrl">
+                  <img id="acc-pic-prev-4" class="acc-pic-thumb hidden" alt="PIC 4" />
+                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 4</div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="4">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="4" title="Hapus PIC 4">✕</button>
+                  <input id="acc-pic-input-4" type="file" accept="image/*" class="hidden" />
+                </div>
+              </div>
             </div>
 
             <div class="btn-row" style="margin-top:10px;">
@@ -2689,6 +3021,7 @@
           <option value="TSN">TSN</option>
           <option value="MOB">MOB</option>
           <option value="GRADE">GRADE</option>
+          <option value="ACC PANEL">ACC PANEL</option>
         </select>
         <button id="sj-hist-refresh" class="btn btn-soft btn-sm" type="button">Refresh</button>
       </div>
@@ -2887,6 +3220,7 @@
         ttdGradeConfig: 'scaner_ttd_grade_config_v1'
       };
       const NO_SURAT_SHEET_ID = '1ApCUWcIiwDfpT4mO5f62lXzvo8rX3dFEbHvq_L_3ZRs';
+      const TSN_DATA_SHEET_ID = '1zV-Oc6YyVbfMb_N-TvsBW9_A8XFOwLS5n5EXnWxDvUs';
       const DEFAULT_NO_SURAT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxy_NOfFpLJrWBEeTNkNnFzvzNOQINFs0dBT_n3_S34yz4SlYC7XH3anjh8LEVI1azQnA/exec';
       const SJ_DRIVE_FOLDER_ID = '1MXmh8-CgF8Ndfrl9E1vw9KbobAvS7xxg';
       const DEFAULT_SJ_WA_TARGET = '6282216415215';
@@ -2914,6 +3248,7 @@
         scanListData: [],
         tsnListData: [],
         mobListData: [],
+        accListData: [],
         tdListData: [],
         tdSelectedOriginalSeri: '',
         tdFormSource: 'td',
@@ -2923,6 +3258,9 @@
         sjSudahList: [],
         sjMobAllList: [],
         sjGradeAllList: [],
+        accPics: { 1: '', 2: '', 3: '', 4: '' },
+        accAnalisa: 'Belum di ketahui pasti penyebab panel pecah, karena dus masih baik. Kemungkinan besar dari proses Handling',
+        accNote: '',
         sjHistoryData: [],
         sjPickSelected: new Set(),
         berandaModule: 'grafik',
@@ -3802,7 +4140,7 @@
         $('btn-slider-settings').classList.toggle('hidden', !isSoAdmin);
         $('modal-settings').classList.add('hidden');
         $('slider-group-so').classList.remove('hidden');
-        $('nav-scan-label').textContent = 'Menu Scan';
+        $('nav-scan-label').textContent = 'MENU SCAN';
         $('bm-pending-scope').value = 'user';
 
         populateTeknisiSelect();
@@ -3838,7 +4176,7 @@
       // NAVIGATION
       // =========================================================
       const PAGE_IDS = [
-        'page-home', 'page-scan-list', 'page-tukar-seri', 'page-mob',
+        'page-home', 'page-scan-list', 'page-tukar-seri', 'page-mob', 'page-acc-panel',
         'page-tidak-terdaftar', 'page-laporan', 'page-surat-jalan', 'page-beranda-module'
       ];
 
@@ -3846,7 +4184,7 @@
         PAGE_IDS.forEach((p) => $(p).classList.toggle('hidden', p !== id));
       }
 
-      const SO_SUBMENU_KEYS = new Set(['home', 'sudah_scan', 'belum_scan', 'tukar_seri', 'mob', 'tidak_terdaftar', 'laporan']);
+      const SO_SUBMENU_KEYS = new Set(['home', 'sudah_scan', 'belum_scan', 'tukar_seri', 'mob', 'acc_panel', 'tidak_terdaftar', 'laporan']);
       const TEKNISI_SUBMENU_KEYS = new Set(['grafik', 'pending', 'insentif', 'output', 'notifikasi', 'absen', 'link']);
 
       function setSubmenuOpen(btnId, subId, forceOpen) {
@@ -3880,6 +4218,8 @@
           openTukarSeri();
         } else if (target === 'mob') {
           openMobList();
+        } else if (target === 'acc_panel') {
+          openAccPanelList();
         } else if (target === 'tidak_terdaftar') {
           openTidakTerdaftar();
         } else if (target === 'laporan') {
@@ -3894,29 +4234,71 @@
       // =========================================================
       // DASHBOARD STATS, UPDATE & NOTIF COUNT
       // =========================================================
+      function setSjSliderBadge(id, count) {
+        const el = $(id);
+        if (!el) return;
+        const n = Math.max(0, Number(count) || 0);
+        el.textContent = n;
+        el.classList.toggle('hidden', n <= 0);
+      }
+
       async function loadDashboardStats() {
         try {
-          const [dashRes, mobRes] = await Promise.allSettled([
+          const [dashRes, lapRes, finTsnRes] = await Promise.allSettled([
             apiGet(API_SCANER, { mode: 'hitung_dashboard' }),
-            fetchFinRtrItems()
+            apiGet(API_SCANER, { mode: 'ambil_laporan' }),
+            apiGet(API_SCANER, { mode: 'ambil_fin_tsn' })
           ]);
+          let tsn = 0;
           if (dashRes.status === 'fulfilled') {
             const data = safeJsonParse(dashRes.value, {});
             const sudah = data?.sudah_scan ?? 0;
             const belum = data?.belum_scan ?? 0;
-            const tsn = data?.tukar_no_seri ?? 0;
+            tsn = data?.tukar_no_seri ?? 0;
             const tidak = data?.tidak_terdaftar ?? 0;
 
-            $('nav-badge-sudah').textContent = sudah;
-            $('nav-badge-belum').textContent = belum;
-            $('nav-badge-tsn').textContent = tsn;
-            $('nav-badge-tidak').textContent = tidak;
+            setSjSliderBadge('nav-badge-sudah', sudah);
+            setSjSliderBadge('nav-badge-belum', belum);
+            setSjSliderBadge('nav-badge-tsn', tsn);
+            setSjSliderBadge('nav-badge-tidak', tidak);
           } else {
             throw dashRes.reason;
           }
-          if (mobRes.status === 'fulfilled' && Array.isArray(mobRes.value)) {
-            $('nav-badge-mob').textContent = mobRes.value.length;
-          }
+
+          const lapRows = (lapRes.status === 'fulfilled' && typeof lapRes.value === 'string')
+            ? parseLaporanRowsHtml(lapRes.value)
+            : [];
+          const mobRows = lapRows.filter((r) => String(r.ket || '').trim().toUpperCase() === 'FIN RTR');
+          const accRows = lapRows.filter((r) => {
+            const k = String(r.ket || '').trim().toUpperCase();
+            return k.startsWith('TGG') || k.includes('PANEL PECAH');
+          });
+          const finTsnArr = (finTsnRes.status === 'fulfilled') ? safeJsonParse(finTsnRes.value, []) : [];
+          const gradeSet = new Set();
+          (Array.isArray(finTsnArr) ? finTsnArr : []).forEach((it) => {
+            const s = String(it.no_seri || '').trim().toUpperCase();
+            if (s) gradeSet.add(s);
+          });
+          lapRows.forEach((r) => {
+            const k = String(r.ket || '').trim().toUpperCase();
+            const s = String(r.no_seri || '').trim().toUpperCase();
+            if (s && (k === 'FIN TSN' || k === 'FIN RTR')) gradeSet.add(s);
+          });
+
+          const mobCount = mobRows.length;
+          const accCount = accRows.length;
+          const tsnCount = Math.max(Number(tsn) || 0, Array.isArray(finTsnArr) ? finTsnArr.length : 0);
+          const gradeCount = gradeSet.size;
+
+          setSjSliderBadge('nav-badge-mob', mobCount);
+          setSjSliderBadge('nav-badge-acc-panel', accCount);
+
+          setSjSliderBadge('nav-badge-sj-tsn', tsnCount);
+          setSjSliderBadge('nav-badge-sj-mob', mobCount);
+          setSjSliderBadge('nav-badge-sj-tsp', 0);
+          setSjSliderBadge('nav-badge-sj-trade-in', 0);
+          setSjSliderBadge('nav-badge-sj-acc-panel', accCount);
+          setSjSliderBadge('nav-badge-sj-grade-bs', gradeCount);
         } catch (err) {
           toast('Gagal memuat ringkasan dashboard: ' + err.message, 'error');
         }
@@ -4703,7 +5085,7 @@
       async function openMobList() {
         state.currentPage = 'mob';
         showSection('page-mob');
-        $('topbar-subtitle').textContent = 'Daftar Barang MOB (FIN RTR)';
+        $('topbar-subtitle').textContent = 'Daftar Barang MOB';
         $('mob-search').value = '';
         await loadMobList();
       }
@@ -4711,11 +5093,12 @@
       async function loadMobList() {
         const listEl = $('mob-items');
         listEl.innerHTML = '';
-        showLoader('Memuat data FIN RTR...');
+        showLoader('Memuat data MOB...');
         try {
           const items = await fetchFinRtrItems();
           state.mobListData = items;
-          $('nav-badge-mob').textContent = items.length;
+          setSjSliderBadge('nav-badge-mob', items.length);
+          setSjSliderBadge('nav-badge-sj-mob', items.length);
           const prevPemilik = $('mob-pemilik-filter').value;
           populatePemilikSelect($('mob-pemilik-filter'), items, '-- Semua Nama Toko (Pemilik) --', prevPemilik);
           renderMobList();
@@ -4727,7 +5110,7 @@
       }
 
       function showMobItemDetail(item) {
-        $('row-detail-title').textContent = 'Detail Barang MOB (FIN RTR)';
+        $('row-detail-title').textContent = 'Detail Barang MOB';
         const fields = [
           ['NO SERI', item.no_seri || '-'],
           ['TYPE', item.type || '-'],
@@ -4772,7 +5155,7 @@
         const listEl = $('mob-items');
         listEl.innerHTML = '';
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Tidak ada data barang FIN RTR.</div>';
+          listEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Tidak ada data barang MOB.</div>';
           return;
         }
         filtered.forEach((item) => {
@@ -4783,7 +5166,7 @@
               <div class="item-type">${escapeHtml(item.type || '-')}</div>
               <div class="item-seri mono">${escapeHtml(item.no_seri || '-')}</div>
               <div class="item-meta">🏪 <strong>${escapeHtml(item.pemilik || '-')}</strong> · ${escapeHtml(item.layanan || '-')} · ${escapeHtml(item.status || '-')}</div>
-              <div style="margin-top:4px;"><span class="pill pill-amber">${escapeHtml(item.ket || 'FIN RTR')}</span></div>
+              <div style="margin-top:4px;"><span class="pill pill-amber">${escapeHtml(item.ket || 'MOB')}</span></div>
             </div>
             <button type="button" class="btn btn-soft btn-sm mob-btn-card-sj" style="flex-shrink:0;" title="Cetak SJ MOB Toko Ini">🚚 SJ</button>
           `;
@@ -4793,6 +5176,148 @@
             openSuratJalan('sj_mob', { pemilik: item.pemilik || '' });
           });
           card.addEventListener('click', () => showMobItemDetail(item));
+          listEl.appendChild(card);
+        });
+      }
+
+      // =========================================================
+      // ACC PANEL (PANEL PECAH - DATA & FORM POTONG BUDGET)
+      // =========================================================
+      async function fetchPanelPecahItems() {
+        const [lapRes, orderMapRes, sheetExtraRes] = await Promise.allSettled([
+          apiGet(API_SCANER, { mode: 'ambil_laporan' }),
+          buildPendingOrderInfoMap(),
+          fetchTsnSheetExtraMap()
+        ]);
+        const pendingMap = orderMapRes.status === 'fulfilled' ? orderMapRes.value : new Map();
+        const sheetExtraMap = sheetExtraRes.status === 'fulfilled' ? sheetExtraRes.value : new Map();
+        const rawRows = (lapRes.status === 'fulfilled' && typeof lapRes.value === 'string')
+          ? parseLaporanRowsHtml(lapRes.value)
+          : [];
+        const matched = rawRows.filter((r) => {
+          const k = String(r.ket || '').trim().toUpperCase();
+          return k.startsWith('TGG') || k.includes('PANEL PECAH');
+        });
+        const cleanVal = (v) => {
+          const s = String(v || '').trim();
+          return (!s || s === '-') ? '' : s;
+        };
+        return matched.map((r) => {
+          const seri = String(r.no_seri || '').trim();
+          const key = seri.toUpperCase();
+          const pend = pendingMap.get(key) || {};
+          const sht = sheetExtraMap.get(key) || {};
+          const cabang = ($('sj-cabang')?.value || 'TSM').trim().toUpperCase() || 'TSM';
+          return {
+            no_seri: seri,
+            type: r.type || '',
+            pemilik: cleanVal(r.pemilik) || cleanVal(pend.pemilik) || '',
+            layanan: r.layanan || '',
+            status: r.status || '',
+            ket: r.ket || '',
+            hasil_scan: r.hasil_scan || '',
+            tglOs: pend.tglOs || sht.tglOs || '',
+            scl: pend.scl || '',
+            statusToko: 'STOK TOKO',
+            kota: cabang === 'TSM' ? 'KOTA TASIKMALAYA' : cabang,
+            kelengkapan: 'LENGKAP',
+            kondisiDus: 'BAIK',
+            kondisiUnit: 'PANEL PECAH',
+            acc: 'V',
+            tdkGaransi: ''
+          };
+        });
+      }
+
+      async function openAccPanelList() {
+        state.currentPage = 'acc_panel';
+        showSection('page-acc-panel');
+        $('topbar-subtitle').textContent = 'Data Panel Pecah (ACC PANEL)';
+        $('acc-search').value = '';
+        await loadAccPanelList();
+      }
+
+      async function loadAccPanelList() {
+        const listEl = $('acc-items');
+        listEl.innerHTML = '';
+        showLoader('Memuat data Panel Pecah...');
+        try {
+          const items = await fetchPanelPecahItems();
+          state.accListData = items;
+          setSjSliderBadge('nav-badge-acc-panel', items.length);
+          setSjSliderBadge('nav-badge-sj-acc-panel', items.length);
+          renderAccPanelList();
+        } catch (err) {
+          listEl.innerHTML = `<div class="notice-banner">Gagal memuat data Panel Pecah: ${escapeHtml(err.message)}</div>`;
+        } finally {
+          hideLoader();
+        }
+      }
+
+      function showAccPanelDetail(item) {
+        $('row-detail-title').textContent = 'Detail Panel Pecah (ACC Panel)';
+        const fields = [
+          ['TGL. OS', item.tglOs || '-'],
+          ['NO. OS / SCL', item.scl || '-'],
+          ['NO SERI', item.no_seri || '-'],
+          ['TYPE', item.type || '-'],
+          ['NAMA PEMILIK', item.pemilik || '-'],
+          ['STATUS', item.status || '-'],
+          ['KETERANGAN', item.ket || '-']
+        ];
+        $('row-detail-list').innerHTML = fields.map(([k, v]) => `
+          <div class="kv-row">
+            <span class="kv-label">${escapeHtml(k)}</span><span>:</span>
+            <span class="kv-val">${escapeHtml(v)}</span>
+          </div>
+        `).join('') + `
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="acc-detail-form-btn" class="btn btn-primary" style="flex:1;" type="button">📋 Buka Form ACC Panel</button>
+          </div>
+        `;
+        const formBtn = $('acc-detail-form-btn');
+        if (formBtn) {
+          formBtn.addEventListener('click', () => {
+            closeModalEl($('modal-row-detail'));
+            setActiveNav('sj_acc_panel');
+            openSuratJalan('sj_acc_panel');
+          });
+        }
+        $('modal-row-detail').classList.remove('hidden');
+        armModalTrap();
+      }
+
+      function renderAccPanelList() {
+        const q = ($('acc-search').value || '').trim().toLowerCase();
+        const filtered = state.accListData.filter((it) => {
+          if (!q) return true;
+          return [it.type, it.no_seri, it.pemilik, it.scl, it.ket, it.tglOs].some((v) => String(v || '').toLowerCase().includes(q));
+        });
+        $('acc-list-count').textContent = `${filtered.length} item`;
+        const listEl = $('acc-items');
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Tidak ada data barang Panel Pecah (TGG).</div>';
+          return;
+        }
+        filtered.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-main">
+              <div class="item-type">${escapeHtml(item.type || '-')}</div>
+              <div class="item-seri mono">${escapeHtml(item.no_seri || '-')}${item.scl ? ` · ${escapeHtml(item.scl)}` : ''}</div>
+              <div class="item-meta">🏪 <strong>${escapeHtml(item.pemilik || '-')}</strong>${item.tglOs ? ` · ${escapeHtml(item.tglOs)}` : ''}</div>
+              <div style="margin-top:4px;"><span class="pill pill-amber">${escapeHtml(item.ket || 'PANEL PECAH')}</span></div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm acc-btn-card-form" style="flex-shrink:0;" title="Buka Form ACC Panel">📋 Form</button>
+          `;
+          card.querySelector('.acc-btn-card-form').addEventListener('click', (e) => {
+            e.stopPropagation();
+            setActiveNav('sj_acc_panel');
+            openSuratJalan('sj_acc_panel');
+          });
+          card.addEventListener('click', () => showAccPanelDetail(item));
           listEl.appendChild(card);
         });
       }
@@ -5305,7 +5830,8 @@
       }
 
       async function syncLatestSrvNoSurat() {
-        return syncLatestSuratNo(state.currentPage === 'sj_grade_bs' ? 'INT' : 'SRV');
+        const isInt = (state.currentPage === 'sj_grade_bs' || state.currentPage === 'sj_acc_panel');
+        return syncLatestSuratNo(isInt ? 'INT' : 'SRV');
       }
 
       function saveSjPrefs() {
@@ -5324,9 +5850,9 @@
         populateSjTxSelect();
         const prefs = safeJsonParse(localStorage.getItem(SJ_PREFS_KEY) || '', null);
         const isMob = (subKey === 'sj_mob');
-        const isGrade = (subKey === 'sj_grade_bs');
+        const isInt = (subKey === 'sj_grade_bs' || subKey === 'sj_acc_panel');
         const site = prefs?.cabang || 'TSM';
-        $('sj-no').value = formatSuratNoByTrack(1, isGrade ? 'INT' : 'SRV', site, new Date());
+        $('sj-no').value = formatSuratNoByTrack(1, isInt ? 'INT' : 'SRV', site, new Date());
         $('sj-tgl').value = getTodayDisplayDate();
         $('sj-tujuan').value = prefs?.tujuan || '(Kepala Gudang)';
         $('sj-cabang').value = site;
@@ -5337,14 +5863,16 @@
         $('sj-picker-card').classList.add('hidden');
       }
 
-      function syncSjPrintOrientation() {
+      function syncSjPrintOrientation(isLandscape = false) {
         let styleEl = document.getElementById('sj-dynamic-print-style');
         if (!styleEl) {
           styleEl = document.createElement('style');
           styleEl.id = 'sj-dynamic-print-style';
           document.head.appendChild(styleEl);
         }
-        styleEl.textContent = '@media print { @page { size: A4 portrait; margin: 0mm; } }';
+        styleEl.textContent = isLandscape
+          ? '@media print { @page { size: A4 landscape; margin: 0mm; } }'
+          : '@media print { @page { size: A4 portrait; margin: 0mm; } }';
       }
 
       const SJ_SUBMENU_LABELS = {
@@ -5355,6 +5883,17 @@
         sj_acc_panel: 'ACC PANEL',
         sj_grade_bs: 'GRADE BS'
       };
+
+      function renderAccPicControls() {
+        for (let s = 1; s <= 4; s++) {
+          const prev = $(`acc-pic-prev-${s}`);
+          const src = state.accPics[s] || '';
+          if (prev) {
+            prev.src = src || '';
+            prev.classList.toggle('hidden', !src);
+          }
+        }
+      }
 
       async function openSuratJalan(subKey = 'sj_tsn', opts = {}) {
         const label = SJ_SUBMENU_LABELS[subKey] || 'TSN';
@@ -5368,9 +5907,10 @@
         const isTsn = (subKey === 'sj_tsn');
         const isMob = (subKey === 'sj_mob');
         const isGrade = (subKey === 'sj_grade_bs');
-        syncSjPrintOrientation(isGrade);
+        const isAccPanel = (subKey === 'sj_acc_panel');
+        syncSjPrintOrientation(isAccPanel);
 
-        if (!isTsn && !isMob && !isGrade) {
+        if (!isTsn && !isMob && !isGrade && !isAccPanel) {
           $('sj-tsn-panel').classList.add('hidden');
           $('sj-coming-soon').classList.remove('hidden');
           $('sj-cs-title').textContent = `Cetak Surat Jalan — ${label}`;
@@ -5380,27 +5920,39 @@
 
         $('sj-coming-soon').classList.add('hidden');
         $('sj-tsn-panel').classList.remove('hidden');
-        $('sj-panel-title').textContent = isGrade
-          ? '📋 Form GRADE — Pemeriksaan Barang Cacat'
-          : (isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)');
-        $('sj-btn-load-tsn').textContent = isGrade
-          ? 'Muat Data GRADE'
-          : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri');
-        $('sj-pick-title').textContent = isGrade
-          ? 'Pilih Barang GRADE (Gabungan FIN TSN & FIN RTR)'
-          : (isMob ? 'Pilih Barang MOB (FIN RTR)' : 'Pilih Barang dari Tukar No Seri');
+        $('sj-panel-title').textContent = isAccPanel
+          ? '🧩 Form ACC PANEL — Pemeriksaan Panel Pecah'
+          : (isGrade ? '📋 Form GRADE — Pemeriksaan Barang Cacat' : (isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)'));
+        $('sj-btn-load-tsn').textContent = isAccPanel
+          ? 'Muat Panel Pecah'
+          : (isGrade ? 'Muat Data GRADE' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri'));
+        $('sj-pick-title').textContent = isAccPanel
+          ? 'Pilih Barang Panel Pecah'
+          : (isGrade ? 'Pilih Barang GRADE' : (isMob ? 'Pilih Barang MOB' : 'Pilih Barang dari Tukar No Seri'));
         $('sj-mob-pemilik-wrap').classList.toggle('hidden', !isMob);
+        $('sj-acc-panel-extra').classList.toggle('hidden', !isAccPanel);
         ['sj-tujuan-wrap', 'sj-dibuat-wrap', 'sj-disetujui-wrap', 'sj-tx-wrap'].forEach((id) => {
           const el = $(id);
-          if (el) el.classList.toggle('hidden', isGrade);
+          if (el) el.classList.toggle('hidden', isGrade || isAccPanel);
         });
         setSjMetaFieldsVisible(false);
         setSjFormPreviewVisible(false);
 
         loadSjDefaults(subKey);
+        if (isAccPanel) {
+          $('acc-analisa').value = state.accAnalisa || '';
+          $('acc-note').value = state.accNote || '';
+          renderAccPicControls();
+        }
         renderSjItems();
         renderSjPreview();
-        if (isGrade) {
+        if (isAccPanel) {
+          await Promise.all([
+            loadSjAccPanelData(true, false),
+            syncLatestSuratNo('INT'),
+            fetchTtdConfigFromSheet().then(renderSjPreview).catch(() => {})
+          ]);
+        } else if (isGrade) {
           await Promise.all([
             loadSjGradeData(true, false),
             syncLatestSuratNo('INT'),
@@ -5409,12 +5961,14 @@
         } else if (isMob) {
           await Promise.all([
             loadSjMobData(true, opts.pemilik || '', false),
-            syncLatestSuratNo('SRV')
+            syncLatestSuratNo('SRV'),
+            fetchTtdConfigFromSheet().then(renderSjPreview).catch(() => {})
           ]);
         } else {
           await Promise.all([
             loadSjTukarSeri(true, true),
-            syncLatestSuratNo('SRV')
+            syncLatestSuratNo('SRV'),
+            fetchTtdConfigFromSheet().then(renderSjPreview).catch(() => {})
           ]);
         }
       }
@@ -5444,8 +5998,9 @@
         wrap.innerHTML = '';
         const isMob = (state.currentPage === 'sj_mob');
         const isGrade = (state.currentPage === 'sj_grade_bs');
+        const isAccPanel = (state.currentPage === 'sj_acc_panel');
         if (state.sjItems.length === 0) {
-          const loadLabel = isGrade ? 'Muat Data GRADE' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri');
+          const loadLabel = isAccPanel ? 'Muat Panel Pecah' : (isGrade ? 'Muat Data GRADE' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri'));
           const hint = isMob ? 'Pilih <strong>Nama Toko (Pemilik)</strong>, atau klik ' : 'Klik ';
           wrap.innerHTML = `<div style="text-align:center;padding:14px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-muted);font-size:12px;">Belum ada barang. ${hint}<strong>${loadLabel}</strong> atau <strong>+ Baris Manual</strong>.</div>`;
           return;
@@ -5453,7 +6008,35 @@
         state.sjItems.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'sj-item-card';
-          if (isGrade) {
+          if (isAccPanel) {
+            card.innerHTML = `
+              <div class="acc-item-grid">
+                <input class="input" data-f="tglOs" type="text" placeholder="Tgl OS" value="${escapeHtml(item.tglOs || '')}" />
+                <input class="input mono" data-f="scl" type="text" placeholder="No. OS (SCL)" value="${escapeHtml(item.scl || '')}" />
+                <input class="input" data-f="typeKeluar" type="text" placeholder="Type Barang" value="${escapeHtml(item.typeKeluar || '')}" />
+                <input class="input mono" data-f="seri" type="text" placeholder="No. Seri" value="${escapeHtml(item.seri || '')}" />
+                <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
+              </div>
+              <div class="acc-item-grid-row2">
+                <input class="input" data-f="statusToko" type="text" placeholder="Status (STOK TOKO)" value="${escapeHtml(item.statusToko || 'STOK TOKO')}" />
+                <input class="input" data-f="pemilik" type="text" placeholder="Nama Pemilik / Toko" value="${escapeHtml(item.pemilik || '')}" />
+                <input class="input" data-f="kota" type="text" placeholder="Kota" value="${escapeHtml(item.kota || '')}" />
+                <input class="input" data-f="kelengkapan" type="text" placeholder="Kelengkapan" value="${escapeHtml(item.kelengkapan || 'LENGKAP')}" />
+              </div>
+              <div class="acc-item-grid-row3">
+                <input class="input" data-f="kondisiDus" type="text" placeholder="Kondisi Dus" value="${escapeHtml(item.kondisiDus || 'BAIK')}" />
+                <input class="input" data-f="kondisiUnit" type="text" placeholder="Kondisi Unit" value="${escapeHtml(item.kondisiUnit || 'PANEL PECAH')}" />
+                <input class="input" data-f="acc" type="text" placeholder="ACC" style="text-align:center;font-weight:700;" value="${escapeHtml(item.acc ?? 'V')}" />
+                <input class="input" data-f="tdkGaransi" type="text" placeholder="Tdk Grs" style="text-align:center;" value="${escapeHtml(item.tdkGaransi || '')}" />
+              </div>
+            `;
+            card.querySelectorAll('input[data-f]').forEach((inp) => {
+              inp.addEventListener('input', () => {
+                state.sjItems[idx][inp.dataset.f] = inp.value;
+                renderSjPreview();
+              });
+            });
+          } else if (isGrade) {
             card.innerHTML = `
               <div class="grd-item-grid">
                 <input class="input" data-f="tglOs" type="text" placeholder="Tgl OS" value="${escapeHtml(item.tglOs || '')}" />
@@ -5465,7 +6048,6 @@
               <div class="grd-item-grid-row2">
                 <input class="input" data-f="pemilik" type="text" placeholder="Nama Pemilik / Toko" value="${escapeHtml(item.pemilik || '')}" />
                 <input class="input" data-f="keluhan" type="text" placeholder="Keluhan (cth: B BODI PENYOK)" value="${escapeHtml(item.keluhan || '')}" />
-                <input class="input" data-f="ketCacat" type="text" placeholder="Keterangan Cacat" value="${escapeHtml(item.ketCacat || '')}" />
                 <input class="input" data-f="grade" type="text" maxlength="2" placeholder="Grade" style="text-align:center;font-weight:700;" value="${escapeHtml(item.grade || '')}" />
               </div>
             `;
@@ -5478,9 +6060,7 @@
                   state.sjItems[idx].grade = parsed.grade;
                   state.sjItems[idx].ketCacat = parsed.ket;
                   const gInp = card.querySelector('input[data-f="grade"]');
-                  const kInp = card.querySelector('input[data-f="ketCacat"]');
                   if (gInp) gInp.value = parsed.grade;
-                  if (kInp) kInp.value = parsed.ket;
                 }
                 renderSjPreview();
               });
@@ -5523,8 +6103,35 @@
         return '';
       }
 
+      async function resizeImageFileToDataUrl(file, maxDim = 1100, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file foto'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Format gambar tidak valid'));
+            img.onload = () => {
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const cv = document.createElement('canvas');
+              cv.width = w;
+              cv.height = h;
+              const ctx = cv.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(cv.toDataURL('image/jpeg', quality));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       function renderGradePreview() {
         const sheet = $('sj-print-sheet');
+        sheet.classList.remove('is-acc-panel');
         sheet.classList.add('is-grade');
         const no = $('sj-no').value.trim() || '-';
         const tgl = $('sj-tgl').value.trim() || '-';
@@ -5534,16 +6141,18 @@
 
         const rowsHtml = state.sjItems.length
           ? state.sjItems.map((it) => {
-              const parsed = (it.grade || it.ketCacat) ? { grade: it.grade || '', ket: it.ketCacat || '' } : parseGradeAndKeluhan(it.keluhan || '');
+              const parsed = parseGradeAndKeluhan(it.keluhan || '');
+              const ketVal = parsed.ket || it.ketCacat || '';
+              const gradeVal = (it.grade !== undefined && String(it.grade).trim() !== '') ? String(it.grade).trim() : parsed.grade;
               return `
                 <tr>
-                  <td style="text-align:center;">${escapeHtml(it.tglOs || '')}</td>
-                  <td class="mono">${escapeHtml(it.scl || '')}</td>
+                  <td class="grd-col-nowrap" style="text-align:center;">${escapeHtml(it.tglOs || '')}</td>
+                  <td class="mono grd-col-nowrap">${escapeHtml(it.scl || '')}</td>
                   <td>${escapeHtml(it.typeKeluar || '')}</td>
-                  <td class="mono" style="text-align:center;">${escapeHtml(it.seri || '')}</td>
+                  <td class="mono grd-col-nowrap" style="text-align:center;">${escapeHtml(it.seri || '')}</td>
                   <td>${escapeHtml(it.pemilik || '')}</td>
-                  <td>${escapeHtml(parsed.ket)}</td>
-                  <td style="text-align:center;font-weight:700;">${escapeHtml(parsed.grade)}</td>
+                  <td class="grd-col-wrap">${escapeHtml(ketVal)}</td>
+                  <td style="text-align:center;font-weight:700;">${escapeHtml(gradeVal)}</td>
                 </tr>
               `;
             }).join('')
@@ -5600,13 +6209,13 @@
             <table class="grd-table">
               <thead>
                 <tr>
-                  <th style="width:68px;">TGL. OS</th>
-                  <th style="width:108px;">NO. OS</th>
-                  <th style="width:80px;">TYPE</th>
-                  <th style="width:94px;">NO. SERI</th>
-                  <th style="width:126px;">NAMA PEMILIK</th>
+                  <th style="width:66px;">TGL. OS</th>
+                  <th style="width:146px;">NO. OS</th>
+                  <th style="width:82px;">TYPE</th>
+                  <th style="width:98px;">NO. SERI</th>
+                  <th style="width:108px;">NAMA PEMILIK</th>
                   <th>KETERANGAN CACAT</th>
-                  <th style="width:46px;">GRADE</th>
+                  <th style="width:44px;">GRADE</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
@@ -5626,20 +6235,192 @@
         `;
       }
 
+      function renderAccPanelPreview() {
+        const sheet = $('sj-print-sheet');
+        sheet.classList.remove('is-grade');
+        sheet.classList.add('is-acc-panel');
+        const no = $('sj-no').value.trim() || '-';
+        const tgl = $('sj-tgl').value.trim() || '-';
+        const cabang = $('sj-cabang').value.trim().toUpperCase() || 'TSM';
+        const branchLabel = cabang === 'TSM' ? 'TASIKMALAYA' : cabang;
+        const ttd = getTtdGradeConfig();
+        const rows = state.sjItems.slice(0, 4);
+        const analisa = $('acc-analisa')?.value || state.accAnalisa || '';
+        const note = $('acc-note')?.value || state.accNote || '';
+        const stamp = getPrintedTimestamp();
+
+        const rowsHtml = rows.length
+          ? rows.map((it) => `
+              <tr>
+                <td style="text-align:center;white-space:nowrap;">${escapeHtml(it.tglOs || '')}</td>
+                <td class="mono acc-col-scl">${escapeHtml(it.scl || '')}</td>
+                <td>${escapeHtml(it.typeKeluar || '')}</td>
+                <td class="mono" style="text-align:center;white-space:nowrap;">${escapeHtml(it.seri || '')}</td>
+                <td style="text-align:center;">${escapeHtml(it.statusToko || 'STOK TOKO')}</td>
+                <td>${escapeHtml(it.pemilik || '')}</td>
+                <td style="text-align:center;">${escapeHtml(it.kota || '')}</td>
+                <td style="text-align:center;">${escapeHtml(it.kelengkapan || 'LENGKAP')}</td>
+                <td style="text-align:center;">${escapeHtml(it.kondisiDus || 'BAIK')}</td>
+                <td style="text-align:center;">${escapeHtml(it.kondisiUnit || 'PANEL PECAH')}</td>
+                <td style="text-align:center;font-weight:700;">${escapeHtml(it.acc ?? 'V')}</td>
+                <td style="text-align:center;font-weight:700;">${escapeHtml(it.tdkGaransi || '')}</td>
+              </tr>
+            `).join('')
+          : '<tr class="grd-empty-row"><td colspan="12">Belum ada data</td></tr>';
+
+        const sigCellHtml = (title, sigUrl, name, role) => `
+          <div class="grd-sig-box">
+            <div class="grd-sig-label">${escapeHtml(title)}</div>
+            <div class="grd-sig-space">${sigUrl ? `<img class="grd-sig-img" src="${escapeHtml(sigUrl)}" alt="TTD ${escapeHtml(name)}" />` : ''}</div>
+            <div class="grd-sig-name">${escapeHtml(name || '-')}</div>
+            <div class="grd-sig-role">${escapeHtml(role || '')}</div>
+          </div>
+        `;
+
+        const picSlotHtml = (slot) => {
+          const item = rows[slot - 1];
+          const cap = item ? [item.typeKeluar, item.seri].filter(Boolean).join(' / ') : '';
+          const src = state.accPics[slot] || '';
+          return `
+            <div class="acc-photo-card">
+              <div class="acc-photo-slot" data-acc-slot="${slot}" title="Klik untuk upload Foto Panel #${slot}">
+                <span class="acc-photo-badge">PIC ${slot}</span>
+                ${src
+                  ? `<img src="${escapeHtml(src)}" alt="Foto Panel ${slot}" />`
+                  : `<div class="acc-photo-empty">Foto Panel #${slot} (klik untuk upload)</div>`}
+              </div>
+              ${cap ? `<div class="acc-photo-cap">${escapeHtml(cap)}</div>` : ''}
+            </div>
+          `;
+        };
+
+        sheet.innerHTML = `
+          <div class="acc-pages-stack">
+            <div class="acc-page acc-p1">
+              <div class="acc-page-label no-print">Halaman 1 — Surat ACC Panel (A4 Landscape)</div>
+              <div class="grd-brand-row">
+                <div class="grd-skm-wordmark">PT. SARANA KENCANA MULYA</div>
+                <div class="grd-poly-wordmark">POLYTRON</div>
+              </div>
+              <div class="grd-office-head">
+                <div>
+                  <strong>${escapeHtml(branchLabel)} OFFICE :</strong>
+                  Jl.I.R.H. Juanda NO.29<br />
+                  Bungursari<br />
+                  Kota Tasikmalaya<br />
+                  Jawa Barat
+                </div>
+                <div>
+                  <strong>HEAD OFFICE :</strong>
+                  JL.KHR Asnawi, P.O.Box 185<br />
+                  Kudus, Indonesia<br />
+                  Phone : (0291) 433255, 433266<br />
+                  Fax : (0291) 431001, 431030
+                </div>
+              </div>
+              <table class="grd-meta-kv">
+                <tr>
+                  <td style="width:94px;">No surat</td>
+                  <td style="width:12px;text-align:center;">:</td>
+                  <td class="mono" style="font-weight:700;">${escapeHtml(no)}</td>
+                </tr>
+                <tr>
+                  <td>Tanggal</td>
+                  <td style="text-align:center;">:</td>
+                  <td style="font-weight:700;">${escapeHtml(tgl)}</td>
+                </tr>
+              </table>
+              <div class="grd-banner">FORM PEMERIKSAAN PANEL PECAH UNTUK POTONG BUDGET</div>
+              <table class="acc-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2">TGL. OS</th>
+                    <th rowspan="2">NO. OS</th>
+                    <th rowspan="2">TYPE</th>
+                    <th rowspan="2">NO. SERI</th>
+                    <th rowspan="2">STATUS</th>
+                    <th rowspan="2">NAMA PEMILIK</th>
+                    <th rowspan="2">KOTA</th>
+                    <th rowspan="2">KELENGKAPAN</th>
+                    <th colspan="2">KONDISI</th>
+                    <th colspan="2">KEPUTUSAN</th>
+                  </tr>
+                  <tr>
+                    <th>DUS</th>
+                    <th>UNIT</th>
+                    <th>ACC</th>
+                    <th>TDK GARANSI</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+              <div class="acc-notes-grid">
+                <div class="acc-note-box">
+                  <div class="acc-note-title">ANALISA SERVICE</div>
+                  <div class="acc-note-body">${escapeHtml(analisa)}</div>
+                </div>
+                <div class="acc-note-box">
+                  <div class="acc-note-title">NOTE</div>
+                  <div class="acc-note-body">${escapeHtml(note)}</div>
+                </div>
+              </div>
+              <div class="grd-footer">
+                <div class="grd-sig-grid cols-2">
+                  ${sigCellHtml('Dibuat oleh', ttd.sig1, ttd.name1, ttd.role1)}
+                  ${sigCellHtml('Menyetujui', ttd.sig3, ttd.name3, ttd.role3)}
+                </div>
+                <div class="sj-bottom-meta" style="margin-top:6px;">
+                  <div class="sj-printed-at">${escapeHtml(stamp)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-page acc-p2 acc-page-break">
+              <div class="acc-page-label no-print">Halaman 2 — Lampiran Gambar ACC Panel (A4 Landscape)</div>
+              <div class="acc-photo-grid-4">
+                ${picSlotHtml(1)}
+                ${picSlotHtml(2)}
+                ${picSlotHtml(3)}
+                ${picSlotHtml(4)}
+              </div>
+              <div class="sj-bottom-meta" style="margin-top:8px;">
+                <div class="sj-printed-at">${escapeHtml(stamp)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        sheet.querySelectorAll('.acc-photo-slot[data-acc-slot]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const slot = el.getAttribute('data-acc-slot');
+            $(`acc-pic-input-${slot}`)?.click();
+          });
+        });
+      }
+
       function renderSjPreview() {
         if (state.currentPage === 'sj_grade_bs') {
           renderGradePreview();
           return;
         }
-        $('sj-print-sheet').classList.remove('is-grade');
+        if (state.currentPage === 'sj_acc_panel') {
+          renderAccPanelPreview();
+          return;
+        }
+        $('sj-print-sheet').classList.remove('is-grade', 'is-acc-panel');
         const no = $('sj-no').value.trim() || '-';
         const tgl = $('sj-tgl').value.trim() || '-';
         const tujuan = $('sj-tujuan').value.trim() || '(Kepala Gudang)';
         const cabang = $('sj-cabang').value.trim() || 'TSM';
+        const ttd = getTtdGradeConfig();
         const dibuatRaw = $('sj-dibuat').value.trim();
         const disetujuiRaw = $('sj-disetujui').value.trim();
-        const dibuatLabel = (dibuatRaw && dibuatRaw.toUpperCase() !== 'ADM SALES') ? `( ${dibuatRaw} )` : '( …………………………………… )';
-        const disetujuiLabel = (disetujuiRaw && disetujuiRaw.toUpperCase() !== 'KEPALA') ? `( ${disetujuiRaw} )` : '( …………………………………… )';
+        const dibuatLabel = (dibuatRaw && dibuatRaw.toUpperCase() !== 'ADM SALES')
+          ? `( ${dibuatRaw} )`
+          : (ttd.name1 ? `( ${ttd.name1} )` : '( …………………………………… )');
+        const disetujuiLabel = (disetujuiRaw && disetujuiRaw.toUpperCase() !== 'KEPALA')
+          ? `( ${disetujuiRaw} )`
+          : (ttd.name3 ? `( ${ttd.name3} )` : '( …………………………………… )');
         const txIdx = Number($('sj-tx-type').value);
 
         const txRowsHtml = SJ_TX_OPTIONS.map((lbl, idx) => `
@@ -5719,12 +6500,12 @@
               <div class="sj-sign-grid">
                 <div class="sj-sign-box">
                   <div>DIBUAT OLEH</div>
-                  <div class="sj-sign-space"></div>
+                  <div class="sj-sign-space">${ttd.sig1 ? `<img class="sj-sign-img" src="${escapeHtml(ttd.sig1)}" alt="TTD Dibuat Oleh" />` : ''}</div>
                   <div class="sj-sign-role">${escapeHtml(dibuatLabel)}</div>
                 </div>
                 <div class="sj-sign-box">
                   <div>DISETUJUI</div>
-                  <div class="sj-sign-space"></div>
+                  <div class="sj-sign-space">${ttd.sig3 ? `<img class="sj-sign-img" src="${escapeHtml(ttd.sig3)}" alt="TTD Disetujui" />` : ''}</div>
                   <div class="sj-sign-role">${escapeHtml(disetujuiLabel)}</div>
                 </div>
               </div>
@@ -5799,15 +6580,87 @@
         return sclMap;
       }
 
+      function fetchGvizJsonp(sheetId, sheetName) {
+        return new Promise((resolve, reject) => {
+          const cbName = `__gvizCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+          const script = document.createElement('script');
+          let done = false;
+          const cleanup = () => {
+            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+          const timer = setTimeout(() => {
+            if (done) return;
+            done = true;
+            cleanup();
+            reject(new Error('Timeout gviz JSONP'));
+          }, 12000);
+          window[cbName] = (resp) => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(resp);
+          };
+          script.onerror = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error('Gagal load script gviz JSONP'));
+          };
+          const tqx = encodeURIComponent(`out:json;responseHandler:${cbName}`);
+          script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=${tqx}&sheet=${encodeURIComponent(sheetName)}&_ts=${Date.now()}`;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function fetchTsnSheetExtraMap() {
+        const map = new Map();
+        const parseGvizObj = (json) => {
+          const gRows = (json && json.table && json.table.rows) || [];
+          gRows.forEach((tr) => {
+            const c = (tr.c || []).map((cell) => (cell && (cell.f || cell.v)) ? String(cell.f || cell.v).trim() : '');
+            const seri = String(c[0] || '').trim().toUpperCase();
+            if (!seri || seri === 'SERI') return;
+            map.set(seri, {
+              tglOs: String(c[9] || '').trim(),     // Kolom J
+              keluhan: String(c[11] || '').trim()   // Kolom L
+            });
+          });
+        };
+        try {
+          const gvizUrl = `https://docs.google.com/spreadsheets/d/${TSN_DATA_SHEET_ID}/gviz/tq?tqx=out:json&sheet=DATA&_ts=${Date.now()}`;
+          const res = await fetch(gvizUrl, { cache: 'no-store' });
+          if (res.ok) {
+            const raw = await res.text();
+            const json = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+            parseGvizObj(json);
+            if (map.size > 0) return map;
+          }
+        } catch (err) {
+          console.error('[fetchTsnSheetExtraMap fetch]', err);
+        }
+        try {
+          const jsonp = await fetchGvizJsonp(TSN_DATA_SHEET_ID, 'DATA');
+          parseGvizObj(jsonp);
+        } catch (err2) {
+          console.error('[fetchTsnSheetExtraMap jsonp]', err2);
+        }
+        return map;
+      }
+
       async function fetchGradeCombinedItems() {
-        const [gradeRes, tsnRes, lapRes, belumRes, orderMap] = await Promise.allSettled([
+        const [gradeRes, tsnRes, lapRes, belumRes, orderMapRes, sheetExtraRes] = await Promise.allSettled([
           apiGet(API_SCANER, { mode: 'ambil_data_grade' }),
           apiGet(API_SCANER, { mode: 'ambil_fin_tsn' }),
           apiGet(API_SCANER, { mode: 'ambil_laporan' }),
           apiGet(API_SCANER, { mode: 'belum_scan' }),
-          buildPendingOrderInfoMap()
+          buildPendingOrderInfoMap(),
+          fetchTsnSheetExtraMap()
         ]);
-        const pendingMap = orderMap.status === 'fulfilled' ? orderMap.value : new Map();
+        const pendingMap = orderMapRes.status === 'fulfilled' ? orderMapRes.value : new Map();
+        const sheetExtraMap = sheetExtraRes.status === 'fulfilled' ? sheetExtraRes.value : new Map();
         const belumMap = new Map();
         if (belumRes.status === 'fulfilled') {
           const bArr = safeJsonParse(belumRes.value, []);
@@ -5826,19 +6679,20 @@
           const key = seri.toUpperCase();
           const prev = bySeri.get(key) || {};
           const pend = pendingMap.get(key) || {};
+          const sht = sheetExtraMap.get(key) || {};
           const blm = belumMap.get(key) || {};
           const cleanPem = (v) => {
             const s = String(v || '').trim();
             return (!s || s === '-') ? '' : s;
           };
-          const keluhan = String(raw.keluhan || prev.keluhan || pend.keluhan || '').trim();
+          const keluhan = String(raw.keluhan || sht.keluhan || prev.keluhan || pend.keluhan || '').trim();
           bySeri.set(key, {
             no_seri: seri,
             type: raw.type || prev.type || blm.type || '',
             pemilik: cleanPem(raw.pemilik) || cleanPem(prev.pemilik) || cleanPem(pend.pemilik) || '',
             ket: String(raw.ket || prev.ket || blm.keterangan_f || '').trim(),
             scl: raw.no_scl || raw.scl || prev.scl || pend.scl || '',
-            tglOs: raw.tgl_os || raw.tglOs || prev.tglOs || pend.tglOs || blm.tanggal || '',
+            tglOs: raw.tgl_os || raw.tglOs || prev.tglOs || pend.tglOs || sht.tglOs || blm.tanggal || '',
             keluhan
           });
         };
@@ -5870,10 +6724,11 @@
       }
 
       async function loadSjGradeData(populateDirectly = false, openPicker = false) {
-        showLoader('Memuat data GRADE (FIN TSN & FIN RTR)...');
+        showLoader('Memuat data GRADE...');
         try {
           const list = await fetchGradeCombinedItems();
           state.sjGradeAllList = list;
+          setSjSliderBadge('nav-badge-sj-grade-bs', list.length);
           state.sjSudahList = list;
           state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
           if (populateDirectly) {
@@ -5922,6 +6777,7 @@
             };
           });
           state.sjSudahList = list;
+          setSjSliderBadge('nav-badge-sj-tsn', list.length);
           state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
           if (populateDirectly) {
             state.sjItems = list.map((it) => ({
@@ -5961,12 +6817,12 @@
         const infoEl = $('sj-mob-pemilik-info');
         if (infoEl) {
           if (!state.sjMobAllList.length) {
-            infoEl.textContent = 'Belum ada data barang dengan keterangan FIN RTR.';
+            infoEl.textContent = 'Belum ada data barang MOB.';
           } else if (!selected) {
             const storeCount = new Set(state.sjMobAllList.map((it) => String(it.pemilik || '').trim() || '(Tanpa Nama Toko)')).size;
-            infoEl.textContent = `Tersedia ${state.sjMobAllList.length} item FIN RTR dari ${storeCount} toko. Pilih Nama Toko di atas.`;
+            infoEl.textContent = `Tersedia ${state.sjMobAllList.length} item MOB dari ${storeCount} toko. Pilih Nama Toko di atas.`;
           } else {
-            infoEl.textContent = `✓ Toko "${selected}": ${filtered.length} item FIN RTR siap dicetak.`;
+            infoEl.textContent = `✓ Toko "${selected}": ${filtered.length} item MOB siap dicetak.`;
           }
         }
         if (populateItems) {
@@ -5996,7 +6852,7 @@
       }
 
       async function loadSjMobData(populateDirectly = false, preselectPemilik = '', openPicker = false) {
-        showLoader('Memuat data MOB (FIN RTR)...');
+        showLoader('Memuat data MOB...');
         try {
           const [rawList, sclMap] = await Promise.all([
             fetchFinRtrItems(),
@@ -6015,6 +6871,7 @@
             };
           });
           state.sjMobAllList = list;
+          setSjSliderBadge('nav-badge-sj-mob', list.length);
           const uniqueStores = Array.from(new Set(list.map((it) => it.pemilik)));
           let targetPemilik = String(preselectPemilik || $('sj-mob-pemilik').value || '').trim();
           if (!targetPemilik && uniqueStores.length === 1) targetPemilik = uniqueStores[0];
@@ -6027,8 +6884,51 @@
         }
       }
 
+      async function loadSjAccPanelData(populateDirectly = false, openPicker = false) {
+        showLoader('Memuat data Panel Pecah (TGG)...');
+        try {
+          const list = await fetchPanelPecahItems();
+          state.accListData = list;
+          setSjSliderBadge('nav-badge-sj-acc-panel', list.length);
+          state.sjSudahList = list;
+          state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
+          if (populateDirectly) {
+            state.sjItems = list.slice(0, 4).map((it) => ({
+              tglOs: it.tglOs || '',
+              scl: it.scl || '',
+              typeKeluar: it.type || '',
+              seri: it.no_seri || '',
+              statusToko: it.statusToko || 'STOK TOKO',
+              pemilik: it.pemilik || '',
+              kota: it.kota || 'KOTA TASIKMALAYA',
+              kelengkapan: it.kelengkapan || 'LENGKAP',
+              kondisiDus: it.kondisiDus || 'BAIK',
+              kondisiUnit: it.kondisiUnit || 'PANEL PECAH',
+              acc: it.acc ?? 'V',
+              tdkGaransi: it.tdkGaransi || '',
+              qtyOut: 1
+            }));
+            $('sj-picker-card').classList.add('hidden');
+            renderSjItems();
+            renderSjPreview();
+            return;
+          }
+          if (openPicker || !populateDirectly) {
+            $('sj-pick-search').value = '';
+            $('sj-picker-card').classList.remove('hidden');
+            renderSjPickerList();
+          }
+        } catch (err) {
+          toast('Gagal memuat data Panel Pecah: ' + err.message, 'error');
+        } finally {
+          hideLoader();
+        }
+      }
+
       async function loadSjCurrentItems(autoOpenIfEmpty = false, populateDirectly = false) {
-        if (state.currentPage === 'sj_grade_bs') {
+        if (state.currentPage === 'sj_acc_panel') {
+          await loadSjAccPanelData(populateDirectly, !populateDirectly);
+        } else if (state.currentPage === 'sj_grade_bs') {
           await loadSjGradeData(populateDirectly, !populateDirectly);
         } else if (state.currentPage === 'sj_mob') {
           await loadSjMobData(populateDirectly, $('sj-mob-pemilik').value, !populateDirectly);
@@ -6041,14 +6941,16 @@
         const q = ($('sj-pick-search').value || '').trim().toLowerCase();
         const filtered = state.sjSudahList.filter((it) => {
           if (!q) return true;
-          return [it.type, it.no_seri, it.scl, it.pemilik, it.keluhan, it.grade].some((v) => String(v || '').toLowerCase().includes(q));
+          return [it.type, it.no_seri, it.scl, it.pemilik, it.keluhan, it.grade, it.ket].some((v) => String(v || '').toLowerCase().includes(q));
         });
         const listEl = $('sj-pick-list');
         listEl.innerHTML = '';
         if (filtered.length === 0) {
-          const emptyMsg = state.currentPage === 'sj_grade_bs'
-            ? 'Tidak ada data gabungan FIN TSN & FIN RTR.'
-            : (state.currentPage === 'sj_mob' ? 'Tidak ada data MOB (FIN RTR) untuk toko ini.' : 'Tidak ada data Tukar Seri.');
+          const emptyMsg = state.currentPage === 'sj_acc_panel'
+            ? 'Tidak ada data Panel Pecah.'
+            : (state.currentPage === 'sj_grade_bs'
+              ? 'Tidak ada data GRADE.'
+              : (state.currentPage === 'sj_mob' ? 'Tidak ada data MOB untuk toko ini.' : 'Tidak ada data Tukar Seri.'));
           listEl.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">${emptyMsg}</div>`;
           return;
         }
@@ -6070,7 +6972,7 @@
           info.innerHTML = `
             <div style="font-weight:700;">${escapeHtml(it.type || '-')}${it.grade ? ` <span style="color:#b91c1c;">[Grade ${escapeHtml(it.grade)}]</span>` : ''}</div>
             <div class="mono" style="font-size:11.5px;color:var(--primary);font-weight:700;">${escapeHtml(seri || '-')}${it.scl ? ` · ${escapeHtml(it.scl)}` : ''}${it.pemilik ? ` · ${escapeHtml(it.pemilik)}` : ''}</div>
-            ${it.keluhan ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(it.keluhan)}</div>` : ''}
+            ${it.keluhan ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(it.keluhan)}</div>` : (it.ket ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(it.ket)}</div>` : '')}
           `;
           row.appendChild(cb);
           row.appendChild(info);
@@ -6082,6 +6984,7 @@
         const existingSeri = new Set(state.sjItems.map((x) => String(x.seri || '').trim().toUpperCase()).filter(Boolean));
         let added = 0;
         const isGrade = (state.currentPage === 'sj_grade_bs');
+        const isAccPanel = (state.currentPage === 'sj_acc_panel');
         state.sjSudahList.forEach((it) => {
           const seri = String(it.no_seri || '').trim();
           const key = seri || `${it.type || ''}`;
@@ -6100,14 +7003,21 @@
             pemilik: it.pemilik || '',
             keluhan: it.keluhan || '',
             ketCacat: it.ketCacat || '',
-            grade: it.grade || ''
+            grade: it.grade || '',
+            statusToko: it.statusToko || 'STOK TOKO',
+            kota: it.kota || 'KOTA TASIKMALAYA',
+            kelengkapan: it.kelengkapan || 'LENGKAP',
+            kondisiDus: it.kondisiDus || 'BAIK',
+            kondisiUnit: it.kondisiUnit || 'PANEL PECAH',
+            acc: it.acc ?? 'V',
+            tdkGaransi: it.tdkGaransi || ''
           });
           added += 1;
         });
         $('sj-picker-card').classList.add('hidden');
         renderSjItems();
         renderSjPreview();
-        const itemLabel = isGrade ? 'barang GRADE' : (state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri');
+        const itemLabel = isAccPanel ? 'barang ACC Panel' : (isGrade ? 'barang GRADE' : (state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri'));
         toast(added > 0 ? `${added} ${itemLabel} ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
       }
 
@@ -6167,11 +7077,37 @@
         return parsedGet;
       }
 
-      function collectSjPdfCssText() {
+      function collectSjPdfCssText(isAccPage = false) {
         const raw = Array.from(document.querySelectorAll('style'))
           .map((s) => s.textContent || '')
           .join('\n');
         const stripped = raw.replace(/@media\s+print\s*\{[\s\S]*$/i, '');
+        if (isAccPage) {
+          return stripped + `
+            .acc-page-pdf-clone {
+              width: 1060px !important;
+              max-width: 1060px !important;
+              min-width: 1060px !important;
+              min-height: 750px !important;
+              background: #ffffff !important;
+              color: #0f172a !important;
+              border: 0 !important;
+              border-radius: 0 !important;
+              padding: 18px 24px !important;
+              margin: 0 !important;
+              box-sizing: border-box !important;
+              display: flex !important;
+              flex-direction: column !important;
+            }
+            .acc-page-pdf-clone .no-print,
+            .acc-page-pdf-clone .acc-photo-empty {
+              display: none !important;
+            }
+            .acc-page-pdf-clone .grd-footer {
+              margin-top: auto !important;
+            }
+          `;
+        }
         return stripped + `
           .sj-sheet-pdf-clone {
             background: #ffffff !important;
@@ -6203,14 +7139,14 @@
         `;
       }
 
-      function drawFallbackSjPdfCanvas(pxW, pxH, isGrade = false) {
+      function drawFallbackSjPdfCanvas(pxW, pxH, isGrade = false, isAccPanel = false) {
         const cv = document.createElement('canvas');
         cv.width = pxW;
         cv.height = pxH;
         const ctx = cv.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, pxW, pxH);
-        const baseW = 820;
+        const baseW = isAccPanel ? 1060 : 820;
         const s = pxW / baseW;
         ctx.scale(s, s);
         const pad = 28;
@@ -6218,7 +7154,7 @@
         const boxH = (pxH / s) - pad * 2;
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2;
-        if (isGrade) {
+        if (isGrade || isAccPanel) {
           ctx.fillStyle = '#0f172a';
           ctx.font = 'bold 20px Georgia, serif';
           ctx.fillText('PT. SARANA KENCANA MULYA', pad, pad + 20);
@@ -6230,12 +7166,15 @@
           ctx.fillText(`No surat : ${$('sj-no').value.trim() || '-'}`, pad, pad + 96);
           ctx.fillText(`Tanggal  : ${$('sj-tgl').value.trim() || '-'}`, pad, pad + 114);
           ctx.font = 'bold 14px Arial, sans-serif';
-          ctx.fillText(`FORM PEMERIKSAAN BARANG CACAT PDS ${$('sj-cabang').value.trim().toUpperCase() || 'TSM'}`, pad + 120, pad + 146);
+          const titleTxt = isAccPanel
+            ? 'FORM PEMERIKSAAN PANEL PECAH UNTUK POTONG BUDGET'
+            : `FORM PEMERIKSAAN BARANG CACAT PDS ${$('sj-cabang').value.trim().toUpperCase() || 'TSM'}`;
+          ctx.fillText(titleTxt, pad + 120, pad + 146);
           let y = pad + 182;
           ctx.font = '11px Arial, sans-serif';
           state.sjItems.forEach((it) => {
             if (y < boxH - 80) {
-              ctx.fillText(`${it.tglOs || '-'} | ${it.scl || '-'} | ${it.typeKeluar || '-'} | ${it.seri || '-'} | ${it.pemilik || '-'} | ${it.ketCacat || '-'} | ${it.grade || '-'}`, pad, y);
+              ctx.fillText(`${it.tglOs || '-'} | ${it.scl || '-'} | ${it.typeKeluar || '-'} | ${it.seri || '-'} | ${it.pemilik || '-'}`, pad, y);
               y += 20;
             }
           });
@@ -6273,7 +7212,7 @@
         return cv;
       }
 
-      function assemblePdfBlobFromJpegBytes(bytes, pxW, pxH, ptW, ptH) {
+      function assembleMultiPagePdfBlobFromJpegs(pages) {
         const enc = new TextEncoder();
         const chunks = [];
         let offset = 0;
@@ -6286,22 +7225,26 @@
           offsets[id] = offset;
           pushStr(`${id} 0 obj\n${bodyStr}\nendobj\n`);
         };
+        const pageIds = [];
+        pages.forEach((pg, idx) => {
+          const base = 3 + idx * 3;
+          const imgId = base;
+          const contId = base + 1;
+          const pageId = base + 2;
+          pageIds.push(`${pageId} 0 R`);
 
-        const imgId = 3;
-        offsets[imgId] = offset;
-        pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
-        pushBytes(bytes);
-        pushStr('\nendstream\nendobj\n');
+          offsets[imgId] = offset;
+          pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pg.pxW} /Height ${pg.pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>\nstream\n`);
+          pushBytes(pg.bytes);
+          pushStr('\nendstream\nendobj\n');
 
-        const streamStr = `q ${ptW.toFixed(2)} 0 0 ${ptH.toFixed(2)} 0 0 cm /Im0 Do Q\n`;
-        const contId = 4;
-        startObj(contId, `<< /Length ${enc.encode(streamStr).length} >>\nstream\n${streamStr}endstream`);
-
-        const pageId = 5;
-        startObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW.toFixed(2)} ${ptH.toFixed(2)}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>`);
+          const streamStr = `q ${pg.ptW.toFixed(2)} 0 0 ${pg.ptH.toFixed(2)} 0 0 cm /Im${idx} Do Q\n`;
+          startObj(contId, `<< /Length ${enc.encode(streamStr).length} >>\nstream\n${streamStr}endstream`);
+          startObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pg.ptW.toFixed(2)} ${pg.ptH.toFixed(2)}] /Resources << /XObject << /Im${idx} ${imgId} 0 R >> >> /Contents ${contId} 0 R >>`);
+        });
 
         offsets[2] = offset;
-        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageId} 0 R] /Count 1 >>\nendobj\n`);
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.join(' ')}] /Count ${pageIds.length} >>\nendobj\n`);
 
         offsets[1] = offset;
         pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
@@ -6317,6 +7260,10 @@
         let pos = 0;
         chunks.forEach((c) => { out.set(c, pos); pos += c.length; });
         return new Blob([out], { type: 'application/pdf' });
+      }
+
+      function assemblePdfBlobFromJpegBytes(bytes, pxW, pxH, ptW, ptH) {
+        return assembleMultiPagePdfBlobFromJpegs([{ bytes, pxW, pxH, ptW, ptH }]);
       }
 
       function setSjMetaFieldsVisible(visible) {
@@ -6337,16 +7284,11 @@
         if (btn) btn.textContent = visible ? 'Sembunyikan Form' : 'Lihat Form';
       }
 
-      async function generateSuratJalanPdfBlob() {
-        const sheetEl = $('sj-print-sheet');
-        if (!sheetEl) throw new Error('Elemen Surat Jalan tidak ditemukan');
-        const isGrade = (state.currentPage === 'sj_grade_bs') || sheetEl.classList.contains('is-grade');
-        const renderW = 820;
-        const stdH = Math.round(renderW * (841.89 / 595.28)); // ~1159px exact A4 portrait aspect ratio
-        const clone = sheetEl.cloneNode(true);
-        clone.classList.add('sj-sheet-pdf-clone');
+      async function renderDomElementToJpegPage(nodeEl, { renderW, stdH, ptW, cssText, isGrade = false, isAccPanel = false, extraClass = 'sj-sheet-pdf-clone' }) {
+        const clone = nodeEl.cloneNode(true);
+        clone.classList.add(extraClass);
         if (isGrade) clone.classList.add('is-grade');
-        let naturalH = Math.ceil(sheetEl.scrollHeight || 0);
+        let naturalH = Math.ceil(nodeEl.scrollHeight || 0);
         if (!naturalH) {
           const probeWrap = document.createElement('div');
           probeWrap.style.cssText = `position:fixed;left:-99999px;top:0;width:${renderW}px;visibility:hidden;pointer-events:none;`;
@@ -6361,17 +7303,17 @@
         const pxH = Math.round(renderH * scale);
 
         clone.style.minHeight = `${renderH}px`;
-        const boxClone = clone.querySelector(isGrade ? '.grd-box' : '.sj-box');
-        if (boxClone) boxClone.style.minHeight = `${renderH - 48}px`;
+        if (!isAccPanel) {
+          const boxClone = clone.querySelector(isGrade ? '.grd-box' : '.sj-box');
+          if (boxClone) boxClone.style.minHeight = `${renderH - 48}px`;
+        }
 
-        const rawCss = collectSjPdfCssText()
-          .replace(/<\/style>/gi, '')
-          .replace(/\]\]>/g, '] ]>');
+        const safeCss = cssText.replace(/<\/style>/gi, '').replace(/\]\]>/g, '] ]>');
         const xhtml = new XMLSerializer().serializeToString(clone);
         const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${pxW}" height="${pxH}" viewBox="0 0 ${renderW} ${renderH}">
           <foreignObject x="0" y="0" width="${renderW}" height="${renderH}">
             <div xmlns="http://www.w3.org/1999/xhtml" style="width:${renderW}px;min-height:${renderH}px;background:#ffffff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;">
-              <style><![CDATA[\n${rawCss}\n]]></style>
+              <style><![CDATA[\n${safeCss}\n]]></style>
               ${xhtml}
             </div>
           </foreignObject>
@@ -6391,31 +7333,73 @@
               ctx.imageSmoothingEnabled = true;
               ctx.imageSmoothingQuality = 'high';
               ctx.drawImage(img, 0, 0, pxW, pxH);
-              cv.toDataURL('image/jpeg', 0.86);
+              cv.toDataURL('image/jpeg', 0.84);
               cv.dataset.renderMode = 'svg';
               resolve(cv);
             } catch (_) {
-              resolve(drawFallbackSjPdfCanvas(pxW, pxH, isGrade));
+              resolve(drawFallbackSjPdfCanvas(pxW, pxH, isGrade, isAccPanel));
             }
           };
-          img.onerror = () => resolve(drawFallbackSjPdfCanvas(pxW, pxH, isGrade));
+          img.onerror = () => resolve(drawFallbackSjPdfCanvas(pxW, pxH, isGrade, isAccPanel));
           img.src = svgDataUrl;
         });
 
-        const jpegUrl = canvas.toDataURL('image/jpeg', 0.86);
+        const jpegUrl = canvas.toDataURL('image/jpeg', 0.84);
         const binStr = atob(jpegUrl.split(',')[1]);
         const bytes = new Uint8Array(binStr.length);
         for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-        const ptW = 595.28;
-        const ptH = ptW * (renderH / renderW);
-        const blob = assemblePdfBlobFromJpegBytes(bytes, canvas.width, canvas.height, ptW, ptH);
-        return { blob, renderMode: canvas.dataset.renderMode || 'fallback', size: blob.size };
+        return {
+          bytes,
+          pxW: canvas.width,
+          pxH: canvas.height,
+          ptW,
+          ptH: ptW * (renderH / renderW),
+          renderMode: canvas.dataset.renderMode || 'fallback'
+        };
       }
 
-      function buildSjPdfFilename({ isMob = false, isGrade = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
+      async function generateSuratJalanPdfBlob() {
+        const sheetEl = $('sj-print-sheet');
+        if (!sheetEl) throw new Error('Elemen Surat Jalan tidak ditemukan');
+        const isAccPanel = (state.currentPage === 'sj_acc_panel') || sheetEl.classList.contains('is-acc-panel');
+        if (isAccPanel) {
+          const accCss = collectSjPdfCssText(true);
+          const p1El = sheetEl.querySelector('.acc-p1');
+          const p2El = sheetEl.querySelector('.acc-p2');
+          const pages = [];
+          const renderW = 1060;
+          const stdH = Math.round(renderW * (595.28 / 841.89));
+          for (const el of [p1El, p2El].filter(Boolean)) {
+            pages.push(await renderDomElementToJpegPage(el, {
+              renderW,
+              stdH,
+              ptW: 841.89,
+              cssText: accCss,
+              isAccPanel: true,
+              extraClass: 'acc-page-pdf-clone'
+            }));
+          }
+          const blob = assembleMultiPagePdfBlobFromJpegs(pages);
+          return { blob, renderMode: pages[0]?.renderMode || 'svg', size: blob.size };
+        }
+        const isGrade = (state.currentPage === 'sj_grade_bs') || sheetEl.classList.contains('is-grade');
+        const pg = await renderDomElementToJpegPage(sheetEl, {
+          renderW: 820,
+          stdH: Math.round(820 * (841.89 / 595.28)),
+          ptW: 595.28,
+          cssText: collectSjPdfCssText(false),
+          isGrade,
+          isAccPanel: false,
+          extraClass: 'sj-sheet-pdf-clone'
+        });
+        const blob = assembleMultiPagePdfBlobFromJpegs([pg]);
+        return { blob, renderMode: pg.renderMode, size: blob.size };
+      }
+
+      function buildSjPdfFilename({ isMob = false, isGrade = false, isAccPanel = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
         const clean = (v) => String(v || '').trim().replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
-        const tag = isGrade ? 'FORM_GRADE' : (isMob ? 'MOB' : 'TSN');
-        const parts = [isGrade ? tag : 'SURAT_JALAN', isGrade ? '' : tag].filter(Boolean);
+        const tag = isAccPanel ? 'ACC_PANEL' : (isGrade ? 'FORM_GRADE' : (isMob ? 'MOB' : 'TSN'));
+        const parts = (isGrade || isAccPanel) ? [tag] : ['SURAT_JALAN', tag];
         if (isMob && pemilik) parts.push(clean(pemilik));
         if (noSurat) parts.push(clean(noSurat));
         if (tanggal) parts.push(clean(tanggal));
@@ -6581,6 +7565,7 @@
           if (cat === 'TSN' && !jenis.includes('TSN')) return false;
           if (cat === 'MOB' && !jenis.includes('MOB')) return false;
           if (cat === 'GRADE' && !jenis.includes('GRADE')) return false;
+          if (cat === 'ACC PANEL' && !jenis.includes('ACC PANEL')) return false;
           if (!q) return true;
           return [it.NO_SURAT, it.JENIS_FORM, it.NAMA_TOKO, it.TANGGAL, it.PERIHAL, it.NAMA_FILE]
             .some((v) => String(v || '').toLowerCase().includes(q));
@@ -6649,9 +7634,11 @@
       }
 
       async function openSjHistoryModal() {
-        const defFilter = state.currentPage === 'sj_grade_bs'
-          ? 'GRADE'
-          : (state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL'));
+        const defFilter = state.currentPage === 'sj_acc_panel'
+          ? 'ACC PANEL'
+          : (state.currentPage === 'sj_grade_bs'
+            ? 'GRADE'
+            : (state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL')));
         $('sj-hist-filter').value = defFilter;
         $('sj-hist-search').value = '';
         $('modal-sj-history').classList.remove('hidden');
@@ -6680,20 +7667,21 @@
           const now = new Date();
           const isMob = (state.currentPage === 'sj_mob');
           const isGrade = (state.currentPage === 'sj_grade_bs');
+          const isAccPanel = (state.currentPage === 'sj_acc_panel');
           const pemilik = isMob ? $('sj-mob-pemilik').value.trim() : '';
           const site = $('sj-cabang').value.trim().toUpperCase() || 'TSM';
           const reqNo = $('sj-no').value.trim();
-          const track = isGrade ? 'INT' : 'SRV';
+          const track = (isGrade || isAccPanel) ? 'INT' : 'SRV';
           const meta = parseSrvNoSuratMeta(reqNo, track, site, now);
           const itemSummary = state.sjItems
             .slice(0, 4)
             .map((it) => [it.typeKeluar, it.seri].filter(Boolean).join(' '))
             .filter(Boolean)
             .join(' • ');
-          const jenisForm = isGrade ? 'FORM GRADE' : (isMob ? 'FORM MOB' : 'FORM TSN');
-          const perihalPrefix = isGrade ? '[GRADE] ' : (pemilik ? `[${pemilik}] ` : '');
+          const jenisForm = isAccPanel ? 'FORM ACC PANEL' : (isGrade ? 'FORM GRADE' : (isMob ? 'FORM MOB' : 'FORM TSN'));
+          const perihalPrefix = isAccPanel ? '[ACC PANEL] ' : (isGrade ? '[GRADE] ' : (pemilik ? `[${pemilik}] ` : ''));
           const perihal = `${perihalPrefix}${itemSummary || jenisForm}`;
-          const ttdCfg = isGrade ? getTtdGradeConfig() : null;
+          const ttdCfg = getTtdGradeConfig();
 
           const rec = {
             no_urut: meta.seq || state.sjPreparedSeq || 1,
@@ -6704,7 +7692,7 @@
             tanggal: $('sj-tgl').value.trim() || getTodayDisplayDate(),
             bulan_key: meta.bulanKey || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`,
             perihal,
-            dibuat_oleh: isGrade ? (ttdCfg.name1 || 'Baut Adhi W') : ($('sj-dibuat').value.trim() || 'Adm Sales'),
+            dibuat_oleh: (isGrade || isAccPanel) ? (ttdCfg.name1 || 'Baut Adhi W') : ($('sj-dibuat').value.trim() || ttdCfg.name1 || 'Adm Sales'),
             printed_at: now.toISOString()
           };
 
@@ -6718,6 +7706,7 @@
           const backupFile = buildSjPdfFilename({
             isMob,
             isGrade,
+            isAccPanel,
             pemilik,
             noSurat: finalNo,
             tanggal: rec.tanggal
@@ -6733,7 +7722,7 @@
             const pdfPayload = {
               no_surat: finalNo,
               jenis_form: rec.jenis_form,
-              nama_toko: isGrade ? 'GABUNGAN (TSN + MOB)' : pemilik,
+              nama_toko: isAccPanel ? 'PANEL PECAH (TGG)' : (isGrade ? 'GABUNGAN (TSN + MOB)' : pemilik),
               tanggal: rec.tanggal,
               site,
               perihal,
@@ -7266,7 +8255,7 @@
           syncDraftFromActiveTtdSlot();
           if (ttdPadState.draft) {
             saveTtdGradeConfigLocal(ttdPadState.draft);
-            if (state.currentPage === 'sj_grade_bs') renderSjPreview();
+            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob'].includes(state.currentPage)) renderSjPreview();
           }
           closeModalEl($('modal-settings'));
           toast('Pengaturan disimpan', 'success');
@@ -7296,7 +8285,7 @@
           ttdPadState.draft[`sig${s}`] = '';
           updateTtdPreviewBox('');
           saveTtdGradeConfigLocal(ttdPadState.draft);
-          if (state.currentPage === 'sj_grade_bs') renderSjPreview();
+          if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob'].includes(state.currentPage)) renderSjPreview();
           toast('TTD slot dihapus dari tampilan lokal', 'info');
         });
         $('set-ttd-save').addEventListener('click', async () => {
@@ -7307,7 +8296,7 @@
           showLoader('Menyimpan TTD ke Google Sheet...');
           try {
             await saveTtdConfigToSheet(cfg);
-            if (state.currentPage === 'sj_grade_bs') renderSjPreview();
+            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob'].includes(state.currentPage)) renderSjPreview();
             toast('TTD tersimpan ke Google Sheet', 'success');
           } catch (err) {
             saveTtdGradeConfigLocal(cfg);
@@ -7325,9 +8314,10 @@
           else if (state.currentPage === 'sudah_scan' || state.currentPage === 'belum_scan') loadScanList();
           else if (state.currentPage === 'tukar_seri') loadTukarSeri();
           else if (state.currentPage === 'mob') loadMobList();
+          else if (state.currentPage === 'acc_panel') loadAccPanelList();
           else if (state.currentPage === 'tidak_terdaftar') loadTidakTerdaftar();
           else if (state.currentPage === 'laporan') loadLaporanPage();
-          else if (state.currentPage === 'sj_tsn' || state.currentPage === 'sj_mob' || state.currentPage === 'sj_grade_bs') loadSjCurrentItems(false, true);
+          else if (['sj_tsn', 'sj_mob', 'sj_grade_bs', 'sj_acc_panel'].includes(state.currentPage)) loadSjCurrentItems(false, true);
           else if (SJ_SUBMENU_LABELS[state.currentPage]) return;
           else loadBerandaModuleData();
         });
@@ -7389,6 +8379,57 @@
           const pemilik = $('mob-pemilik-filter').value.trim();
           setActiveNav('sj_mob');
           openSuratJalan('sj_mob', { pemilik });
+        });
+
+        // ACC PANEL (Panel Pecah)
+        $('acc-search').addEventListener('input', renderAccPanelList);
+        $('acc-btn-open-form').addEventListener('click', () => {
+          setActiveNav('sj_acc_panel');
+          openSuratJalan('sj_acc_panel');
+        });
+        $('acc-analisa').addEventListener('input', () => {
+          state.accAnalisa = $('acc-analisa').value;
+          if (state.currentPage === 'sj_acc_panel') renderSjPreview();
+        });
+        $('acc-note').addEventListener('input', () => {
+          state.accNote = $('acc-note').value;
+          if (state.currentPage === 'sj_acc_panel') renderSjPreview();
+        });
+        document.querySelectorAll('.acc-pic-upload-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            const slot = b.getAttribute('data-pic-slot');
+            $(`acc-pic-input-${slot}`)?.click();
+          });
+        });
+        document.querySelectorAll('.acc-pic-del-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            const slot = Number(b.getAttribute('data-pic-slot'));
+            state.accPics[slot] = '';
+            renderAccPicControls();
+            if (state.currentPage === 'sj_acc_panel') renderSjPreview();
+          });
+        });
+        for (let slot = 1; slot <= 4; slot++) {
+          $(`acc-pic-input-${slot}`).addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (!file) return;
+            try {
+              showLoader(`Memproses foto PIC ${slot}...`);
+              state.accPics[slot] = await resizeImageFileToDataUrl(file);
+              renderAccPicControls();
+              if (state.currentPage === 'sj_acc_panel') renderSjPreview();
+            } catch (err) {
+              toast('Gagal memuat foto: ' + err.message, 'error');
+            } finally {
+              hideLoader();
+            }
+          });
+        }
+        $('acc-btn-clear-all-pics').addEventListener('click', () => {
+          state.accPics = { 1: '', 2: '', 3: '', 4: '' };
+          renderAccPicControls();
+          if (state.currentPage === 'sj_acc_panel') renderSjPreview();
         });
         $('tsn-no-tsp').addEventListener('input', () => {
           const val = $('tsn-no-tsp').value.trim().toUpperCase();
@@ -7507,18 +8548,39 @@
         });
         $('sj-pick-apply').addEventListener('click', applySjPickedItems);
         $('sj-btn-add-row').addEventListener('click', () => {
-          state.sjItems.push({ tglOs: '', typeKeluar: '', qtyOut: 1, typeMasuk: '', qtyIn: '', selisih: '', seri: '', scl: '', pemilik: '', keluhan: '', ketCacat: '', grade: '' });
+          const cabang = ($('sj-cabang').value || 'TSM').trim().toUpperCase() || 'TSM';
+          state.sjItems.push({
+            tglOs: '',
+            typeKeluar: '',
+            qtyOut: 1,
+            typeMasuk: '',
+            qtyIn: '',
+            selisih: '',
+            seri: '',
+            scl: '',
+            pemilik: '',
+            keluhan: '',
+            ketCacat: '',
+            grade: '',
+            statusToko: 'STOK TOKO',
+            kota: cabang === 'TSM' ? 'KOTA TASIKMALAYA' : cabang,
+            kelengkapan: 'LENGKAP',
+            kondisiDus: 'BAIK',
+            kondisiUnit: 'PANEL PECAH',
+            acc: 'V',
+            tdkGaransi: ''
+          });
           renderSjItems();
           renderSjPreview();
         });
         $('sj-btn-reset').addEventListener('click', async () => {
-          const subKey = (state.currentPage === 'sj_grade_bs' || state.currentPage === 'sj_mob') ? state.currentPage : 'sj_tsn';
+          const subKey = ['sj_grade_bs', 'sj_mob', 'sj_acc_panel'].includes(state.currentPage) ? state.currentPage : 'sj_tsn';
           loadSjDefaults(subKey);
           renderSjItems();
           renderSjPreview();
           await Promise.all([
             loadSjCurrentItems(true, true),
-            syncLatestSuratNo(subKey === 'sj_grade_bs' ? 'INT' : 'SRV')
+            syncLatestSuratNo((subKey === 'sj_grade_bs' || subKey === 'sj_acc_panel') ? 'INT' : 'SRV')
           ]);
           toast('Data Surat Jalan dimuat ulang dari server', 'info');
         });
