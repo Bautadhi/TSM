@@ -1516,6 +1516,87 @@
       background: var(--surface-2);
       margin-bottom: 8px;
     }
+    .sj-items-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    .sj-items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      min-width: 520px;
+    }
+    .sj-items-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 6px 7px;
+      border-bottom: 1.5px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: left;
+    }
+    .sj-items-table th:last-child,
+    .sj-items-table td:last-child {
+      border-right: 0;
+    }
+    .sj-items-table td {
+      padding: 0;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+      background: #ffffff;
+    }
+    .sj-items-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .sj-items-table tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .sj-items-no {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 5px 6px !important;
+      width: 34px;
+    }
+    .sj-cell-input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      padding: 6px 7px;
+      font-size: 11.5px;
+      color: var(--text);
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .sj-cell-input:focus {
+      background: #eff6ff;
+      box-shadow: inset 0 0 0 1.5px var(--primary);
+    }
+    .sj-cell-del-wrap {
+      text-align: center;
+      width: 40px;
+      padding: 3px 4px !important;
+    }
+    .sj-cell-del {
+      width: 26px;
+      height: 26px;
+      padding: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
     .sj-item-grid {
       display: grid;
       grid-template-columns: 1.2fr 68px 1fr 1.2fr auto;
@@ -1958,8 +2039,9 @@
     }
     /* Form ACC Panel (2 Halaman Landscape A4) */
     .sj-sheet.is-acc-panel {
+      width: 1060px;
       max-width: 1060px;
-      min-width: 820px;
+      min-width: 1060px;
       background: transparent;
       border: 0;
       padding: 0;
@@ -1971,8 +2053,8 @@
     }
     .acc-page {
       width: 1060px;
-      max-width: 100%;
-      min-height: 748px;
+      max-width: 1060px;
+      min-height: 749px;
       background: #ffffff;
       color: #0f172a;
       border: 1px solid #cbd5e1;
@@ -2065,7 +2147,7 @@
     .acc-photo-slot {
       border: 1.5px solid #334155;
       border-radius: 4px;
-      height: 245px;
+      height: 175px;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -2082,36 +2164,25 @@
       background: #ffffff;
     }
     .acc-photo-empty {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #94a3b8;
       font-weight: 600;
       text-align: center;
-      padding: 8px;
-    }
-    .acc-photo-badge {
-      position: absolute;
-      top: 5px;
-      left: 6px;
-      font-size: 9.5px;
-      font-weight: 800;
-      background: rgba(15, 23, 42, 0.78);
-      color: #ffffff;
-      padding: 1px 6px;
-      border-radius: 3px;
+      padding: 6px;
     }
     .acc-photo-cap {
       text-align: center;
       font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 6px;
+      padding: 3px 6px;
       border: 1px solid #cbd5e1;
       border-top: 0;
       background: #f1f5f9;
       color: #0f172a;
     }
     .acc-extra-panel {
-      margin-top: 10px;
-      padding: 10px;
+      margin-top: 8px;
+      padding: 8px;
       border: 1px solid var(--border-strong);
       border-radius: 4px;
       background: var(--surface-2);
@@ -2119,7 +2190,7 @@
     .acc-pics-editor {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 6px;
       margin-top: 6px;
     }
     .acc-pic-ctrl {
@@ -2129,11 +2200,12 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 6px 8px;
+      padding: 4px 7px;
+      min-height: 32px;
     }
     .acc-pic-thumb {
-      width: 44px;
-      height: 36px;
+      width: 32px;
+      height: 24px;
       border-radius: 3px;
       border: 1px solid var(--border);
       background: #f8fafc;
@@ -2204,6 +2276,8 @@
       max-width: 180px;
       object-fit: contain;
     }
+    @page { size: A4 portrait; margin: 0mm; }
+    @page acc_landscape { size: A4 landscape; margin: 0mm; }
     @media print {
       .sj-sheet.is-grade {
         min-height: 294mm !important;
@@ -2215,8 +2289,13 @@
         box-sizing: border-box !important;
       }
       #sj-print-sheet.is-acc-panel {
+        page: acc_landscape;
         display: block !important;
         padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
         min-height: 0 !important;
       }
       #sj-print-sheet.is-acc-panel .acc-pages-stack {
@@ -2224,12 +2303,19 @@
         gap: 0 !important;
       }
       #sj-print-sheet.is-acc-panel .acc-page {
+        page: acc_landscape;
         width: 100% !important;
-        height: 204mm !important;
-        min-height: 204mm !important;
-        max-height: 204mm !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 202mm !important;
+        min-height: 202mm !important;
+        max-height: 202mm !important;
+        display: flex !important;
+        flex-direction: column !important;
         border: 0 !important;
         padding: 6mm 8mm !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
         overflow: hidden !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
@@ -2244,7 +2330,6 @@
       }
     }
     @media print {
-      @page { size: A4 portrait; margin: 0mm; }
       html, body {
         background: #fff !important;
         margin: 0 !important;
@@ -2353,18 +2438,18 @@
           </button>
           <div id="so-submenu" class="slider-sublist">
             <button id="nav-btn-scan" class="slider-item slider-subitem active" type="button" data-nav="home">
-              <span class="slider-item-left"><span class="slider-item-text" id="nav-scan-label">MENU SCAN</span></span>
+              <span class="slider-item-left"><span class="slider-item-text" id="nav-scan-label">Menu Scan</span></span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sudah_scan">
-              <span class="slider-item-left"><span class="slider-item-text">SUDAH SCAN</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Sudah Scan</span></span>
               <span class="slider-badge ok hidden" id="nav-badge-sudah">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="belum_scan">
-              <span class="slider-item-left"><span class="slider-item-text">BELUM SCAN</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Belum Scan</span></span>
               <span class="slider-badge warn hidden" id="nav-badge-belum">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="tukar_seri">
-              <span class="slider-item-left"><span class="slider-item-text">TUKAR NO SERI</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Tukar No Seri</span></span>
               <span class="slider-badge hidden" id="nav-badge-tsn">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="mob">
@@ -2372,15 +2457,15 @@
               <span class="slider-badge hidden" id="nav-badge-mob">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="acc_panel">
-              <span class="slider-item-left"><span class="slider-item-text">ACC PANEL</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Acc Panel</span></span>
               <span class="slider-badge warn hidden" id="nav-badge-acc-panel">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="tidak_terdaftar">
-              <span class="slider-item-left"><span class="slider-item-text">TIDAK TERDAFTAR</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Tidak Terdaftar</span></span>
               <span class="slider-badge danger hidden" id="nav-badge-tidak">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="laporan">
-              <span class="slider-item-left"><span class="slider-item-text">LAPORAN SO</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Laporan SO</span></span>
             </button>
           </div>
           <button id="btn-sj-menu" class="slider-item expanded" type="button" aria-expanded="true">
@@ -2401,15 +2486,15 @@
               <span class="slider-badge hidden" id="nav-badge-sj-tsp">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_trade_in">
-              <span class="slider-item-left"><span class="slider-item-text">TRADE IN</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Trade In</span></span>
               <span class="slider-badge hidden" id="nav-badge-sj-trade-in">0</span>
             </button>
-            <button class="slider-item slider-subitem" type="button" data-nav="sj_acc_panel">
-              <span class="slider-item-left"><span class="slider-item-text">ACC PANEL</span></span>
+            <button class="slider-item slider-subitem hidden" type="button" data-nav="sj_acc_panel">
+              <span class="slider-item-left"><span class="slider-item-text">Acc Panel</span></span>
               <span class="slider-badge warn hidden" id="nav-badge-sj-acc-panel">0</span>
             </button>
             <button class="slider-item slider-subitem" type="button" data-nav="sj_grade_bs">
-              <span class="slider-item-left"><span class="slider-item-text">GRADE BS</span></span>
+              <span class="slider-item-left"><span class="slider-item-text">Grade BS</span></span>
               <span class="slider-badge warn hidden" id="nav-badge-sj-grade-bs">0</span>
             </button>
           </div>
@@ -2420,27 +2505,24 @@
           <span class="slider-chevron">▾</span>
         </button>
         <div id="teknisi-submenu" class="slider-sublist hidden">
-          <button class="slider-item slider-subitem" type="button" data-nav="grafik">
-            <span class="slider-item-left"><span class="slider-item-text">GRAFIK TEKNISI</span></span>
-          </button>
           <button class="slider-item slider-subitem" type="button" data-nav="pending">
-            <span class="slider-item-left"><span class="slider-item-text">PENDING</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">Pending</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="insentif">
-            <span class="slider-item-left"><span class="slider-item-text">INSENTIF TEKNISI</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">Insentif Teknisi</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="output">
-            <span class="slider-item-left"><span class="slider-item-text">OUTPUT TEKNISI</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">Output Teknisi</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="notifikasi">
-            <span class="slider-item-left"><span class="slider-item-text">NOTIFIKASI</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">Notifikasi</span></span>
             <span class="slider-badge warn" id="nav-badge-notif">0</span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="absen">
-            <span class="slider-item-left"><span class="slider-item-text">ABSEN TEKNISI</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">Absen Teknisi</span></span>
           </button>
           <button class="slider-item slider-subitem" type="button" data-nav="link">
-            <span class="slider-item-left"><span class="slider-item-text">LINK FORM (TEKNISI/CS)</span></span>
+            <span class="slider-item-left"><span class="slider-item-text">Link Form (Teknisi/CS)</span></span>
           </button>
         </div>
       </nav>
@@ -2699,8 +2781,8 @@
                   <input id="sj-dibuat" class="input" type="text" placeholder="Kosongkan utk ( ....... )" />
                 </div>
                 <div id="sj-disetujui-wrap" class="field">
-                  <label for="sj-disetujui">DISETUJUI (OPSIONAL)</label>
-                  <input id="sj-disetujui" class="input" type="text" placeholder="Kosongkan utk ( ....... )" />
+                  <label for="sj-disetujui">DISETUJUI (OPSIONAL, KOSONG = PENGATURAN)</label>
+                  <input id="sj-disetujui" class="input" type="text" placeholder="Kosongkan utk ikut Pengaturan" />
                 </div>
               </div>
               <div id="sj-tx-wrap" class="field">
@@ -2735,11 +2817,11 @@
               <div class="sj-grid">
                 <div class="field" style="margin-bottom:6px;">
                   <label for="acc-analisa">ANALISA SERVICE</label>
-                  <textarea id="acc-analisa" class="input" rows="2" style="resize:vertical;"></textarea>
+                  <input id="acc-analisa" class="input" type="text" style="font-size:13px;" placeholder="Analisa kerusakan..." />
                 </div>
                 <div class="field" style="margin-bottom:6px;">
                   <label for="acc-note">NOTE (OPSIONAL)</label>
-                  <textarea id="acc-note" class="input" rows="2" style="resize:vertical;" placeholder="Catatan tambahan..."></textarea>
+                  <input id="acc-note" class="input" type="text" style="font-size:13px;" placeholder="Catatan tambahan..." />
                 </div>
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
@@ -2747,32 +2829,32 @@
                 <button id="acc-btn-clear-all-pics" class="btn btn-outline btn-sm" type="button" style="color:var(--danger);border-color:#fecaca;">Hapus Semua Foto</button>
               </div>
               <div class="acc-pics-editor">
-                <div class="acc-pic-ctrl">
-                  <img id="acc-pic-prev-1" class="acc-pic-thumb hidden" alt="PIC 1" />
-                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 1</div>
-                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="1">Pilih Foto</button>
-                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="1" title="Hapus PIC 1">✕</button>
+                <div id="acc-pic-ctrl-1" class="acc-pic-ctrl">
+                  <img id="acc-pic-prev-1" class="acc-pic-thumb hidden" alt="Foto 1" />
+                  <div id="acc-pic-label-1" class="mono" style="flex:1;min-width:0;font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Foto Panel</div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="1" style="padding:4px 8px;font-size:11px;">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="1" title="Hapus Foto" style="padding:4px 7px;font-size:11px;">✕</button>
                   <input id="acc-pic-input-1" type="file" accept="image/*" class="hidden" />
                 </div>
-                <div class="acc-pic-ctrl">
-                  <img id="acc-pic-prev-2" class="acc-pic-thumb hidden" alt="PIC 2" />
-                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 2</div>
-                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="2">Pilih Foto</button>
-                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="2" title="Hapus PIC 2">✕</button>
+                <div id="acc-pic-ctrl-2" class="acc-pic-ctrl hidden">
+                  <img id="acc-pic-prev-2" class="acc-pic-thumb hidden" alt="Foto 2" />
+                  <div id="acc-pic-label-2" class="mono" style="flex:1;min-width:0;font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="2" style="padding:4px 8px;font-size:11px;">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="2" title="Hapus Foto" style="padding:4px 7px;font-size:11px;">✕</button>
                   <input id="acc-pic-input-2" type="file" accept="image/*" class="hidden" />
                 </div>
-                <div class="acc-pic-ctrl">
-                  <img id="acc-pic-prev-3" class="acc-pic-thumb hidden" alt="PIC 3" />
-                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 3</div>
-                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="3">Pilih Foto</button>
-                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="3" title="Hapus PIC 3">✕</button>
+                <div id="acc-pic-ctrl-3" class="acc-pic-ctrl hidden">
+                  <img id="acc-pic-prev-3" class="acc-pic-thumb hidden" alt="Foto 3" />
+                  <div id="acc-pic-label-3" class="mono" style="flex:1;min-width:0;font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="3" style="padding:4px 8px;font-size:11px;">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="3" title="Hapus Foto" style="padding:4px 7px;font-size:11px;">✕</button>
                   <input id="acc-pic-input-3" type="file" accept="image/*" class="hidden" />
                 </div>
-                <div class="acc-pic-ctrl">
-                  <img id="acc-pic-prev-4" class="acc-pic-thumb hidden" alt="PIC 4" />
-                  <div style="flex:1;min-width:0;font-size:11px;font-weight:700;">PIC 4</div>
-                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="4">Pilih Foto</button>
-                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="4" title="Hapus PIC 4">✕</button>
+                <div id="acc-pic-ctrl-4" class="acc-pic-ctrl hidden">
+                  <img id="acc-pic-prev-4" class="acc-pic-thumb hidden" alt="Foto 4" />
+                  <div id="acc-pic-label-4" class="mono" style="flex:1;min-width:0;font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+                  <button class="btn btn-soft btn-sm acc-pic-upload-btn" type="button" data-pic-slot="4" style="padding:4px 8px;font-size:11px;">Pilih Foto</button>
+                  <button class="btn btn-outline btn-sm acc-pic-del-btn" type="button" data-pic-slot="4" title="Hapus Foto" style="padding:4px 7px;font-size:11px;">✕</button>
                   <input id="acc-pic-input-4" type="file" accept="image/*" class="hidden" />
                 </div>
               </div>
@@ -3020,6 +3102,7 @@
           <option value="ALL">Semua</option>
           <option value="TSN">TSN</option>
           <option value="MOB">MOB</option>
+          <option value="TRADE IN">TRADE IN</option>
           <option value="GRADE">GRADE</option>
           <option value="ACC PANEL">ACC PANEL</option>
         </select>
@@ -3062,13 +3145,15 @@
         <input id="set-sj-wa-target" class="input mono" type="text" placeholder="Contoh: 6282216415215 (pisahkan koma jika >1)" />
       </div>
       <div class="ttd-box">
-        <div style="font-size:11.5px;font-weight:800;color:var(--text);margin-bottom:6px;text-transform:uppercase;">Tanda Tangan Form Grade (Google Sheet)</div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--text);margin-bottom:6px;text-transform:uppercase;">Pengaturan Tanda Tangan &amp; Disetujui Oleh (Online Google Sheet)</div>
         <div class="field" style="margin-bottom:8px;">
           <label for="set-ttd-slot">POSISI PENANDA TANGAN</label>
           <select id="set-ttd-slot" class="select">
-            <option value="1">Di Buat Oleh</option>
-            <option value="2">Mengetahui</option>
-            <option value="3">Menyetujui</option>
+            <option value="1">Di Buat Oleh (Semua Form)</option>
+            <option value="2">Mengetahui (Grade BS)</option>
+            <option value="3">Menyetujui (Grade BS)</option>
+            <option value="acc3">Disetujui Oleh — ACC PANEL</option>
+            <option value="sj3">Disetujui Oleh — Surat Jalan (TSN / MOB / TRADE IN)</option>
           </select>
         </div>
         <div class="sj-grid" style="margin-bottom:6px;">
@@ -3083,11 +3168,13 @@
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:6px;">PREVIEW TTD TERSIMPAN:</div>
         <div id="set-ttd-prev" class="ttd-prev-box"><span style="font-size:11px;color:var(--text-muted);">Belum ada TTD</span></div>
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:8px;">TULIS TANDA TANGAN DI CANVAS:</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:8px;">TULIS DI CANVAS ATAU UPLOAD FOTO TTD (OTOMATIS TRANSPARAN):</div>
         <div class="ttd-canvas-wrap">
           <canvas id="set-ttd-canvas" width="420" height="130"></canvas>
         </div>
         <div class="btn-row" style="margin-top:8px;">
+          <button id="set-ttd-upload-btn" class="btn btn-outline btn-sm" type="button">Upload TTD</button>
+          <input id="set-ttd-upload-input" type="file" accept="image/*" class="hidden" />
           <button id="set-ttd-clear" class="btn btn-outline btn-sm" type="button">Bersihkan</button>
           <button id="set-ttd-erase" class="btn btn-danger btn-sm" type="button">Hapus TTD</button>
           <button id="set-ttd-save" class="btn btn-soft btn-sm" style="margin-left:auto;" type="button">Simpan TTD ke Sheet</button>
@@ -3227,6 +3314,7 @@
       const LAST_TSP_KEY = 'scaner_last_tsn_tsp';
       const SJ_PREFS_KEY = 'scaner_sj_prefs_v1';
       const TTD_CONFIG_KEY = 'TTD_GRADE_TSM';
+      const TTD_SJ_ACC_CONFIG_KEY = 'TTD_SJ_ACC_TSM';
       const DEFAULT_TTD_GRADE = {
         sig1: '',
         name1: 'Baut Adhi W',
@@ -3236,7 +3324,13 @@
         role2: 'Area Service',
         sig3: '',
         name3: 'Ferry Ediyanto',
-        role3: 'District Manager'
+        role3: 'District Manager',
+        sigAcc3: '',
+        nameAcc3: 'Ferry Ediyanto',
+        roleAcc3: 'District Manager',
+        sigSj3: '',
+        nameSj3: '',
+        roleSj3: ''
       };
 
       // =========================================================
@@ -3249,6 +3343,7 @@
         tsnListData: [],
         mobListData: [],
         accListData: [],
+        accPdfRows: [],
         tdListData: [],
         tdSelectedOriginalSeri: '',
         tdFormSource: 'td',
@@ -3263,7 +3358,7 @@
         accNote: '',
         sjHistoryData: [],
         sjPickSelected: new Set(),
-        berandaModule: 'grafik',
+        berandaModule: 'pending',
         scanner: {
           active: false,
           mode: 'home',
@@ -4140,7 +4235,7 @@
         $('btn-slider-settings').classList.toggle('hidden', !isSoAdmin);
         $('modal-settings').classList.add('hidden');
         $('slider-group-so').classList.remove('hidden');
-        $('nav-scan-label').textContent = 'MENU SCAN';
+        $('nav-scan-label').textContent = 'Menu Scan';
         $('bm-pending-scope').value = 'user';
 
         populateTeknisiSelect();
@@ -4154,7 +4249,7 @@
         if (!isDesktop()) armSliderTrap();
 
         if (found.role === 'BERANDA') {
-          navigateTo('grafik', { keepSlider: true });
+          navigateTo('pending', { keepSlider: true });
         } else {
           navigateTo('home', { keepSlider: true });
         }
@@ -4185,7 +4280,7 @@
       }
 
       const SO_SUBMENU_KEYS = new Set(['home', 'sudah_scan', 'belum_scan', 'tukar_seri', 'mob', 'acc_panel', 'tidak_terdaftar', 'laporan']);
-      const TEKNISI_SUBMENU_KEYS = new Set(['grafik', 'pending', 'insentif', 'output', 'notifikasi', 'absen', 'link']);
+      const TEKNISI_SUBMENU_KEYS = new Set(['pending', 'insentif', 'output', 'notifikasi', 'absen', 'link']);
 
       function setSubmenuOpen(btnId, subId, forceOpen) {
         const btn = $(btnId);
@@ -4269,6 +4364,7 @@
             ? parseLaporanRowsHtml(lapRes.value)
             : [];
           const mobRows = lapRows.filter((r) => String(r.ket || '').trim().toUpperCase() === 'FIN RTR');
+          const tradeInRows = lapRows.filter((r) => isFinRtrTrdKet(r.ket));
           const accRows = lapRows.filter((r) => {
             const k = String(r.ket || '').trim().toUpperCase();
             return k.startsWith('TGG') || k.includes('PANEL PECAH');
@@ -4286,6 +4382,7 @@
           });
 
           const mobCount = mobRows.length;
+          const tradeInCount = tradeInRows.length;
           const accCount = accRows.length;
           const tsnCount = Math.max(Number(tsn) || 0, Array.isArray(finTsnArr) ? finTsnArr.length : 0);
           const gradeCount = gradeSet.size;
@@ -4296,7 +4393,7 @@
           setSjSliderBadge('nav-badge-sj-tsn', tsnCount);
           setSjSliderBadge('nav-badge-sj-mob', mobCount);
           setSjSliderBadge('nav-badge-sj-tsp', 0);
-          setSjSliderBadge('nav-badge-sj-trade-in', 0);
+          setSjSliderBadge('nav-badge-sj-trade-in', tradeInCount);
           setSjSliderBadge('nav-badge-sj-acc-panel', accCount);
           setSjSliderBadge('nav-badge-sj-grade-bs', gradeCount);
         } catch (err) {
@@ -4785,6 +4882,7 @@
       // =========================================================
       const ICON_EDIT_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
       const ICON_TRASH_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+      const ICON_PDF_DOWNLOAD_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 15.5 12 18l2.5-2.5"/></svg>';
 
       function parseReportExtraMap(html) {
         const map = new Map();
@@ -4870,10 +4968,10 @@
               <div class="item-type">${escapeHtml(item.type || '-')}</div>
               <div class="item-seri mono">${escapeHtml(item.no_seri || '-')}</div>
               <div class="item-meta">
-                <span>📅 ${escapeHtml(item.tanggal || '-')}</span>
-                <span>🔧 ${escapeHtml(item.layanan || '-')}</span>
-                ${ket ? `<span>📝 ${escapeHtml(ket)}</span>` : ''}
-                ${(isTdEntry && item._ketF) ? `<span>🏷 ${escapeHtml(item._ketF)}</span>` : ''}
+                <span>${escapeHtml(item.tanggal || '-')}</span>
+                <span>· ${escapeHtml(item.layanan || '-')}</span>
+                ${ket ? `<span>· ${escapeHtml(ket)}</span>` : ''}
+                ${(isTdEntry && item._ketF) ? `<span>· ${escapeHtml(item._ketF)}</span>` : ''}
               </div>
             </div>
             <div class="btn-row" style="gap:5px;flex-shrink:0;">
@@ -5061,10 +5159,24 @@
         return rows;
       }
 
+      function normalizeKetTokens(v) {
+        return String(v || '').trim().toUpperCase().replace(/\s+/g, ' ');
+      }
+
+      function isFinRtrTrdKet(v) {
+        return normalizeKetTokens(v) === 'FIN RTR TRD';
+      }
+
       async function fetchFinRtrItems() {
         const html = await apiGet(API_SCANER, { mode: 'ambil_laporan' });
         const allRows = parseLaporanRowsHtml(html);
         return allRows.filter((r) => String(r.ket || '').trim().toUpperCase() === 'FIN RTR');
+      }
+
+      async function fetchFinRtrTrdItems() {
+        const html = await apiGet(API_SCANER, { mode: 'ambil_laporan' });
+        const allRows = parseLaporanRowsHtml(html);
+        return allRows.filter((r) => isFinRtrTrdKet(r.ket));
       }
 
       function populatePemilikSelect(selectEl, items, emptyLabel = '-- Pilih Nama Toko (Pemilik) --', preserveVal = '') {
@@ -5165,7 +5277,7 @@
             <div class="item-main">
               <div class="item-type">${escapeHtml(item.type || '-')}</div>
               <div class="item-seri mono">${escapeHtml(item.no_seri || '-')}</div>
-              <div class="item-meta">🏪 <strong>${escapeHtml(item.pemilik || '-')}</strong> · ${escapeHtml(item.layanan || '-')} · ${escapeHtml(item.status || '-')}</div>
+              <div class="item-meta"><strong>${escapeHtml(item.pemilik || '-')}</strong> · ${escapeHtml(item.layanan || '-')} · ${escapeHtml(item.status || '-')}</div>
               <div style="margin-top:4px;"><span class="pill pill-amber">${escapeHtml(item.ket || 'MOB')}</span></div>
             </div>
             <button type="button" class="btn btn-soft btn-sm mob-btn-card-sj" style="flex-shrink:0;" title="Cetak SJ MOB Toko Ini">🚚 SJ</button>
@@ -5237,13 +5349,44 @@
         await loadAccPanelList();
       }
 
+      function findAccPanelPdfForItem(item, pdfRows = state.accPdfRows) {
+        const list = Array.isArray(pdfRows) ? pdfRows : [];
+        if (!list.length || !item) return null;
+        const seriUp = String(item.no_seri || '').trim().toUpperCase();
+        const typeUp = String(item.type || '').trim().toUpperCase();
+        const accRows = list.filter((r) => {
+          const j = String(r.JENIS_FORM || r.jenis_form || '').toUpperCase();
+          const fn = String(r.NAMA_FILE || r.nama_file || '').toUpperCase();
+          return j.includes('ACC PANEL') || fn.startsWith('ACC_PANEL');
+        }).slice().reverse();
+        if (seriUp) {
+          const hitSeri = accRows.find((r) => {
+            const hay = `${r.PERIHAL || r.perihal || ''} ${r.NAMA_FILE || r.nama_file || ''}`.toUpperCase();
+            return hay.includes(seriUp);
+          });
+          if (hitSeri) return hitSeri;
+        }
+        if (!seriUp && typeUp) {
+          const hitType = accRows.find((r) => {
+            const hay = `${r.PERIHAL || r.perihal || ''} ${r.NAMA_FILE || r.nama_file || ''}`.toUpperCase();
+            return hay.includes(typeUp);
+          });
+          if (hitType) return hitType;
+        }
+        return null;
+      }
+
       async function loadAccPanelList() {
         const listEl = $('acc-items');
         listEl.innerHTML = '';
         showLoader('Memuat data Panel Pecah...');
         try {
-          const items = await fetchPanelPecahItems();
+          const [items, rekapRes] = await Promise.all([
+            fetchPanelPecahItems(),
+            fetchRekapPdfRows().catch(() => ({ rows: [] }))
+          ]);
           state.accListData = items;
+          state.accPdfRows = Array.isArray(rekapRes?.rows) ? rekapRes.rows : [];
           setSjSliderBadge('nav-badge-acc-panel', items.length);
           setSjSliderBadge('nav-badge-sj-acc-panel', items.length);
           renderAccPanelList();
@@ -5256,6 +5399,7 @@
 
       function showAccPanelDetail(item) {
         $('row-detail-title').textContent = 'Detail Panel Pecah (ACC Panel)';
+        const matchedPdf = findAccPanelPdfForItem(item);
         const fields = [
           ['TGL. OS', item.tglOs || '-'],
           ['NO. OS / SCL', item.scl || '-'],
@@ -5263,7 +5407,8 @@
           ['TYPE', item.type || '-'],
           ['NAMA PEMILIK', item.pemilik || '-'],
           ['STATUS', item.status || '-'],
-          ['KETERANGAN', item.ket || '-']
+          ['KETERANGAN', item.ket || '-'],
+          ...(matchedPdf ? [['SURAT PDF', matchedPdf.NO_SURAT || matchedPdf.NAMA_FILE || 'Tersedia']] : [])
         ];
         $('row-detail-list').innerHTML = fields.map(([k, v]) => `
           <div class="kv-row">
@@ -5272,16 +5417,22 @@
           </div>
         `).join('') + `
           <div class="btn-row" style="margin-top:12px;">
-            <button id="acc-detail-form-btn" class="btn btn-primary" style="flex:1;" type="button">📋 Buka Form ACC Panel</button>
+            ${matchedPdf
+              ? `<button id="acc-detail-pdf-btn" class="btn btn-outline" type="button" style="flex:1;color:#b91c1c;border-color:#fecaca;display:inline-flex;align-items:center;justify-content:center;gap:6px;" title="Unduh PDF">${ICON_PDF_DOWNLOAD_SVG} Unduh PDF</button>`
+              : `<button id="acc-detail-form-btn" class="btn btn-primary" style="flex:1;" type="button">📋 Buka Form ACC Panel</button>`}
           </div>
         `;
         const formBtn = $('acc-detail-form-btn');
         if (formBtn) {
           formBtn.addEventListener('click', () => {
             closeModalEl($('modal-row-detail'));
-            setActiveNav('sj_acc_panel');
+            setActiveNav('acc_panel');
             openSuratJalan('sj_acc_panel');
           });
+        }
+        const pdfBtn = $('acc-detail-pdf-btn');
+        if (pdfBtn && matchedPdf) {
+          pdfBtn.addEventListener('click', () => triggerDrivePdfDownload(matchedPdf));
         }
         $('modal-row-detail').classList.remove('hidden');
         armModalTrap();
@@ -5301,22 +5452,40 @@
           return;
         }
         filtered.forEach((item) => {
+          const matchedPdf = findAccPanelPdfForItem(item);
           const card = document.createElement('div');
           card.className = 'item-card';
           card.innerHTML = `
             <div class="item-main">
               <div class="item-type">${escapeHtml(item.type || '-')}</div>
               <div class="item-seri mono">${escapeHtml(item.no_seri || '-')}${item.scl ? ` · ${escapeHtml(item.scl)}` : ''}</div>
-              <div class="item-meta">🏪 <strong>${escapeHtml(item.pemilik || '-')}</strong>${item.tglOs ? ` · ${escapeHtml(item.tglOs)}` : ''}</div>
-              <div style="margin-top:4px;"><span class="pill pill-amber">${escapeHtml(item.ket || 'PANEL PECAH')}</span></div>
+              <div class="item-meta"><strong>${escapeHtml(item.pemilik || '-')}</strong>${item.tglOs ? ` · ${escapeHtml(item.tglOs)}` : ''}</div>
+              <div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="pill pill-amber">${escapeHtml(item.ket || 'PANEL PECAH')}</span>
+                ${matchedPdf ? `<span class="pill pill-green mono" style="font-size:10px;">PDF: ${escapeHtml(matchedPdf.NO_SURAT || 'Ada')}</span>` : ''}
+              </div>
             </div>
-            <button type="button" class="btn btn-soft btn-sm acc-btn-card-form" style="flex-shrink:0;" title="Buka Form ACC Panel">📋 Form</button>
+            <div class="btn-row" style="gap:6px;flex-shrink:0;align-items:center;">
+              ${matchedPdf
+                ? `<button type="button" class="btn btn-outline btn-sm acc-btn-dl-pdf" title="Unduh PDF ${escapeHtml(matchedPdf.NO_SURAT || '')}" aria-label="Unduh PDF" style="color:#b91c1c;background:#fef2f2;border-color:#fecaca;padding:5px 8px;display:inline-flex;align-items:center;justify-content:center;">${ICON_PDF_DOWNLOAD_SVG}</button>`
+                : `<button type="button" class="btn btn-soft btn-sm acc-btn-card-form" style="flex-shrink:0;" title="Buka Form ACC Panel">Form</button>`}
+            </div>
           `;
-          card.querySelector('.acc-btn-card-form').addEventListener('click', (e) => {
-            e.stopPropagation();
-            setActiveNav('sj_acc_panel');
-            openSuratJalan('sj_acc_panel');
-          });
+          const pdfBtn = card.querySelector('.acc-btn-dl-pdf');
+          if (pdfBtn && matchedPdf) {
+            pdfBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              triggerDrivePdfDownload(matchedPdf);
+            });
+          }
+          const cardFormBtn = card.querySelector('.acc-btn-card-form');
+          if (cardFormBtn) {
+            cardFormBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              setActiveNav('acc_panel');
+              openSuratJalan('sj_acc_panel');
+            });
+          }
           card.addEventListener('click', () => showAccPanelDetail(item));
           listEl.appendChild(card);
         });
@@ -5850,6 +6019,7 @@
         populateSjTxSelect();
         const prefs = safeJsonParse(localStorage.getItem(SJ_PREFS_KEY) || '', null);
         const isMob = (subKey === 'sj_mob');
+        const isTradeIn = (subKey === 'sj_trade_in');
         const isInt = (subKey === 'sj_grade_bs' || subKey === 'sj_acc_panel');
         const site = prefs?.cabang || 'TSM';
         $('sj-no').value = formatSuratNoByTrack(1, isInt ? 'INT' : 'SRV', site, new Date());
@@ -5858,7 +6028,7 @@
         $('sj-cabang').value = site;
         $('sj-dibuat').value = prefs?.dibuat || '';
         $('sj-disetujui').value = prefs?.disetujui || '';
-        $('sj-tx-type').value = isMob ? '4' : '1';
+        $('sj-tx-type').value = (isMob || isTradeIn) ? '4' : '1';
         state.sjItems = [];
         $('sj-picker-card').classList.add('hidden');
       }
@@ -5870,9 +6040,8 @@
           styleEl.id = 'sj-dynamic-print-style';
           document.head.appendChild(styleEl);
         }
-        styleEl.textContent = isLandscape
-          ? '@media print { @page { size: A4 landscape; margin: 0mm; } }'
-          : '@media print { @page { size: A4 portrait; margin: 0mm; } }';
+        const dir = isLandscape ? 'A4 landscape' : 'A4 portrait';
+        styleEl.textContent = `@page { size: ${dir}; margin: 0mm; }\n@media print { @page { size: ${dir}; margin: 0mm; } }`;
       }
 
       const SJ_SUBMENU_LABELS = {
@@ -5886,8 +6055,20 @@
 
       function renderAccPicControls() {
         for (let s = 1; s <= 4; s++) {
+          const ctrl = $(`acc-pic-ctrl-${s}`);
+          const lbl = $(`acc-pic-label-${s}`);
           const prev = $(`acc-pic-prev-${s}`);
           const src = state.accPics[s] || '';
+          const item = state.sjItems[s - 1];
+          const seriLabel = item
+            ? [item.typeKeluar, item.seri].map((v) => String(v || '').trim()).filter(Boolean).join(' / ')
+            : '';
+          const visible = Boolean(item || src || (s === 1 && state.sjItems.length === 0));
+          if (ctrl) ctrl.classList.toggle('hidden', !visible);
+          if (lbl) {
+            lbl.textContent = seriLabel || (s === 1 && !item ? 'Foto Panel' : `Tambahan #${s}`);
+            lbl.title = lbl.textContent;
+          }
           if (prev) {
             prev.src = src || '';
             prev.classList.toggle('hidden', !src);
@@ -5898,19 +6079,24 @@
       async function openSuratJalan(subKey = 'sj_tsn', opts = {}) {
         const label = SJ_SUBMENU_LABELS[subKey] || 'TSN';
         state.currentPage = subKey;
-        showSection('page-surat-jalan');
-        $('sj-submenu').classList.remove('hidden');
-        $('btn-sj-menu').classList.add('expanded');
-        $('btn-sj-menu').setAttribute('aria-expanded', 'true');
-        $('topbar-subtitle').textContent = `Cetak Surat Jalan — ${label}`;
-
         const isTsn = (subKey === 'sj_tsn');
         const isMob = (subKey === 'sj_mob');
+        const isTradeIn = (subKey === 'sj_trade_in');
         const isGrade = (subKey === 'sj_grade_bs');
         const isAccPanel = (subKey === 'sj_acc_panel');
+        showSection('page-surat-jalan');
+        if (isAccPanel) {
+          setActiveNav('acc_panel');
+          setSubmenuOpen('btn-so-menu', 'so-submenu', true);
+        } else {
+          $('sj-submenu').classList.remove('hidden');
+          $('btn-sj-menu').classList.add('expanded');
+          $('btn-sj-menu').setAttribute('aria-expanded', 'true');
+        }
+        $('topbar-subtitle').textContent = isAccPanel ? 'Acc Panel — Form Pemeriksaan' : `Cetak Surat Jalan — ${label}`;
         syncSjPrintOrientation(isAccPanel);
 
-        if (!isTsn && !isMob && !isGrade && !isAccPanel) {
+        if (!isTsn && !isMob && !isTradeIn && !isGrade && !isAccPanel) {
           $('sj-tsn-panel').classList.add('hidden');
           $('sj-coming-soon').classList.remove('hidden');
           $('sj-cs-title').textContent = `Cetak Surat Jalan — ${label}`;
@@ -5922,13 +6108,13 @@
         $('sj-tsn-panel').classList.remove('hidden');
         $('sj-panel-title').textContent = isAccPanel
           ? '🧩 Form ACC PANEL — Pemeriksaan Panel Pecah'
-          : (isGrade ? '📋 Form GRADE — Pemeriksaan Barang Cacat' : (isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)'));
+          : (isGrade ? '📋 Form GRADE — Pemeriksaan Barang Cacat' : (isTradeIn ? '🚚 Cetak Surat Jalan (TRADE IN)' : (isMob ? '🚚 Cetak Surat Jalan (MOB)' : '🚚 Cetak Surat Jalan (TSN)')));
         $('sj-btn-load-tsn').textContent = isAccPanel
           ? 'Muat Panel Pecah'
-          : (isGrade ? 'Muat Data GRADE' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri'));
+          : (isGrade ? 'Muat Data GRADE' : (isTradeIn ? 'Muat Trade In' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri')));
         $('sj-pick-title').textContent = isAccPanel
           ? 'Pilih Barang Panel Pecah'
-          : (isGrade ? 'Pilih Barang GRADE' : (isMob ? 'Pilih Barang MOB' : 'Pilih Barang dari Tukar No Seri'));
+          : (isGrade ? 'Pilih Barang GRADE' : (isTradeIn ? 'Pilih Barang Trade In' : (isMob ? 'Pilih Barang MOB' : 'Pilih Barang dari Tukar No Seri')));
         $('sj-mob-pemilik-wrap').classList.toggle('hidden', !isMob);
         $('sj-acc-panel-extra').classList.toggle('hidden', !isAccPanel);
         ['sj-tujuan-wrap', 'sj-dibuat-wrap', 'sj-disetujui-wrap', 'sj-tx-wrap'].forEach((id) => {
@@ -5958,6 +6144,12 @@
             syncLatestSuratNo('INT'),
             fetchTtdConfigFromSheet().then(renderSjPreview).catch(() => {})
           ]);
+        } else if (isTradeIn) {
+          await Promise.all([
+            loadSjTradeInData(true, false),
+            syncLatestSuratNo('SRV'),
+            fetchTtdConfigFromSheet().then(renderSjPreview).catch(() => {})
+          ]);
         } else if (isMob) {
           await Promise.all([
             loadSjMobData(true, opts.pemilik || '', false),
@@ -5983,7 +6175,17 @@
 
       function getTtdGradeConfig() {
         const stored = safeJsonParse(localStorage.getItem(STORAGE_KEYS.ttdGradeConfig) || '', null);
-        return { ...DEFAULT_TTD_GRADE, ...(stored && typeof stored === 'object' ? stored : {}) };
+        const s = (stored && typeof stored === 'object') ? stored : {};
+        return {
+          ...DEFAULT_TTD_GRADE,
+          ...s,
+          sigAcc3: s.sigAcc3 !== undefined ? s.sigAcc3 : (s.sig3 || DEFAULT_TTD_GRADE.sig3),
+          nameAcc3: s.nameAcc3 !== undefined ? s.nameAcc3 : (s.name3 || DEFAULT_TTD_GRADE.name3),
+          roleAcc3: s.roleAcc3 !== undefined ? s.roleAcc3 : (s.role3 || DEFAULT_TTD_GRADE.role3),
+          sigSj3: s.sigSj3 !== undefined ? s.sigSj3 : '',
+          nameSj3: s.nameSj3 !== undefined ? s.nameSj3 : '',
+          roleSj3: s.roleSj3 !== undefined ? s.roleSj3 : ''
+        };
       }
 
       function saveTtdGradeConfigLocal(cfg) {
@@ -5997,61 +6199,112 @@
         const wrap = $('sj-items-list');
         wrap.innerHTML = '';
         const isMob = (state.currentPage === 'sj_mob');
+        const isTradeIn = (state.currentPage === 'sj_trade_in');
         const isGrade = (state.currentPage === 'sj_grade_bs');
         const isAccPanel = (state.currentPage === 'sj_acc_panel');
         if (state.sjItems.length === 0) {
-          const loadLabel = isAccPanel ? 'Muat Panel Pecah' : (isGrade ? 'Muat Data GRADE' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri'));
+          const loadLabel = isAccPanel ? 'Muat Panel Pecah' : (isGrade ? 'Muat Data GRADE' : (isTradeIn ? 'Muat Trade In' : (isMob ? 'Muat Data MOB' : 'Muat Tukar Seri')));
           const hint = isMob ? 'Pilih <strong>Nama Toko (Pemilik)</strong>, atau klik ' : 'Klik ';
           wrap.innerHTML = `<div style="text-align:center;padding:14px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-muted);font-size:12px;">Belum ada barang. ${hint}<strong>${loadLabel}</strong> atau <strong>+ Baris Manual</strong>.</div>`;
+          if (isAccPanel) renderAccPicControls();
           return;
         }
+        const tableWrap = document.createElement('div');
+        tableWrap.className = 'sj-items-table-wrap';
+        const table = document.createElement('table');
+        table.className = 'sj-items-table';
+
+        if (isAccPanel) {
+          table.style.minWidth = '780px';
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th style="text-align:center;width:34px;">NO</th>
+                <th style="width:86px;">TGL OS</th>
+                <th style="width:136px;">NO. OS</th>
+                <th style="width:118px;">TYPE</th>
+                <th style="width:116px;">NO. SERI</th>
+                <th style="width:132px;">PEMILIK</th>
+                <th style="width:66px;">DUS</th>
+                <th style="width:94px;">UNIT</th>
+                <th style="width:46px;text-align:center;">ACC</th>
+                <th style="width:60px;text-align:center;">TDK GRS</th>
+                <th style="text-align:center;width:40px;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
+        } else if (isGrade) {
+          table.style.minWidth = '740px';
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th style="text-align:center;width:34px;">NO</th>
+                <th style="width:86px;">TGL OS</th>
+                <th style="width:136px;">NO. OS</th>
+                <th style="width:116px;">TYPE</th>
+                <th style="width:116px;">NO. SERI</th>
+                <th style="width:128px;">PEMILIK</th>
+                <th>KELUHAN</th>
+                <th style="width:46px;text-align:center;">GRD</th>
+                <th style="text-align:center;width:40px;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
+        } else {
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th style="text-align:center;width:34px;">NO</th>
+                <th>TYPE BARANG</th>
+                <th style="width:58px;text-align:center;">QTY</th>
+                <th style="width:136px;">NO SERI</th>
+                <th style="width:152px;">NO SCL / KET</th>
+                <th style="text-align:center;width:40px;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
+        }
+
+        const tbody = table.querySelector('tbody');
         state.sjItems.forEach((item, idx) => {
-          const card = document.createElement('div');
-          card.className = 'sj-item-card';
+          const tr = document.createElement('tr');
           if (isAccPanel) {
-            card.innerHTML = `
-              <div class="acc-item-grid">
-                <input class="input" data-f="tglOs" type="text" placeholder="Tgl OS" value="${escapeHtml(item.tglOs || '')}" />
-                <input class="input mono" data-f="scl" type="text" placeholder="No. OS (SCL)" value="${escapeHtml(item.scl || '')}" />
-                <input class="input" data-f="typeKeluar" type="text" placeholder="Type Barang" value="${escapeHtml(item.typeKeluar || '')}" />
-                <input class="input mono" data-f="seri" type="text" placeholder="No. Seri" value="${escapeHtml(item.seri || '')}" />
-                <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
-              </div>
-              <div class="acc-item-grid-row2">
-                <input class="input" data-f="statusToko" type="text" placeholder="Status (STOK TOKO)" value="${escapeHtml(item.statusToko || 'STOK TOKO')}" />
-                <input class="input" data-f="pemilik" type="text" placeholder="Nama Pemilik / Toko" value="${escapeHtml(item.pemilik || '')}" />
-                <input class="input" data-f="kota" type="text" placeholder="Kota" value="${escapeHtml(item.kota || '')}" />
-                <input class="input" data-f="kelengkapan" type="text" placeholder="Kelengkapan" value="${escapeHtml(item.kelengkapan || 'LENGKAP')}" />
-              </div>
-              <div class="acc-item-grid-row3">
-                <input class="input" data-f="kondisiDus" type="text" placeholder="Kondisi Dus" value="${escapeHtml(item.kondisiDus || 'BAIK')}" />
-                <input class="input" data-f="kondisiUnit" type="text" placeholder="Kondisi Unit" value="${escapeHtml(item.kondisiUnit || 'PANEL PECAH')}" />
-                <input class="input" data-f="acc" type="text" placeholder="ACC" style="text-align:center;font-weight:700;" value="${escapeHtml(item.acc ?? 'V')}" />
-                <input class="input" data-f="tdkGaransi" type="text" placeholder="Tdk Grs" style="text-align:center;" value="${escapeHtml(item.tdkGaransi || '')}" />
-              </div>
+            tr.innerHTML = `
+              <td class="sj-items-no">${idx + 1}</td>
+              <td><input class="sj-cell-input" data-f="tglOs" type="text" placeholder="DD/MM/YYYY" value="${escapeHtml(item.tglOs || '')}" /></td>
+              <td><input class="sj-cell-input mono" data-f="scl" type="text" placeholder="No. OS" value="${escapeHtml(item.scl || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="typeKeluar" type="text" placeholder="Type" value="${escapeHtml(item.typeKeluar || '')}" /></td>
+              <td><input class="sj-cell-input mono" data-f="seri" type="text" placeholder="No. Seri" value="${escapeHtml(item.seri || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="pemilik" type="text" placeholder="Pemilik" value="${escapeHtml(item.pemilik || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="kondisiDus" type="text" placeholder="BAIK" value="${escapeHtml(item.kondisiDus || 'BAIK')}" /></td>
+              <td><input class="sj-cell-input" data-f="kondisiUnit" type="text" placeholder="PANEL PECAH" value="${escapeHtml(item.kondisiUnit || 'PANEL PECAH')}" /></td>
+              <td><input class="sj-cell-input" data-f="acc" type="text" style="text-align:center;font-weight:700;" value="${escapeHtml(item.acc ?? 'V')}" /></td>
+              <td><input class="sj-cell-input" data-f="tdkGaransi" type="text" style="text-align:center;" value="${escapeHtml(item.tdkGaransi || '')}" /></td>
+              <td class="sj-cell-del-wrap"><button class="btn btn-danger btn-sm sj-cell-del" type="button" title="Hapus Baris">✕</button></td>
             `;
-            card.querySelectorAll('input[data-f]').forEach((inp) => {
+            tr.querySelectorAll('input[data-f]').forEach((inp) => {
               inp.addEventListener('input', () => {
                 state.sjItems[idx][inp.dataset.f] = inp.value;
+                if (inp.dataset.f === 'typeKeluar' || inp.dataset.f === 'seri') renderAccPicControls();
                 renderSjPreview();
               });
             });
           } else if (isGrade) {
-            card.innerHTML = `
-              <div class="grd-item-grid">
-                <input class="input" data-f="tglOs" type="text" placeholder="Tgl OS" value="${escapeHtml(item.tglOs || '')}" />
-                <input class="input mono" data-f="scl" type="text" placeholder="No. OS (SCL)" value="${escapeHtml(item.scl || '')}" />
-                <input class="input" data-f="typeKeluar" type="text" placeholder="Type Barang" value="${escapeHtml(item.typeKeluar || '')}" />
-                <input class="input mono" data-f="seri" type="text" placeholder="No. Seri" value="${escapeHtml(item.seri || '')}" />
-                <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
-              </div>
-              <div class="grd-item-grid-row2">
-                <input class="input" data-f="pemilik" type="text" placeholder="Nama Pemilik / Toko" value="${escapeHtml(item.pemilik || '')}" />
-                <input class="input" data-f="keluhan" type="text" placeholder="Keluhan (cth: B BODI PENYOK)" value="${escapeHtml(item.keluhan || '')}" />
-                <input class="input" data-f="grade" type="text" maxlength="2" placeholder="Grade" style="text-align:center;font-weight:700;" value="${escapeHtml(item.grade || '')}" />
-              </div>
+            tr.innerHTML = `
+              <td class="sj-items-no">${idx + 1}</td>
+              <td><input class="sj-cell-input" data-f="tglOs" type="text" placeholder="DD/MM/YYYY" value="${escapeHtml(item.tglOs || '')}" /></td>
+              <td><input class="sj-cell-input mono" data-f="scl" type="text" placeholder="No. OS" value="${escapeHtml(item.scl || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="typeKeluar" type="text" placeholder="Type" value="${escapeHtml(item.typeKeluar || '')}" /></td>
+              <td><input class="sj-cell-input mono" data-f="seri" type="text" placeholder="No. Seri" value="${escapeHtml(item.seri || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="pemilik" type="text" placeholder="Pemilik" value="${escapeHtml(item.pemilik || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="keluhan" type="text" placeholder="cth: B BODI PENYOK" value="${escapeHtml(item.keluhan || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="grade" type="text" maxlength="2" style="text-align:center;font-weight:700;" value="${escapeHtml(item.grade || '')}" /></td>
+              <td class="sj-cell-del-wrap"><button class="btn btn-danger btn-sm sj-cell-del" type="button" title="Hapus Baris">✕</button></td>
             `;
-            card.querySelectorAll('input[data-f]').forEach((inp) => {
+            tr.querySelectorAll('input[data-f]').forEach((inp) => {
               inp.addEventListener('input', () => {
                 const f = inp.dataset.f;
                 state.sjItems[idx][f] = inp.value;
@@ -6059,23 +6312,22 @@
                   const parsed = parseGradeAndKeluhan(inp.value);
                   state.sjItems[idx].grade = parsed.grade;
                   state.sjItems[idx].ketCacat = parsed.ket;
-                  const gInp = card.querySelector('input[data-f="grade"]');
+                  const gInp = tr.querySelector('input[data-f="grade"]');
                   if (gInp) gInp.value = parsed.grade;
                 }
                 renderSjPreview();
               });
             });
           } else {
-            card.innerHTML = `
-              <div class="sj-item-grid">
-                <input class="input sj-col-type" data-f="typeKeluar" type="text" placeholder="Type Keluar" value="${escapeHtml(item.typeKeluar || '')}" />
-                <input class="input" data-f="qtyOut" type="number" min="1" placeholder="Qty" value="${escapeHtml(String(item.qtyOut ?? 1))}" />
-                <input class="input mono" data-f="seri" type="text" placeholder="No Seri" value="${escapeHtml(item.seri || '')}" />
-                <input class="input mono" data-f="scl" type="text" placeholder="No SCL / Ket" value="${escapeHtml(item.scl || '')}" />
-                <button class="btn btn-danger btn-sm sj-col-del" type="button" title="Hapus Baris">✕</button>
-              </div>
+            tr.innerHTML = `
+              <td class="sj-items-no">${idx + 1}</td>
+              <td><input class="sj-cell-input" data-f="typeKeluar" type="text" placeholder="Type Barang" value="${escapeHtml(item.typeKeluar || '')}" /></td>
+              <td><input class="sj-cell-input" data-f="qtyOut" type="number" min="1" style="text-align:center;" value="${escapeHtml(String(item.qtyOut ?? 1))}" /></td>
+              <td><input class="sj-cell-input mono" data-f="seri" type="text" placeholder="No Seri" value="${escapeHtml(item.seri || '')}" /></td>
+              <td><input class="sj-cell-input mono" data-f="scl" type="text" placeholder="No SCL / Ket" value="${escapeHtml(item.scl || '')}" /></td>
+              <td class="sj-cell-del-wrap"><button class="btn btn-danger btn-sm sj-cell-del" type="button" title="Hapus Baris">✕</button></td>
             `;
-            card.querySelectorAll('input[data-f]').forEach((inp) => {
+            tr.querySelectorAll('input[data-f]').forEach((inp) => {
               inp.addEventListener('input', () => {
                 const f = inp.dataset.f;
                 state.sjItems[idx][f] = f === 'qtyOut' ? Math.max(1, Number(inp.value) || 1) : inp.value;
@@ -6083,13 +6335,16 @@
               });
             });
           }
-          card.querySelector('.sj-col-del').addEventListener('click', () => {
+          tr.querySelector('.sj-cell-del').addEventListener('click', () => {
             state.sjItems.splice(idx, 1);
             renderSjItems();
             renderSjPreview();
           });
-          wrap.appendChild(card);
+          tbody.appendChild(tr);
         });
+        tableWrap.appendChild(table);
+        wrap.appendChild(tableWrap);
+        if (isAccPanel) renderAccPicControls();
       }
 
       function formatSjKeteranganHtml(it) {
@@ -6130,6 +6385,7 @@
       }
 
       function renderGradePreview() {
+        syncSjPrintOrientation(false);
         const sheet = $('sj-print-sheet');
         sheet.classList.remove('is-acc-panel');
         sheet.classList.add('is-grade');
@@ -6236,6 +6492,7 @@
       }
 
       function renderAccPanelPreview() {
+        syncSjPrintOrientation(true);
         const sheet = $('sj-print-sheet');
         sheet.classList.remove('is-grade');
         sheet.classList.add('is-acc-panel');
@@ -6283,11 +6540,10 @@
           const src = state.accPics[slot] || '';
           return `
             <div class="acc-photo-card">
-              <div class="acc-photo-slot" data-acc-slot="${slot}" title="Klik untuk upload Foto Panel #${slot}">
-                <span class="acc-photo-badge">PIC ${slot}</span>
+              <div class="acc-photo-slot" data-acc-slot="${slot}" title="Klik untuk upload foto">
                 ${src
-                  ? `<img src="${escapeHtml(src)}" alt="Foto Panel ${slot}" />`
-                  : `<div class="acc-photo-empty">Foto Panel #${slot} (klik untuk upload)</div>`}
+                  ? `<img src="${escapeHtml(src)}" alt="Foto Panel" />`
+                  : `<div class="acc-photo-empty">Klik untuk upload foto</div>`}
               </div>
               ${cap ? `<div class="acc-photo-cap">${escapeHtml(cap)}</div>` : ''}
             </div>
@@ -6367,7 +6623,7 @@
               <div class="grd-footer">
                 <div class="grd-sig-grid cols-2">
                   ${sigCellHtml('Dibuat oleh', ttd.sig1, ttd.name1, ttd.role1)}
-                  ${sigCellHtml('Menyetujui', ttd.sig3, ttd.name3, ttd.role3)}
+                  ${sigCellHtml('Menyetujui', ttd.sigAcc3, ttd.nameAcc3, ttd.roleAcc3)}
                 </div>
                 <div class="sj-bottom-meta" style="margin-top:6px;">
                   <div class="sj-printed-at">${escapeHtml(stamp)}</div>
@@ -6408,6 +6664,7 @@
           return;
         }
         $('sj-print-sheet').classList.remove('is-grade', 'is-acc-panel');
+        syncSjPrintOrientation(false);
         const no = $('sj-no').value.trim() || '-';
         const tgl = $('sj-tgl').value.trim() || '-';
         const tujuan = $('sj-tujuan').value.trim() || '(Kepala Gudang)';
@@ -6415,12 +6672,14 @@
         const ttd = getTtdGradeConfig();
         const dibuatRaw = $('sj-dibuat').value.trim();
         const disetujuiRaw = $('sj-disetujui').value.trim();
+        const sjSig3 = ttd.sigSj3 || '';
+        const sjName3 = String(ttd.nameSj3 || '').trim();
         const dibuatLabel = (dibuatRaw && dibuatRaw.toUpperCase() !== 'ADM SALES')
           ? `( ${dibuatRaw} )`
           : (ttd.name1 ? `( ${ttd.name1} )` : '( …………………………………… )');
         const disetujuiLabel = (disetujuiRaw && disetujuiRaw.toUpperCase() !== 'KEPALA')
           ? `( ${disetujuiRaw} )`
-          : (ttd.name3 ? `( ${ttd.name3} )` : '( …………………………………… )');
+          : (sjName3 ? `( ${sjName3} )` : '( …………………………………… )');
         const txIdx = Number($('sj-tx-type').value);
 
         const txRowsHtml = SJ_TX_OPTIONS.map((lbl, idx) => `
@@ -6505,7 +6764,7 @@
                 </div>
                 <div class="sj-sign-box">
                   <div>DISETUJUI</div>
-                  <div class="sj-sign-space">${ttd.sig3 ? `<img class="sj-sign-img" src="${escapeHtml(ttd.sig3)}" alt="TTD Disetujui" />` : ''}</div>
+                  <div class="sj-sign-space">${sjSig3 ? `<img class="sj-sign-img" src="${escapeHtml(sjSig3)}" alt="TTD Disetujui" />` : ''}</div>
                   <div class="sj-sign-role">${escapeHtml(disetujuiLabel)}</div>
                 </div>
               </div>
@@ -6925,11 +7184,62 @@
         }
       }
 
+      async function loadSjTradeInData(populateDirectly = false, openPicker = false) {
+        showLoader('Memuat data TRADE IN (FIN RTR TRD)...');
+        try {
+          const [rawList, sclMap] = await Promise.all([
+            fetchFinRtrTrdItems(),
+            buildSclLookupMap()
+          ]);
+          const list = (Array.isArray(rawList) ? rawList : []).map((it) => {
+            const seri = String(it.no_seri || '').trim();
+            return {
+              type: it.type || '',
+              no_seri: seri,
+              pemilik: String(it.pemilik || '').trim() || '-',
+              layanan: it.layanan || '',
+              status: it.status || '',
+              ket: it.ket || '',
+              scl: sclMap.get(seri.toUpperCase()) || ''
+            };
+          });
+          state.sjSudahList = list;
+          setSjSliderBadge('nav-badge-sj-trade-in', list.length);
+          state.sjPickSelected = new Set(list.map((it) => String(it.no_seri || '').trim() || `${it.type || ''}`));
+          if (populateDirectly) {
+            state.sjItems = list.map((it) => ({
+              typeKeluar: it.type || '',
+              qtyOut: 1,
+              typeMasuk: '',
+              qtyIn: '',
+              selisih: '',
+              seri: it.no_seri || '',
+              scl: it.scl || ''
+            }));
+            $('sj-picker-card').classList.add('hidden');
+            renderSjItems();
+            renderSjPreview();
+            return;
+          }
+          if (openPicker || !populateDirectly) {
+            $('sj-pick-search').value = '';
+            $('sj-picker-card').classList.remove('hidden');
+            renderSjPickerList();
+          }
+        } catch (err) {
+          toast('Gagal memuat data TRADE IN: ' + err.message, 'error');
+        } finally {
+          hideLoader();
+        }
+      }
+
       async function loadSjCurrentItems(autoOpenIfEmpty = false, populateDirectly = false) {
         if (state.currentPage === 'sj_acc_panel') {
           await loadSjAccPanelData(populateDirectly, !populateDirectly);
         } else if (state.currentPage === 'sj_grade_bs') {
           await loadSjGradeData(populateDirectly, !populateDirectly);
+        } else if (state.currentPage === 'sj_trade_in') {
+          await loadSjTradeInData(populateDirectly, !populateDirectly);
         } else if (state.currentPage === 'sj_mob') {
           await loadSjMobData(populateDirectly, $('sj-mob-pemilik').value, !populateDirectly);
         } else {
@@ -6950,7 +7260,9 @@
             ? 'Tidak ada data Panel Pecah.'
             : (state.currentPage === 'sj_grade_bs'
               ? 'Tidak ada data GRADE.'
-              : (state.currentPage === 'sj_mob' ? 'Tidak ada data MOB untuk toko ini.' : 'Tidak ada data Tukar Seri.'));
+              : (state.currentPage === 'sj_trade_in'
+                ? 'Tidak ada data TRADE IN (FIN RTR TRD).'
+                : (state.currentPage === 'sj_mob' ? 'Tidak ada data MOB untuk toko ini.' : 'Tidak ada data Tukar Seri.')));
           listEl.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">${emptyMsg}</div>`;
           return;
         }
@@ -7017,7 +7329,7 @@
         $('sj-picker-card').classList.add('hidden');
         renderSjItems();
         renderSjPreview();
-        const itemLabel = isAccPanel ? 'barang ACC Panel' : (isGrade ? 'barang GRADE' : (state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri'));
+        const itemLabel = isAccPanel ? 'barang ACC Panel' : (isGrade ? 'barang GRADE' : (state.currentPage === 'sj_trade_in' ? 'barang TRADE IN' : (state.currentPage === 'sj_mob' ? 'barang MOB' : 'barang Tukar Seri')));
         toast(added > 0 ? `${added} ${itemLabel} ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
       }
 
@@ -7026,6 +7338,7 @@
           toast('Tambahkan minimal 1 barang terlebih dahulu.', 'warning');
           return;
         }
+        syncSjPrintOrientation(state.currentPage === 'sj_acc_panel');
         renderSjPreview();
         $('sj-confirm-no').textContent = $('sj-no').value.trim() || '-';
         $('sj-confirm-tgl').textContent = $('sj-tgl').value.trim() || '-';
@@ -7078,17 +7391,19 @@
       }
 
       function collectSjPdfCssText(isAccPage = false) {
-        const raw = Array.from(document.querySelectorAll('style'))
+        const raw = Array.from(document.querySelectorAll('style:not(#sj-dynamic-print-style)'))
           .map((s) => s.textContent || '')
           .join('\n');
-        const stripped = raw.replace(/@media\s+print\s*\{[\s\S]*$/i, '');
+        const stripped = raw
+          .replace(/@page[\s\S]*?\}/gi, '')
+          .replace(/@media\s+print\s*\{[\s\S]*$/i, '');
         if (isAccPage) {
           return stripped + `
             .acc-page-pdf-clone {
               width: 1060px !important;
               max-width: 1060px !important;
               min-width: 1060px !important;
-              min-height: 750px !important;
+              min-height: 749px !important;
               background: #ffffff !important;
               color: #0f172a !important;
               border: 0 !important;
@@ -7288,22 +7603,27 @@
         const clone = nodeEl.cloneNode(true);
         clone.classList.add(extraClass);
         if (isGrade) clone.classList.add('is-grade');
-        let naturalH = Math.ceil(nodeEl.scrollHeight || 0);
-        if (!naturalH) {
-          const probeWrap = document.createElement('div');
-          probeWrap.style.cssText = `position:fixed;left:-99999px;top:0;width:${renderW}px;visibility:hidden;pointer-events:none;`;
-          probeWrap.appendChild(clone);
-          document.body.appendChild(probeWrap);
-          naturalH = Math.ceil(clone.scrollHeight || 0);
-          probeWrap.remove();
-        }
-        const renderH = Math.max(stdH, naturalH);
+        clone.querySelectorAll('.no-print').forEach((n) => n.remove());
+        clone.style.width = `${renderW}px`;
+        clone.style.maxWidth = `${renderW}px`;
+        clone.style.minWidth = `${renderW}px`;
+        clone.style.boxSizing = 'border-box';
+        const probeWrap = document.createElement('div');
+        probeWrap.style.cssText = `position:fixed;left:-99999px;top:0;width:${renderW}px;visibility:hidden;pointer-events:none;`;
+        probeWrap.appendChild(clone);
+        document.body.appendChild(probeWrap);
+        const naturalH = Math.ceil(clone.scrollHeight || 0);
+        probeWrap.remove();
+        const renderH = isAccPanel ? stdH : Math.max(stdH, naturalH);
         const scale = 2;
         const pxW = Math.round(renderW * scale);
         const pxH = Math.round(renderH * scale);
 
-        clone.style.minHeight = `${renderH}px`;
-        if (!isAccPanel) {
+        if (isAccPanel) {
+          clone.style.height = `${renderH}px`;
+          clone.style.minHeight = `${renderH}px`;
+        } else {
+          clone.style.minHeight = `${renderH}px`;
           const boxClone = clone.querySelector(isGrade ? '.grd-box' : '.sj-box');
           if (boxClone) boxClone.style.minHeight = `${renderH - 48}px`;
         }
@@ -7396,9 +7716,9 @@
         return { blob, renderMode: pg.renderMode, size: blob.size };
       }
 
-      function buildSjPdfFilename({ isMob = false, isGrade = false, isAccPanel = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
+      function buildSjPdfFilename({ isMob = false, isTradeIn = false, isGrade = false, isAccPanel = false, pemilik = '', noSurat = '', tanggal = '' } = {}) {
         const clean = (v) => String(v || '').trim().replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
-        const tag = isAccPanel ? 'ACC_PANEL' : (isGrade ? 'FORM_GRADE' : (isMob ? 'MOB' : 'TSN'));
+        const tag = isAccPanel ? 'ACC_PANEL' : (isGrade ? 'FORM_GRADE' : (isTradeIn ? 'TRADE_IN' : (isMob ? 'MOB' : 'TSN')));
         const parts = (isGrade || isAccPanel) ? [tag] : ['SURAT_JALAN', tag];
         if (isMob && pemilik) parts.push(clean(pemilik));
         if (noSurat) parts.push(clean(noSurat));
@@ -7564,6 +7884,7 @@
           const jenis = String(it.JENIS_FORM || it.jenis_form || '').toUpperCase();
           if (cat === 'TSN' && !jenis.includes('TSN')) return false;
           if (cat === 'MOB' && !jenis.includes('MOB')) return false;
+          if (cat === 'TRADE IN' && !jenis.includes('TRADE IN')) return false;
           if (cat === 'GRADE' && !jenis.includes('GRADE')) return false;
           if (cat === 'ACC PANEL' && !jenis.includes('ACC PANEL')) return false;
           if (!q) return true;
@@ -7638,7 +7959,9 @@
           ? 'ACC PANEL'
           : (state.currentPage === 'sj_grade_bs'
             ? 'GRADE'
-            : (state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL')));
+            : (state.currentPage === 'sj_trade_in'
+              ? 'TRADE IN'
+              : (state.currentPage === 'sj_mob' ? 'MOB' : (state.currentPage === 'sj_tsn' ? 'TSN' : 'ALL'))));
         $('sj-hist-filter').value = defFilter;
         $('sj-hist-search').value = '';
         $('modal-sj-history').classList.remove('hidden');
@@ -7666,6 +7989,7 @@
         try {
           const now = new Date();
           const isMob = (state.currentPage === 'sj_mob');
+          const isTradeIn = (state.currentPage === 'sj_trade_in');
           const isGrade = (state.currentPage === 'sj_grade_bs');
           const isAccPanel = (state.currentPage === 'sj_acc_panel');
           const pemilik = isMob ? $('sj-mob-pemilik').value.trim() : '';
@@ -7678,8 +8002,8 @@
             .map((it) => [it.typeKeluar, it.seri].filter(Boolean).join(' '))
             .filter(Boolean)
             .join(' • ');
-          const jenisForm = isAccPanel ? 'FORM ACC PANEL' : (isGrade ? 'FORM GRADE' : (isMob ? 'FORM MOB' : 'FORM TSN'));
-          const perihalPrefix = isAccPanel ? '[ACC PANEL] ' : (isGrade ? '[GRADE] ' : (pemilik ? `[${pemilik}] ` : ''));
+          const jenisForm = isAccPanel ? 'FORM ACC PANEL' : (isGrade ? 'FORM GRADE' : (isTradeIn ? 'FORM TRADE IN' : (isMob ? 'FORM MOB' : 'FORM TSN')));
+          const perihalPrefix = isAccPanel ? '[ACC PANEL] ' : (isGrade ? '[GRADE] ' : (isTradeIn ? '[TRADE IN] ' : (pemilik ? `[${pemilik}] ` : '')));
           const perihal = `${perihalPrefix}${itemSummary || jenisForm}`;
           const ttdCfg = getTtdGradeConfig();
 
@@ -7705,6 +8029,7 @@
 
           const backupFile = buildSjPdfFilename({
             isMob,
+            isTradeIn,
             isGrade,
             isAccPanel,
             pemilik,
@@ -7733,15 +8058,31 @@
               created_at: now.toISOString()
             };
             // Utama simpan ke Google Drive + REKAP PDF SURAT + WA; jika gagal otomatis simpan ke perangkat sebagai cadangan
-            postSaveSuratPdfToGas(gasUrl, pdfPayload).catch(() => {
-              savePdfBlobToDevice(pdfBlob, backupFile);
-            });
+            postSaveSuratPdfToGas(gasUrl, pdfPayload)
+              .then((res) => {
+                state.accPdfRows.push({
+                  NO_SURAT: pdfPayload.no_surat,
+                  JENIS_FORM: pdfPayload.jenis_form,
+                  NAMA_TOKO: pdfPayload.nama_toko,
+                  TANGGAL: pdfPayload.tanggal,
+                  SITE: pdfPayload.site,
+                  PERIHAL: pdfPayload.perihal,
+                  NAMA_FILE: pdfPayload.filename,
+                  FILE_ID: res?.file_id || '',
+                  LINK_DRIVE: res?.view_url || '',
+                  LINK_DOWNLOAD: res?.download_url || ''
+                });
+              })
+              .catch(() => {
+                savePdfBlobToDevice(pdfBlob, backupFile);
+              });
           }
 
           closeModalEl($('modal-sj-print-confirm'));
           hideLoader();
 
           setTimeout(() => {
+            syncSjPrintOrientation(isAccPanel);
             window.print();
             if (gsRes.next_no_surat) {
               $('sj-no').value = String(gsRes.next_no_surat);
@@ -7759,10 +8100,9 @@
       }
 
       // =========================================================
-      // MODUL TEKNISI & OPERASIONAL (GRAFIK, PENDING, INSENTIF, OUTPUT, NOTIF, ABSEN, LINK)
+      // MODUL TEKNISI & OPERASIONAL (PENDING, INSENTIF, OUTPUT, NOTIF, ABSEN, LINK)
       // =========================================================
       const BERANDA_MODULE_META = {
-        grafik: { title: 'GRAFIK TEKNISI', subtitle: 'Statistik & Grafik Kinerja Teknisi', showTeknisi: true, showPendingScope: false, showLinks: false },
         pending: { title: 'PENDING TEKNISI', subtitle: 'Daftar Pekerjaan Pending', showTeknisi: true, showPendingScope: true, showLinks: false },
         insentif: { title: 'INSENTIF TEKNISI', subtitle: 'Rekap Insentif Teknisi', showTeknisi: false, showPendingScope: false, showLinks: false },
         output: { title: 'OUTPUT TEKNISI', subtitle: 'Rekap Output Teknisi', showTeknisi: false, showPendingScope: false, showLinks: false },
@@ -7775,7 +8115,7 @@
         state.currentPage = modKey;
         state.berandaModule = modKey;
         showSection('page-beranda-module');
-        const meta = BERANDA_MODULE_META[modKey] || BERANDA_MODULE_META.grafik;
+        const meta = BERANDA_MODULE_META[modKey] || BERANDA_MODULE_META.pending;
         const isAdmin02002102 = localStorage.getItem(STORAGE_KEYS.nik) === '02002102';
         const showTeknisi = Boolean(isAdmin02002102 && meta.showTeknisi);
         const showScope = Boolean(isAdmin02002102 && meta.showPendingScope);
@@ -7789,7 +8129,7 @@
 
       async function loadBerandaModuleData() {
         const modKey = state.berandaModule;
-        const meta = BERANDA_MODULE_META[modKey] || BERANDA_MODULE_META.grafik;
+        const meta = BERANDA_MODULE_META[modKey] || BERANDA_MODULE_META.pending;
         const isAdmin02002102 = localStorage.getItem(STORAGE_KEYS.nik) === '02002102';
         const ownName = getActiveBerandaUser();
         const selUser = isAdmin02002102 ? ($('bm-teknisi-select').value || '__ALL__') : ownName;
@@ -7797,15 +8137,11 @@
         const pendingScope = isAdmin02002102 ? $('bm-pending-scope').value : 'user';
         const frame = $('bm-frame');
         frame.classList.add('hidden');
-        const useLoader = (modKey !== 'grafik');
-        if (useLoader) showLoader(`Memuat ${meta.title.toLowerCase()}...`);
+        showLoader(`Memuat ${meta.title.toLowerCase()}...`);
 
         try {
           let html = '';
-          if (modKey === 'grafik') {
-            const params = isAllTech ? { mode: 'GRAFIK', t: Date.now() } : { mode: 'GRAFIK', userLogin: selUser, t: Date.now() };
-            html = await apiGet(API_BERANDA, params);
-          } else if (modKey === 'pending') {
+          if (modKey === 'pending') {
             const params = (isAllTech || pendingScope === 'all') ? { mode: 'PENDING' } : { mode: 'PENDING', user: selUser };
             html = await apiGet(API_BERANDA, params);
           } else if (modKey === 'insentif') {
@@ -7838,7 +8174,7 @@
           frame.srcdoc = `<p style="font-family:sans-serif;padding:16px;color:#b91c1c;">Gagal memuat data: ${escapeHtml(err.message)}</p>`;
           toast('Gagal memuat modul: ' + err.message, 'error');
         } finally {
-          if (useLoader) hideLoader();
+          hideLoader();
         }
       }
 
@@ -7875,28 +8211,38 @@
             }
           } catch (_) {}
         }
-        const hit = rows.find((r) => String(r.CONFIG_KEY || r.config_key || '').trim().toUpperCase() === TTD_CONFIG_KEY);
-        if (hit) {
-          const parsed = safeJsonParse(hit.VALUE_JSON || hit.value_json || '{}', null);
-          if (parsed && typeof parsed === 'object') {
-            const merged = { ...DEFAULT_TTD_GRADE, ...parsed };
-            saveTtdGradeConfigLocal(merged);
-            return merged;
-          }
+        const findConfigRow = (cfgKey) => rows.find((r) => String(r.CONFIG_KEY || r.config_key || '').trim().toUpperCase() === cfgKey);
+        const hitGrade = findConfigRow(TTD_CONFIG_KEY);
+        const hitSjAcc = findConfigRow(TTD_SJ_ACC_CONFIG_KEY);
+        const parsedGrade = hitGrade ? safeJsonParse(hitGrade.VALUE_JSON || hitGrade.value_json || '{}', null) : null;
+        const parsedSjAcc = hitSjAcc ? safeJsonParse(hitSjAcc.VALUE_JSON || hitSjAcc.value_json || '{}', null) : null;
+        if ((parsedGrade && typeof parsedGrade === 'object') || (parsedSjAcc && typeof parsedSjAcc === 'object')) {
+          const g = (parsedGrade && typeof parsedGrade === 'object') ? parsedGrade : {};
+          const s = (parsedSjAcc && typeof parsedSjAcc === 'object') ? parsedSjAcc : {};
+          const merged = {
+            ...DEFAULT_TTD_GRADE,
+            ...g,
+            nameAcc3: s.nameAcc3 !== undefined ? s.nameAcc3 : (g.name3 || DEFAULT_TTD_GRADE.name3),
+            roleAcc3: s.roleAcc3 !== undefined ? s.roleAcc3 : (g.role3 || DEFAULT_TTD_GRADE.role3),
+            sigAcc3: s.sigAcc3 !== undefined ? s.sigAcc3 : (g.sig3 || ''),
+            nameSj3: s.nameSj3 !== undefined ? s.nameSj3 : '',
+            roleSj3: s.roleSj3 !== undefined ? s.roleSj3 : '',
+            sigSj3: s.sigSj3 !== undefined ? s.sigSj3 : '',
+            ...s
+          };
+          saveTtdGradeConfigLocal(merged);
+          return merged;
         }
         return getTtdGradeConfig();
       }
 
-      async function saveTtdConfigToSheet(cfg) {
-        saveTtdGradeConfigLocal(cfg);
-        const gasUrl = getNoSuratGasUrl();
-        if (!gasUrl) throw new Error('URL GAS NO_SURAT belum diatur');
+      async function postWaConfigRow(gasUrl, cfgKey, valObj) {
         const payload = {
           key: 'VBA_ONLY_1234567',
           action: 'sync_wa_config',
           sheet: 'WA_CONFIG',
-          config_key: TTD_CONFIG_KEY,
-          value_json: JSON.stringify(cfg),
+          config_key: cfgKey,
+          value_json: JSON.stringify(valObj),
           updated_at: new Date().toISOString(),
           site: 'TSM'
         };
@@ -7922,6 +8268,33 @@
           return { ok: true, opaque: true };
         }
         return { ok: true };
+      }
+
+      async function saveTtdConfigToSheet(cfg) {
+        saveTtdGradeConfigLocal(cfg);
+        const gasUrl = getNoSuratGasUrl();
+        if (!gasUrl) throw new Error('URL GAS NO_SURAT belum diatur');
+        const gradeObj = {
+          sig1: cfg.sig1 || '',
+          name1: cfg.name1 || '',
+          role1: cfg.role1 || '',
+          sig2: cfg.sig2 || '',
+          name2: cfg.name2 || '',
+          role2: cfg.role2 || '',
+          sig3: cfg.sig3 || '',
+          name3: cfg.name3 || '',
+          role3: cfg.role3 || ''
+        };
+        const sjAccObj = {
+          sigAcc3: cfg.sigAcc3 || '',
+          nameAcc3: cfg.nameAcc3 || '',
+          roleAcc3: cfg.roleAcc3 || '',
+          sigSj3: cfg.sigSj3 || '',
+          nameSj3: cfg.nameSj3 || '',
+          roleSj3: cfg.roleSj3 || ''
+        };
+        await postWaConfigRow(gasUrl, TTD_CONFIG_KEY, gradeObj);
+        return postWaConfigRow(gasUrl, TTD_SJ_ACC_CONFIG_KEY, sjAccObj);
       }
 
       const ttdPadState = {
@@ -7962,8 +8335,8 @@
         const sy = Math.max(0, minY - pad);
         const sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
         const sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
-        const maxOutW = 280;
-        const maxOutH = 100;
+        const maxOutW = 220;
+        const maxOutH = 80;
         const scale = Math.min(1, maxOutW / sw, maxOutH / sh);
         const outW = Math.max(1, Math.round(sw * scale));
         const outH = Math.max(1, Math.round(sh * scale));
@@ -7972,6 +8345,82 @@
         out.height = outH;
         out.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, outW, outH);
         return out.toDataURL('image/png');
+      }
+
+      function extractTransparentSignatureDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file TTD'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Format gambar TTD tidak valid'));
+            img.onload = () => {
+              const maxDim = 560;
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const work = document.createElement('canvas');
+              work.width = w;
+              work.height = h;
+              const ctx = work.getContext('2d', { willReadFrequently: true });
+              ctx.clearRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+
+              const imgData = ctx.getImageData(0, 0, w, h);
+              const d = imgData.data;
+              let borderSum = 0;
+              let borderCount = 0;
+              let hasAlphaBg = false;
+              for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                  const idx = (y * w + x) * 4;
+                  const a = d[idx + 3];
+                  if (a < 200) hasAlphaBg = true;
+                  if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+                    if (a > 200) {
+                      borderSum += (0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2]);
+                      borderCount += 1;
+                    }
+                  }
+                }
+              }
+              const bgLum = borderCount > 0 ? (borderSum / borderCount) : 250;
+              const cutoff = Math.min(238, Math.max(115, bgLum - 26));
+
+              for (let i = 0; i < d.length; i += 4) {
+                const origA = d[i + 3];
+                if (origA < 20) {
+                  d[i + 3] = 0;
+                  continue;
+                }
+                const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                if (!hasAlphaBg || lum >= cutoff) {
+                  if (lum >= cutoff) {
+                    d[i + 3] = 0;
+                    continue;
+                  }
+                }
+                const norm = Math.min(1, Math.max(0, (cutoff - lum) / Math.max(40, cutoff - 30)));
+                const outA = hasAlphaBg && origA < 250
+                  ? origA
+                  : Math.round(Math.min(255, Math.pow(norm, 0.72) * 255));
+                d[i] = 15;
+                d[i + 1] = 23;
+                d[i + 2] = 42;
+                d[i + 3] = outA;
+              }
+              ctx.putImageData(imgData, 0, 0);
+              const trimmed = trimCanvasSignatureToDataUrl(work);
+              if (!trimmed) {
+                reject(new Error('Goresan tanda tangan tidak terdeteksi'));
+                return;
+              }
+              resolve(trimmed);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
       function clearTtdCanvasElement() {
@@ -8008,13 +8457,20 @@
         }
       }
 
+      function ttdSlotKeySuffix(slot) {
+        const s = String(slot || '1').trim();
+        if (s === 'acc3') return 'Acc3';
+        if (s === 'sj3') return 'Sj3';
+        return s;
+      }
+
       function syncDraftFromActiveTtdSlot() {
         if (!ttdPadState.draft) return;
-        const s = ttdPadState.activeSlot || '1';
-        ttdPadState.draft[`name${s}`] = ($('set-ttd-name').value || '').trim();
-        ttdPadState.draft[`role${s}`] = ($('set-ttd-role').value || '').trim();
+        const suf = ttdSlotKeySuffix(ttdPadState.activeSlot || '1');
+        ttdPadState.draft[`name${suf}`] = ($('set-ttd-name').value || '').trim();
+        ttdPadState.draft[`role${suf}`] = ($('set-ttd-role').value || '').trim();
         if (ttdPadState.dirtyCanvas) {
-          ttdPadState.draft[`sig${s}`] = trimCanvasSignatureToDataUrl($('set-ttd-canvas'));
+          ttdPadState.draft[`sig${suf}`] = trimCanvasSignatureToDataUrl($('set-ttd-canvas'));
           ttdPadState.dirtyCanvas = false;
         }
       }
@@ -8022,11 +8478,12 @@
       function renderTtdSettingsSlot(slot) {
         if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
         const s = String(slot || '1');
+        const suf = ttdSlotKeySuffix(s);
         ttdPadState.activeSlot = s;
         $('set-ttd-slot').value = s;
-        $('set-ttd-name').value = ttdPadState.draft[`name${s}`] || '';
-        $('set-ttd-role').value = ttdPadState.draft[`role${s}`] || '';
-        const sigUrl = ttdPadState.draft[`sig${s}`] || '';
+        $('set-ttd-name').value = ttdPadState.draft[`name${suf}`] || '';
+        $('set-ttd-role').value = ttdPadState.draft[`role${suf}`] || '';
+        const sigUrl = ttdPadState.draft[`sig${suf}`] || '';
         updateTtdPreviewBox(sigUrl);
         drawDataUrlOnTtdCanvas(sigUrl);
       }
@@ -8046,9 +8503,9 @@
           if (!ttdPadState.drawing) return;
           ttdPadState.drawing = false;
           if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
-          const s = ttdPadState.activeSlot || '1';
+          const suf = ttdSlotKeySuffix(ttdPadState.activeSlot || '1');
           const url = trimCanvasSignatureToDataUrl(cv);
-          ttdPadState.draft[`sig${s}`] = url;
+          ttdPadState.draft[`sig${suf}`] = url;
           ttdPadState.dirtyCanvas = false;
           ttdPadState.userTouched = true;
           saveTtdGradeConfigLocal(ttdPadState.draft);
@@ -8240,7 +8697,7 @@
         $('modal-settings').addEventListener('click', (e) => {
           if (e.target.id === 'modal-settings') closeModalEl($('modal-settings'));
         });
-        $('btn-save-settings').addEventListener('click', () => {
+        $('btn-save-settings').addEventListener('click', async () => {
           const fmt = $('set-format').value;
           const pet = $('set-petugas').value;
           const strict = $('set-strict-12').checked ? '1' : '0';
@@ -8255,7 +8712,26 @@
           syncDraftFromActiveTtdSlot();
           if (ttdPadState.draft) {
             saveTtdGradeConfigLocal(ttdPadState.draft);
-            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob'].includes(state.currentPage)) renderSjPreview();
+            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob', 'sj_trade_in'].includes(state.currentPage)) renderSjPreview();
+            if (ttdPadState.userTouched) {
+              const btnSave = $('btn-save-settings');
+              btnSave.disabled = true;
+              showLoader('Menyimpan pengaturan & TTD ke Google Sheet...');
+              try {
+                await saveTtdConfigToSheet(ttdPadState.draft);
+                ttdPadState.userTouched = false;
+                closeModalEl($('modal-settings'));
+                toast('Pengaturan & Disetujui tersimpan ke Google Sheet', 'success');
+                return;
+              } catch (err) {
+                closeModalEl($('modal-settings'));
+                toast('Tersimpan lokal · gagal sync Sheet: ' + err.message, 'warning', 4500);
+                return;
+              } finally {
+                hideLoader();
+                btnSave.disabled = false;
+              }
+            }
           }
           closeModalEl($('modal-settings'));
           toast('Pengaturan disimpan', 'success');
@@ -8267,26 +8743,52 @@
           renderTtdSettingsSlot($('set-ttd-slot').value);
         });
         ['set-ttd-name', 'set-ttd-role'].forEach((id) => {
-          $(id).addEventListener('input', () => { ttdPadState.userTouched = true; });
+          $(id).addEventListener('input', () => {
+            ttdPadState.userTouched = true;
+            syncDraftFromActiveTtdSlot();
+          });
+        });
+        $('set-ttd-upload-btn').addEventListener('click', () => {
+          $('set-ttd-upload-input')?.click();
+        });
+        $('set-ttd-upload-input').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (!file) return;
+          try {
+            const url = await extractTransparentSignatureDataUrl(file);
+            if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
+            const suf = ttdSlotKeySuffix(ttdPadState.activeSlot || '1');
+            ttdPadState.draft[`sig${suf}`] = url;
+            ttdPadState.dirtyCanvas = false;
+            ttdPadState.userTouched = true;
+            saveTtdGradeConfigLocal(ttdPadState.draft);
+            updateTtdPreviewBox(url);
+            drawDataUrlOnTtdCanvas(url);
+            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob', 'sj_trade_in'].includes(state.currentPage)) renderSjPreview();
+            toast('TTD berhasil diupload dengan background transparan', 'success');
+          } catch (err) {
+            toast('Gagal upload TTD: ' + err.message, 'error');
+          }
         });
         $('set-ttd-clear').addEventListener('click', () => {
           ttdPadState.userTouched = true;
           clearTtdCanvasElement();
-          const s = ttdPadState.activeSlot || '1';
+          const suf = ttdSlotKeySuffix(ttdPadState.activeSlot || '1');
           if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
-          ttdPadState.draft[`sig${s}`] = '';
+          ttdPadState.draft[`sig${suf}`] = '';
           updateTtdPreviewBox('');
         });
         $('set-ttd-erase').addEventListener('click', () => {
           ttdPadState.userTouched = true;
           clearTtdCanvasElement();
-          const s = ttdPadState.activeSlot || '1';
+          const suf = ttdSlotKeySuffix(ttdPadState.activeSlot || '1');
           if (!ttdPadState.draft) ttdPadState.draft = getTtdGradeConfig();
-          ttdPadState.draft[`sig${s}`] = '';
+          ttdPadState.draft[`sig${suf}`] = '';
           updateTtdPreviewBox('');
           saveTtdGradeConfigLocal(ttdPadState.draft);
-          if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob'].includes(state.currentPage)) renderSjPreview();
-          toast('TTD slot dihapus dari tampilan lokal', 'info');
+          if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob', 'sj_trade_in'].includes(state.currentPage)) renderSjPreview();
+          toast('TTD slot dihapus (klik Simpan untuk update ke Sheet)', 'info');
         });
         $('set-ttd-save').addEventListener('click', async () => {
           const btn = $('set-ttd-save');
@@ -8296,8 +8798,9 @@
           showLoader('Menyimpan TTD ke Google Sheet...');
           try {
             await saveTtdConfigToSheet(cfg);
-            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob'].includes(state.currentPage)) renderSjPreview();
-            toast('TTD tersimpan ke Google Sheet', 'success');
+            ttdPadState.userTouched = false;
+            if (['sj_grade_bs', 'sj_acc_panel', 'sj_tsn', 'sj_mob', 'sj_trade_in'].includes(state.currentPage)) renderSjPreview();
+            toast('TTD & Disetujui tersimpan ke Google Sheet', 'success');
           } catch (err) {
             saveTtdGradeConfigLocal(cfg);
             toast('Tersimpan di perangkat · gagal sync Sheet: ' + err.message, 'warning', 4500);
@@ -8317,7 +8820,7 @@
           else if (state.currentPage === 'acc_panel') loadAccPanelList();
           else if (state.currentPage === 'tidak_terdaftar') loadTidakTerdaftar();
           else if (state.currentPage === 'laporan') loadLaporanPage();
-          else if (['sj_tsn', 'sj_mob', 'sj_grade_bs', 'sj_acc_panel'].includes(state.currentPage)) loadSjCurrentItems(false, true);
+          else if (['sj_tsn', 'sj_mob', 'sj_trade_in', 'sj_grade_bs', 'sj_acc_panel'].includes(state.currentPage)) loadSjCurrentItems(false, true);
           else if (SJ_SUBMENU_LABELS[state.currentPage]) return;
           else loadBerandaModuleData();
         });
@@ -8384,7 +8887,7 @@
         // ACC PANEL (Panel Pecah)
         $('acc-search').addEventListener('input', renderAccPanelList);
         $('acc-btn-open-form').addEventListener('click', () => {
-          setActiveNav('sj_acc_panel');
+          setActiveNav('acc_panel');
           openSuratJalan('sj_acc_panel');
         });
         $('acc-analisa').addEventListener('input', () => {
@@ -8574,7 +9077,7 @@
           renderSjPreview();
         });
         $('sj-btn-reset').addEventListener('click', async () => {
-          const subKey = ['sj_grade_bs', 'sj_mob', 'sj_acc_panel'].includes(state.currentPage) ? state.currentPage : 'sj_tsn';
+          const subKey = ['sj_grade_bs', 'sj_mob', 'sj_trade_in', 'sj_acc_panel'].includes(state.currentPage) ? state.currentPage : 'sj_tsn';
           loadSjDefaults(subKey);
           renderSjItems();
           renderSjPreview();
