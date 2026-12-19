@@ -3068,12 +3068,13 @@
 
   <!-- MODAL: KONFIRMASI CETAK SURAT JALAN -->
   <div id="modal-sj-print-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:80;">
-    <div class="modal" style="max-width:410px;">
+    <div class="modal" style="max-width:440px;">
       <div class="modal-head">
-        <h3>Konfirmasi Cetak</h3>
+        <h3 id="sj-confirm-title">Konfirmasi Cetak</h3>
       </div>
       <div class="modal-body">
-        <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:var(--text);">Cetak Surat Jalan?</p>
+        <div id="sj-confirm-dup-box" class="hidden" style="margin-bottom:10px;padding:10px 12px;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:4px;color:#92400e;font-size:12.5px;line-height:1.45;"></div>
+        <p id="sj-confirm-question" style="margin:0 0 10px;font-size:14px;font-weight:700;color:var(--text);">Cetak Surat Jalan?</p>
         <div class="kv-list" style="margin:0;">
           <div class="kv-row"><span class="kv-label">NO SURAT</span><span>:</span><span class="kv-val mono" id="sj-confirm-no">-</span></div>
           <div class="kv-row"><span class="kv-label">TANGGAL</span><span>:</span><span class="kv-val" id="sj-confirm-tgl">-</span></div>
@@ -3085,6 +3086,7 @@
         </div>
       </div>
       <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button id="sj-confirm-riwayat" class="btn btn-soft" type="button" style="margin-right:auto;">Riwayat</button>
         <button id="sj-confirm-batal" class="btn btn-outline" type="button">Batal</button>
         <button id="sj-confirm-ya" class="btn btn-primary" type="button">Ya, Cetak</button>
       </div>
@@ -3092,7 +3094,7 @@
   </div>
 
   <!-- MODAL: RIWAYAT PDF SURAT JALAN (GOOGLE DRIVE) -->
-  <div id="modal-sj-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:80;">
+  <div id="modal-sj-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index:90;">
     <div class="modal" style="max-width:780px;width:96vw;max-height:86vh;display:flex;flex-direction:column;">
       <div class="modal-head">
         <h3 id="sj-hist-title">Riwayat PDF Surat Jalan</h3>
@@ -7335,13 +7337,92 @@
         toast(added > 0 ? `${added} ${itemLabel} ditambahkan` : 'Tidak ada barang baru ditambahkan', added > 0 ? 'success' : 'info');
       }
 
-      function printSuratJalan() {
+      function doesRekapRowMatchPage(row, pageKey = state.currentPage) {
+        const jenis = String(row?.JENIS_FORM || row?.jenis_form || '').trim().toUpperCase();
+        const file = String(row?.NAMA_FILE || row?.nama_file || '').trim().toUpperCase();
+        if (pageKey === 'sj_acc_panel') return jenis.includes('ACC PANEL') || file.startsWith('ACC_PANEL');
+        if (pageKey === 'sj_grade_bs') return jenis.includes('GRADE') || file.startsWith('FORM_GRADE');
+        if (pageKey === 'sj_trade_in') return jenis.includes('TRADE IN') || file.includes('TRADE_IN');
+        if (pageKey === 'sj_mob') return jenis.includes('MOB') || file.startsWith('SURAT_JALAN_MOB');
+        return jenis.includes('TSN') || file.startsWith('SURAT_JALAN_TSN');
+      }
+
+      function findPrintedSerialConflicts(items, pdfRows, pageKey = state.currentPage) {
+        const rows = Array.isArray(pdfRows) ? pdfRows : [];
+        if (!rows.length || !Array.isArray(items) || !items.length) return [];
+        const scopedRows = rows.filter((r) => doesRekapRowMatchPage(r, pageKey));
+        const latestFirst = scopedRows.slice().reverse();
+        const seenSeri = new Set();
+        const conflicts = [];
+        items.forEach((it) => {
+          const rawSeri = String(it?.seri || '').trim();
+          const seriUp = rawSeri.toUpperCase();
+          if (!seriUp || seriUp === '-' || seenSeri.has(seriUp)) return;
+          seenSeri.add(seriUp);
+          const hit = latestFirst.find((r) => {
+            const perihal = String(r.PERIHAL || r.perihal || '').toUpperCase();
+            const namaFile = String(r.NAMA_FILE || r.nama_file || '').toUpperCase();
+            const hay = ` ${perihal} ${namaFile} `;
+            const tokens = hay.split(/[^A-Z0-9/-]+/).filter(Boolean);
+            if (tokens.includes(seriUp)) return true;
+            return seriUp.length >= 6 && hay.includes(seriUp);
+          });
+          if (hit) {
+            conflicts.push({
+              seri: rawSeri,
+              noSurat: String(hit.NO_SURAT || hit.no_surat || '-').trim() || '-',
+              jenisForm: String(hit.JENIS_FORM || hit.jenis_form || '').trim()
+            });
+          }
+        });
+        return conflicts;
+      }
+
+      async function printSuratJalan() {
         if (state.sjItems.length === 0) {
           toast('Tambahkan minimal 1 barang terlebih dahulu.', 'warning');
           return;
         }
         syncSjPrintOrientation(state.currentPage === 'sj_acc_panel');
         renderSjPreview();
+
+        const btnPrint = $('sj-btn-print');
+        if (btnPrint) btnPrint.disabled = true;
+        showLoader('Memeriksa riwayat Rekap PDF...');
+        let rekapRows = state.accPdfRows || [];
+        try {
+          const res = await fetchRekapPdfRows();
+          if (Array.isArray(res?.rows)) {
+            rekapRows = res.rows;
+            state.accPdfRows = res.rows;
+          }
+        } catch (_) {} finally {
+          hideLoader();
+          if (btnPrint) btnPrint.disabled = false;
+        }
+
+        const conflicts = findPrintedSerialConflicts(state.sjItems, rekapRows, state.currentPage);
+        const dupBox = $('sj-confirm-dup-box');
+        if (conflicts.length > 0) {
+          const linesHtml = conflicts.map((c) => {
+            const jenisTxt = c.jenisForm ? ` (${escapeHtml(c.jenisForm)})` : '';
+            return `<div>• No seri <strong class="mono">${escapeHtml(c.seri)}</strong> sudah tercetak dengan no surat <strong class="mono">${escapeHtml(c.noSurat)}</strong>${jenisTxt}.</div>`;
+          }).join('');
+          dupBox.innerHTML = `<div style="font-weight:800;margin-bottom:4px;">⚠️ Info Rekap PDF</div>${linesHtml}`;
+          dupBox.classList.remove('hidden');
+          $('sj-confirm-title').textContent = 'No Seri Sudah Tercetak';
+          $('sj-confirm-question').textContent = 'Lanjut untuk cetak dengan No Surat baru?';
+          $('sj-confirm-ya').textContent = 'Ya, Lanjut';
+          const first = conflicts[0];
+          toast(`No seri ${first.seri} sudah tercetak dengan no surat ${first.noSurat}`, 'warning', 4500);
+        } else {
+          dupBox.innerHTML = '';
+          dupBox.classList.add('hidden');
+          $('sj-confirm-title').textContent = 'Konfirmasi Cetak';
+          $('sj-confirm-question').textContent = 'Cetak Surat Jalan?';
+          $('sj-confirm-ya').textContent = 'Ya, Cetak';
+        }
+
         $('sj-confirm-no').textContent = $('sj-no').value.trim() || '-';
         $('sj-confirm-tgl').textContent = $('sj-tgl').value.trim() || '-';
         $('sj-confirm-count').textContent = `${state.sjItems.length} item`;
@@ -8000,7 +8081,6 @@
           const track = (isGrade || isAccPanel) ? 'INT' : 'SRV';
           const meta = parseSrvNoSuratMeta(reqNo, track, site, now);
           const itemSummary = state.sjItems
-            .slice(0, 4)
             .map((it) => [it.typeKeluar, it.seri].filter(Boolean).join(' '))
             .filter(Boolean)
             .join(' • ');
@@ -9090,6 +9170,7 @@
           toast('Data Surat Jalan dimuat ulang dari server', 'info');
         });
         $('sj-btn-print').addEventListener('click', printSuratJalan);
+        $('sj-confirm-riwayat').addEventListener('click', () => openSjHistoryModal());
         $('sj-btn-history').addEventListener('click', openSjHistoryModal);
         $('sj-hist-close').addEventListener('click', () => closeModalEl($('modal-sj-history')));
         $('modal-sj-history').addEventListener('click', (e) => {
