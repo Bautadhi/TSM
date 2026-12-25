@@ -1899,6 +1899,12 @@
       color: #dc2626;
       line-height: 1;
     }
+    .grd-poly-logo {
+      height: 22px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
     .grd-office-head {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -6431,19 +6437,19 @@
           <div class="grd-box">
             <div class="grd-brand-row">
               <div class="grd-skm-wordmark">PT. SARANA KENCANA MULYA</div>
-              <div class="grd-poly-wordmark">POLYTRON</div>
+              <img class="grd-poly-logo" src="data:image/png;base64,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" alt="POLYTRON" />
             </div>
 
             <div class="grd-office-head">
               <div>
-                <strong>${escapeHtml(branchLabel)} OFFICE :</strong>
+                <div class="grd-office-title">${escapeHtml(branchLabel)} OFFICE :</div>
                 Jl.I.R.H. Juanda NO.29<br />
                 Bungursari<br />
                 Kota Tasikmalaya<br />
                 Jawa Barat
               </div>
               <div>
-                <strong>HEAD OFFICE :</strong>
+                <div class="grd-office-title">HEAD OFFICE :</div>
                 JL.KHR Asnawi, P.O.Box 185<br />
                 Kudus, Indonesia<br />
                 Phone : (0291) 433255, 433266<br />
@@ -6560,18 +6566,18 @@
               <div class="acc-page-label no-print">Halaman 1 — Surat ACC Panel (A4 Landscape)</div>
               <div class="grd-brand-row">
                 <div class="grd-skm-wordmark">PT. SARANA KENCANA MULYA</div>
-                <div class="grd-poly-wordmark">POLYTRON</div>
+                <img class="grd-poly-logo" src="data:image/png;base64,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" alt="POLYTRON" />
               </div>
               <div class="grd-office-head">
                 <div>
-                  <strong>${escapeHtml(branchLabel)} OFFICE :</strong>
+                  <div class="grd-office-title">${escapeHtml(branchLabel)} OFFICE :</div>
                   Jl.I.R.H. Juanda NO.29<br />
                   Bungursari<br />
                   Kota Tasikmalaya<br />
                   Jawa Barat
                 </div>
                 <div>
-                  <strong>HEAD OFFICE :</strong>
+                  <div class="grd-office-title">HEAD OFFICE :</div>
                   JL.KHR Asnawi, P.O.Box 185<br />
                   Kudus, Indonesia<br />
                   Phone : (0291) 433255, 433266<br />
