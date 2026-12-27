@@ -3407,7 +3407,7 @@
         loadNotifCount();
       }
 
-      function setSliderOpen(open) {
+      function setSliderOpen(open, { fromPop = false } = {}) {
         const shell = $('app-shell');
         const slider = $('left-slider');
         const backdrop = $('slider-backdrop');
@@ -3419,6 +3419,12 @@
           shell.classList.remove('sidebar-pinned');
           slider.classList.toggle('open', open);
           backdrop.classList.toggle('open', open);
+          if (!open) {
+            armSliderOpenGuard();
+          } else if (!fromPop && history.state && history.state.tsmSliderOpenGuard) {
+            suppressNextPop = true;
+            try { history.back(); } catch (_) { suppressNextPop = false; }
+          }
         }
         if (open) refreshSliderBadges(false);
       }
@@ -3546,6 +3552,18 @@
         if (!history.state || history.state.tsmDepth === undefined) {
           history.replaceState({ tsmBase: true, tsmDepth: 0, tsmActivated: false }, '');
         }
+      }
+
+      function armSliderOpenGuard() {
+        if ($('app-shell').classList.contains('hidden') || isDesktop()) return;
+        if ($('left-slider').classList.contains('open') || getOpenModal()) return;
+        try {
+          ensureBaseHistoryState();
+          const cur = history.state || {};
+          if (cur.tsmModalTrap || cur.tsmSliderOpenGuard) return;
+          const depth = (Number(cur.tsmDepth) || 0) + 1;
+          history.pushState({ tsmSliderOpenGuard: true, tsmDepth: depth, tsmActivated: true }, '');
+        } catch (_) {}
       }
 
       function armModalTrap() {
@@ -8623,6 +8641,8 @@
       }
 
       function initEvents() {
+        document.addEventListener('click', () => armSliderOpenGuard(), { passive: true });
+
         window.addEventListener('popstate', () => {
           if (suppressNextPop) {
             suppressNextPop = false;
@@ -8635,6 +8655,9 @@
             if (openModal.id === 'modal-custom-input') cancelCustomSelectModal(true);
             if (openModal.id === 'modal-tsn-form') stopCamera();
             return;
+          }
+          if (!isDesktop() && !$('left-slider').classList.contains('open')) {
+            setSliderOpen(true, { fromPop: true });
           }
         });
         window.addEventListener('scroll', () => {
