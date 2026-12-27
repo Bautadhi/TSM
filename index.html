@@ -3396,7 +3396,6 @@
         return window.innerWidth >= 1024;
       }
 
-      let lastBackExitAt = 0;
       let lastBadgeRefreshAt = 0;
 
       function refreshSliderBadges(force = false) {
@@ -3408,7 +3407,7 @@
         loadNotifCount();
       }
 
-      function setSliderOpen(open, { fromPop = false } = {}) {
+      function setSliderOpen(open) {
         const shell = $('app-shell');
         const slider = $('left-slider');
         const backdrop = $('slider-backdrop');
@@ -3420,8 +3419,6 @@
           shell.classList.remove('sidebar-pinned');
           slider.classList.toggle('open', open);
           backdrop.classList.toggle('open', open);
-          if (!open) lastBackExitAt = 0;
-          else if (!fromPop) armSliderTrap(false);
         }
         if (open) refreshSliderBadges(false);
       }
@@ -3464,7 +3461,6 @@
             $('left-slider').classList.remove('open');
             $('slider-backdrop').classList.remove('open');
           }
-          armSliderTrap();
         }
         lastDesktopMode = nowDesktop;
         if (tableViewStates.bm) paintCompactTable('bm', $('bm-table-search')?.value || '');
@@ -3552,38 +3548,10 @@
         }
       }
 
-      function armSliderTrap(fromGesture = false) {
-        if ($('app-shell').classList.contains('hidden') || isDesktop()) return;
-        try {
-          ensureBaseHistoryState();
-          const cur = history.state || {};
-          if (cur.tsmModalTrap) return;
-          const activated = fromGesture || (navigator.userActivation ? Boolean(navigator.userActivation.isActive) : true);
-          let depth = Number(cur.tsmDepth) || 0;
-
-          if (activated) {
-            // Re-arm two user-activated entries above any un-activated state so:
-            // Back #1 opens slider (landing on activated exitGuard), Back #2 while slider is open shows toast cleanly.
-            if (!cur.tsmActivated) {
-              depth += 1;
-              history.pushState({ tsmExitGuard: true, tsmDepth: depth, tsmActivated: true }, '');
-              depth += 1;
-              history.pushState({ tsmSliderTrap: true, tsmDepth: depth, tsmActivated: true }, '');
-            } else if (cur.tsmBase || !cur.tsmSliderTrap) {
-              depth += 1;
-              history.pushState({ tsmSliderTrap: true, tsmDepth: depth, tsmActivated: true }, '');
-            }
-          } else if (depth === 0) {
-            history.pushState({ tsmSliderTrap: true, tsmDepth: 1, tsmActivated: false }, '');
-          }
-        } catch (_) {}
-      }
-
       function armModalTrap() {
         if ($('app-shell').classList.contains('hidden')) return;
         try {
           ensureBaseHistoryState();
-          if (!isDesktop()) armSliderTrap(true);
           const cur = history.state || {};
           const openCount = getOpenModalCount();
           const trapLevel = Number(cur.tsmModalLevel) || 0;
@@ -4254,9 +4222,6 @@
         if (!window.isSecureContext) {
           $('secure-context-warn').classList.remove('hidden');
         }
-
-        // Open slider immediately on initial open / refresh
-        if (!isDesktop()) armSliderTrap();
 
         if (found.role === 'BERANDA') {
           navigateTo('pending', { keepSlider: true });
@@ -8658,13 +8623,6 @@
       }
 
       function initEvents() {
-        const onUserGestureTrap = () => {
-          if (!isDesktop()) armSliderTrap(true);
-        };
-        document.addEventListener('click', onUserGestureTrap, { capture: true, passive: true });
-        document.addEventListener('touchend', onUserGestureTrap, { capture: true, passive: true });
-        document.addEventListener('keydown', onUserGestureTrap, { capture: true, passive: true });
-
         window.addEventListener('popstate', () => {
           if (suppressNextPop) {
             suppressNextPop = false;
@@ -8676,27 +8634,7 @@
             openModal.classList.add('hidden');
             if (openModal.id === 'modal-custom-input') cancelCustomSelectModal(true);
             if (openModal.id === 'modal-tsn-form') stopCamera();
-            lastBackExitAt = 0;
             return;
-          }
-          if (!isDesktop()) {
-            const sliderOpen = $('left-slider').classList.contains('open');
-            if (sliderOpen) {
-              const now = Date.now();
-              if ((now - lastBackExitAt) <= 2500) {
-                const depth = Number(history.state?.tsmDepth) || 0;
-                try { history.go(-(depth + 1)); } catch (_) { try { history.back(); } catch (__) {} }
-                return;
-              }
-              lastBackExitAt = now;
-              toast('Klik 1x lagi untuk keluar', 'info', 2500);
-              if ((Number(history.state?.tsmDepth) || 0) === 0) {
-                setTimeout(() => armSliderTrap(false), 0);
-              }
-            } else {
-              lastBackExitAt = 0;
-              setSliderOpen(true, { fromPop: true });
-            }
           }
         });
         window.addEventListener('scroll', () => {
